@@ -1,0 +1,19 @@
+# Signing keys (NEVER commit your private keystore)
+*.jks
+*.keystore
+
+# Build artifacts
+out/
+build_out/
+*.apk
+*.aab
+*.dex
+*.class
+*.zip
+
+# IDE / OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
