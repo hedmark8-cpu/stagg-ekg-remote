@@ -59,4 +59,6 @@ Anyone may use, modify, and redistribute this project under the GPLv3, provided 
 
 Protocol knowledge and inspiration come from several open-source MIT projects — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full credits and copyright notices.
 
+Design and layout inspired by [KTTL](https://apps.apple.com/ca/app/kttl-kettle-control/id6834007818) on iOS.
+
 Built with AI assistance from Gemini and Claude.
