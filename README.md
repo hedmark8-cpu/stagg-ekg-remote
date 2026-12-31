@@ -58,3 +58,5 @@ Licensed under the [GNU General Public License v3.0 (GPLv3)](LICENSE) — Copyri
 Anyone may use, modify, and redistribute this project under the GPLv3, provided modified versions are also released under the GPLv3 with full source code available.
 
 Protocol knowledge and inspiration come from several open-source MIT projects — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full credits and copyright notices.
+
+Built with AI assistance from Gemini and Claude.
