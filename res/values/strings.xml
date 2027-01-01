@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">Prepare</string>
+  <string name="tab_presets">Presets</string>
+  <string name="tab_history">History</string>
+  <string name="title_settings">Settings</string>
+  <string name="dial_target">TARGET</string>
+  <string name="status_not_connected">Not connected</string>
+  <string name="status_no_connection">No connection</string>
+  <string name="status_ready">Ready</string>
+  <string name="status_heating">Heating</string>
+  <string name="status_holding">Holding</string>
+  <string name="status_holding_left">Holding \u00b7 %1$s</string>
+  <string name="status_cooling">Cooling</string>
+  <string name="status_off_base">Off base</string>
+  <string name="status_in_menu">In menu</string>
+  <string name="conn_connect">Connect</string>
+  <string name="conn_disconnect">Disconnect</string>
+  <string name="conn_simulated">Simulated</string>
+  <string name="conn_sim_active">Simulated kettle (real connections blocked)</string>
+  <string name="conn_ble_only_off">BLE only \u00b7 Not connected</string>
+  <string name="conn_ble_connected">Connected via BLE%1$s</string>
+  <string name="conn_ble_connecting">Connecting via BLE\u2026</string>
+  <string name="conn_ble_fallback">Connected via BLE fallback%1$s</string>
+  <string name="conn_no_wifi">Not on Wi-Fi \u00b7 connect to reach kettle</string>
+  <string name="conn_cant_reach">Can\u2019t reach the kettle</string>
+  <string name="conn_connected_to">Connected to %1$s</string>
+  <string name="no_wifi_msg">Connect to Wi-Fi to reach the kettle</string>
+  <string name="dial_searching">Searching for kettle\u2026</string>
+  <string name="dial_tap_connect">Tap here to connect</string>
+  <string name="dial_tap_find">Tap to find kettle</string>
+  <string name="water_temp">Water %1$s</string>
+  <string name="water_temp_preview">Water %1$s (Preview)</string>
+  <string name="water_temp_sim">Water %1$s (Sim)</string>
+  <string name="water_temp_sim_mult">Water %1$s (Sim %2$s)</string>
+  <string name="btn_heat">Heat</string>
+  <string name="btn_tap_to_stop">%1$s \u00b7 tap to stop</string>
+  <string name="btn_stopping">Stopping\u2026</string>
+  <string name="btn_starting">Starting\u2026</string>
+  <string name="hdr_favourites">FAVOURITES</string>
+  <string name="btn_all_presets">All Presets \u203a</string>
+  <string name="no_favourites">No favourites yet \u2014 open Presets to add one</string>
+  <string name="sched_add">Add Schedule</string>
+  <string name="sched_sub">Heat automatically at a set time</string>
+  <string name="sched_saving">Saving\u2026</string>
+  <string name="sched_cancelling">Cancelling\u2026</string>
+  <string name="sched_once">Once</string>
+  <string name="sched_daily">Daily</string>
+  <string name="btn_cancel">Cancel</string>
+  <string name="btn_find_kettle">Find Kettle</string>
+  <string name="btn_searching">Searching\u2026</string>
+  <string name="btn_continue_offline">Continue without connecting</string>
+  <string name="presets_sub">Star up to 4 favourites for the Prepare screen</string>
+  <string name="preset_edit">Edit Preset</string>
+  <string name="preset_name">Name</string>
+  <string name="preset_temp">Temperature</string>
+  <string name="preset_tap_adjust">Tap to adjust</string>
+  <string name="preset_hold">Hold Duration</string>
+  <string name="preset_hold_sub">Applied when tapping this preset</string>
+  <string name="preset_sched_this">Schedule This Temperature</string>
+  <string name="btn_save">Save</string>
+  <string name="btn_delete">Delete</string>
+  <string name="btn_clear">Clear</string>
+  <string name="btn_close">Close</string>
+  <string name="btn_view">View</string>
+  <string name="hist_empty_title">No heating history yet</string>
+  <string name="hist_empty_sub">Start a brew from Prepare to log start temperature, set temperature, and how long it took.</string>
+  <string name="hist_completed">Completed</string>
+  <string name="hist_cancelled">Cancelled</string>
+  <string name="hist_start">Start</string>
+  <string name="hist_target">Target</string>
+  <string name="hist_time_to_target">Time to target</string>
+  <string name="hist_ran_for">Ran for</string>
+  <string name="sched_sheet_title">Schedule Heating</string>
+  <string name="sched_start_in">Start in</string>
+  <string name="sched_start_at">Start at</string>
+  <string name="sched_min">min</string>
+  <string name="sched_type_time">Type Time Instead</string>
+  <string name="sched_starts_at">Starts at</string>
+  <string name="sched_save">Save Schedule</string>
+  <string name="sec_connection">Connection</string>
+  <string name="sec_appearance">Appearance</string>
+  <string name="sec_preferences">Preferences</string>
+  <string name="sec_experimental">Experimental</string>
+  <string name="set_theme">Theme</string>
+  <string name="theme_auto">Auto</string>
+  <string name="theme_light">Light</string>
+  <string name="theme_dark">Dark</string>
+  <string name="theme_designer">Designer</string>
+  <string name="theme_sys_dark">System (Dark)</string>
+  <string name="theme_sys_light">System (Light)</string>
+  <string name="theme_tap_designer">Tap Designer to customize</string>
+  <string name="set_amoled">AMOLED Black</string>
+  <string name="set_amoled_sub">True black instead of dark coffee</string>
+  <string name="set_text_size">Text Size</string>
+  <string name="set_text_size_sub">Tap % to reset to 100%</string>
+  <string name="set_mono">Monochrome Temperature Bar</string>
+  <string name="set_mono_sub">Use accent colour instead of gradient</string>
+  <string name="set_kettle_colour">Kettle Colour</string>
+  <string name="set_kettle_colour_sub">Pick a Fellow Stagg EKG finish</string>
+  <string name="set_gradient">Background Gradient</string>
+  <string name="set_bubbles">Bubbles</string>
+  <string name="set_wisps">Steam Wisps</string>
+  <string name="set_glow">Kettle Glow</string>
+  <string name="grad_solid">Solid</string>
+  <string name="grad_linear">Linear</string>
+  <string name="grad_radial">Radial</string>
+  <string name="grad_diagonal">Diagonal</string>
+  <string name="grad_horizon">Horizon</string>
+  <string name="grad_ambient">Ambient</string>
+  <string name="bub_classic">Classic</string>
+  <string name="bub_microfoam">Microfoam</string>
+  <string name="bub_vortex">Vortex</string>
+  <string name="bub_geyser">Geyser</string>
+  <string name="bub_orbit">Orbit</string>
+  <string name="bub_ripple">Ripple</string>
+  <string name="wisp_classic">Classic</string>
+  <string name="wisp_plume">Plume</string>
+  <string name="wisp_billow">Billow</string>
+  <string name="wisp_ribbon">Ribbon</string>
+  <string name="wisp_prism">Prism</string>
+  <string name="wisp_braid">Braid</string>
+  <string name="glow_off">Off</string>
+  <string name="glow_studio">Studio</string>
+  <string name="glow_thermal">Thermal</string>
+  <string name="glow_aura">Aura</string>
+  <string name="glow_pulse">Pulse</string>
+  <string name="glow_stovetop">Stovetop</string>
+  <string name="set_units">Temperature Units</string>
+  <string name="set_time_fmt">Time Format</string>
+  <string name="set_hold_default">Default when preset has no hold</string>
+  <string name="set_off">Off</string>
+  <string name="set_ready_alert">Ready Alert</string>
+  <string name="set_ready_alert_sub">Notify when water reaches target temp</string>
+  <string name="set_persist_notif">Persistent Notification</string>
+  <string name="set_persist_notif_sub">Helps keep connection alive in background</string>
+  <string name="set_idle">15-Min Idle Timeout</string>
+  <string name="set_idle_sub">Disconnect after 15 minutes of inactivity</string>
+  <string name="set_punny">Punny Ready Text</string>
+  <string name="set_punny_sub">Show a random coffee pun when ready</string>
+  <string name="set_crash_log">Last Crash Log</string>
+  <string name="set_crash_log_sub">Tap to view, copy, or clear</string>
+  <string name="btn_copy_log">Copy Log</string>
+  <string name="set_ble_fallback">BLE Fallback</string>
+  <string name="set_ble_fallback_sub">Use Bluetooth if Wi-Fi drops (1.2.26+)</string>
+  <string name="set_ble_only">BLE Only Mode</string>
+  <string name="set_ble_only_sub">Skip Wi-Fi and connect via Bluetooth</string>
+  <string name="set_haptics">Tactile Haptics</string>
+  <string name="set_haptics_sub">Subtle detent vibration on dial &amp; buttons</string>
+  <string name="dbg_sim_conn">Simulate Kettle Connection</string>
+  <string name="dbg_sim_conn_sub">Blocks real connection</string>
+  <string name="dbg_preview_boil">Preview Boil Animation</string>
+  <string name="dbg_preview_boil_sub">Simulate heating on dial (bubbles, wisps &amp; glow)</string>
+  <string name="dbg_sim_boil">Simulate Full Boil</string>
+  <string name="dbg_sim_boil_sub">Real Stagg PID curve (6m 49s at 1\u00d7)</string>
+  <string name="dbg_sim_speed">Sim Speed</string>
+  <string name="dbg_water_temp">Debug Water Temp</string>
+  <string name="dbg_lang">Language (Debug)</string>
+  <string name="dbg_lang_sys">System</string>
+  <string name="dbg_lock">Lock Debug Controls</string>
+  <string name="des_matches_theme">Matches Designer theme</string>
+  <string name="des_fellow_sub">Fellow-inspired matte bodies &amp; natural accents</string>
+  <string name="des_body">BODY</string>
+  <string name="des_handle">HANDLE &amp; LID PULL</string>
+  <string name="des_apply_finish">Apply Finish</string>
+  <string name="des_hex_btn">Hex Designer \u00b7 Custom hex picker</string>
+  <string name="des_hex_sub">Pick any hex colour for body &amp; accent</string>
+  <string name="des_apply_hex">Apply Hex Finish</string>
+  <string name="des_sheet_sub">Theme palette generator</string>
+  <string name="des_use_kettle">Use Current Kettle Theme</string>
+  <string name="des_apply">Apply</string>
+  <string name="des_apply_theme">Apply Theme Colours</string>
+  <string name="des_seg_body">Body</string>
+  <string name="des_seg_accent">Accent</string>
+  <string name="hold_set">Set</string>
+  <string name="hold_default">Default</string>
+  <string name="hold_min_val">%1$d min</string>
+  <string name="hold_badge_off"> · Hold off</string>
+  <string name="hold_badge_min"> · Hold %1$dm</string>
+  <string name="preset_hold_off">Hold off</string>
+  <string name="preset_hold_min">Hold %1$dm</string>
+  <string name="preset_boil">Boil</string>
+  <string name="preset_numbered">Preset %1$d</string>
+  <string name="preset_favourite">Favourite</string>
+  <string name="preset_tap_edit">Tap to edit</string>
+  <string name="preset_name_hint">Optional label (e.g. Coffee)</string>
+  <string name="preset_deleted">Preset deleted</string>
+  <string name="preset_reset_title">Reset presets?</string>
+  <string name="preset_reset_sub">This restores 80, 85, 93 and Boil (100°C) and removes all other presets and names.</string>
+  <string name="btn_reset">Reset</string>
+  <string name="presets_reset_done">Presets reset</string>
+  <string name="btn_add">+ Add</string>
+  <string name="btn_edit">Edit</string>
+  <string name="btn_choose">Choose</string>
+  <string name="btn_done">Done</string>
+  <string name="btn_keep">Keep</string>
+  <string name="hist_stopped">Stopped</string>
+  <string name="hist_lifted">Lifted</string>
+  <string name="hist_deleted">History entry deleted</string>
+  <string name="chart_no_data">No curve data recorded for this run</string>
+  <string name="sched_warn">Fill the kettle first. App safety checks don’t cover scheduled heating.</string>
+  <string name="sched_daily_at">Daily at %1$s</string>
+  <string name="sched_tomorrow_at">Tomorrow at %1$s</string>
+  <string name="sched_today_at">Today at %1$s</string>
+  <string name="sched_use_wheels">Use scroll wheels</string>
+  <string name="sched_sent_ble">Schedule sent via BLE</string>
+  <string name="sched_saved">Schedule saved</string>
+  <string name="sched_cancel_title">Cancel schedule?</string>
+  <string name="sched_cancel_btn">Cancel it</string>
+  <string name="sched_cancelled_ble">Schedule cancelled via BLE</string>
+  <string name="sched_cancelled">Schedule cancelled</string>
+  <string name="temp_set_title">Set temperature</string>
+  <string name="temp_brew_title">Brew temperature</string>
+  <string name="temp_slide_hint">Slide or tap − / + to adjust</string>
+  <string name="temp_step_c">0.5 °C step</string>
+  <string name="temp_step_f">1 °F step</string>
+  <string name="temp_save_preset">Save preset</string>
+  <string name="des_fellow_palette_sub">Curated body &amp; accent palette</string>
+  <string name="des_custom">Custom</string>
+  <string name="des_hue">Hue</string>
+  <string name="des_sat">Saturation</string>
+  <string name="des_bri">Brightness</string>
+  <string name="des_hex_applied">Hex finish applied</string>
+  <string name="des_kettle_palette">Kettle Palette</string>
+  <string name="des_apply_as_palette">Apply %1$s as app palette</string>
+  <string name="des_theme_colours">Theme Colours</string>
+  <string name="des_bg">Background</string>
+  <string name="ip_hint">Kettle IP address</string>
+  <string name="err_connect_first">Connect to the kettle first</string>
+  <string name="err_wait_ble">Wait for BLE connection first</string>
+  <string name="err_ble_power">BLE power command not available on this firmware</string>
+  <string name="err_ble_target">BLE target write not available on this firmware</string>
+  <string name="err_ble_stop">BLE stop not available on this firmware</string>
+  <string name="err_ble_not_conn">BLE not connected</string>
+  <string name="err_ble_hold">Hold time not supported over BLE on this firmware</string>
+  <string name="err_ble_sched_unsup">Scheduling over BLE not supported on this firmware</string>
+  <string name="err_ble_sched_send">Couldn’t send schedule over BLE</string>
+  <string name="err_ble_sched_cancel">Couldn’t cancel schedule over BLE</string>
+  <string name="msg_heating_ble">Heating via BLE</string>
+  <string name="msg_watching">Watching until it switches off</string>
+  <string name="err_temp_range">Enter a temperature from %1$s</string>
+  <string name="msg_closest_temp">Closest the kettle accepts: %1$s</string>
+  <string name="err_max_favs">Only 4 favourites fit on Prepare. Unstar one first.</string>
+  <string name="err_max_presets">8 presets is the limit. Edit or delete one in Presets.</string>
+  <string name="msg_units_changed">Units changed</string>
+  <string name="msg_sim_active_toast">Simulated kettle active — disable in Settings to connect</string>
+  <string name="msg_scanning_ble">Scanning BLE for kettle…</string>
+  <string name="err_enter_ip">Enter the kettle’s IP address, like 192.168.1.50</string>
+  <string name="msg_connecting">Connecting…</string>
+  <string name="err_stop_before_change">Stop heating before changing kettles</string>
+  <string name="msg_connected">Connected</string>
+  <string name="msg_scanning_kettle">Scanning for kettle…</string>
+  <string name="msg_no_kettle">No kettle found</string>
+  <string name="msg_found_connecting">Found %1$s · Connecting…</string>
+  <string name="msg_found_many">Found %1$d kettles</string>
+  <string name="msg_no_crash_log">No crash log saved</string>
+  <string name="msg_crash_cleared">Crash log cleared</string>
+  <string name="msg_crash_copied">Crash log copied</string>
+  <string name="msg_ble_only_on">BLE only mode enabled · tap Connect to scan</string>
+  <string name="msg_ble_fallback_on">BLE fallback enabled</string>
+  <string name="msg_bt_denied">Bluetooth permission denied</string>
+  <string name="msg_fresh_pun">Fresh brew pun!</string>
+  <string name="msg_unlocked">Unlocked: %1$s</string>
+  <string name="msg_already_unlocked">%1$s already unlocked!</string>
+  <string name="set_boil_lab">Boil Lab</string>
+  <string name="notif_water_ready">Water is ready</string>
+  <string name="notif_reached">Reached %1$s</string>
+  <string name="notif_heating_to">Heating to %1$s</string>
+  <string name="notif_holding">Holding %1$s</string>
+  <string name="notif_cooling_to">Cooling to %1$s</string>
+  <string name="notif_off_base">Kettle is off its base</string>
+  <string name="notif_place_base">Place on base to monitor</string>
+  <string name="notif_cant_reach">Can’t reach kettle</string>
+  <string name="notif_check_wifi">Check Wi-Fi connection</string>
+  <string name="notif_ble_nearby">Keep kettle nearby</string>
+  <string name="notif_disconnected">Disconnected</string>
+  <string name="notif_idle_body">After 15 minutes with no activity.</string>
+  <string name="notif_hold_ended">The hold ended. The kettle is off.</string>
+  <string name="notif_wifi_lost">Wi-Fi connection was lost.</string>
+  <string name="notif_connecting">Connecting to kettle…</string>
+  <string name="notif_stop">Stop</string>
+  <string name="notif_kettle_alert">Kettle alert</string>
+  <string name="set_language">Language</string>
+  <string name="setup_welcome_sub">Precision control for your Fellow Stagg EKG kettle</string>
+  <string name="setup_choose_lang">Choose your language</string>
+  <string name="setup_prefs_title">Your preferences</string>
+  <string name="setup_prefs_sub">You can change these anytime in Settings</string>
+  <string name="setup_find_title">Find your kettle</string>
+  <string name="setup_find_sub">Make sure your Stagg EKG Pro is on the same Wi-Fi network as your phone.</string>
+  <string name="setup_continue">Continue</string>
+  <string name="setup_back">Back</string>
+  <string name="setup_skip">Skip for now</string>
+  <string name="setup_get_started">Get Started</string>
+  <string name="setup_manual_ip">Or enter IP address manually</string>
+  <string name="dbg_replay_setup">Replay Welcome Setup</string>
+  <string-array name="ready_puns">
+    <item>Standing brew</item>
+    <item>Ready to pour</item>
+    <item>Steeped in patience</item>
+    <item>Grounds for boiling</item>
+    <item>Brew-tifully ready</item>
+    <item>Ready, set, pour</item>
+    <item>Espresso-ly ready</item>
+    <item>Waiting for your grounds</item>
+    <item>Bean ready</item>
+    <item>Ready to perk up</item>
+    <item>No rush, just pour</item>
+    <item>At your pour-posal</item>
+    <item>All steamed up and nowhere to go</item>
+    <item>Ready to blow off steam</item>
+    <item>Chillin\' till you say boil</item>
+    <item>Ready to get hot under the collar</item>
+    <item>Waiting to turn up the heat</item>
+    <item>Born to brew</item>
+    <item>Ready to spill</item>
+    <item>Good to go, Joe</item>
+    <item>Standing steam</item>
+    <item>Primed to pour</item>
+    <item>Just add beans</item>
+    <item>Locked and brewed</item>
+    <item>Water you waiting for?</item>
+    <item>Pour decisions await</item>
+    <item>Calm before the boil</item>
+    <item>At your mug\'s service</item>
+    <item>Sip happens soon</item>
+    <item>Ready to rise and grind</item>
+    <item>Ready to get steamed</item>
+    <item>Awaiting a roast call</item>
+    <item>Idle hands, warm plans</item>
+    <item>Ready to spill the tea</item>
+    <item>Here for a brew time</item>
+    <item>Keeping my cool (for now)</item>
+    <item>Ready to flow</item>
+    <item>Still warmer than your ex</item>
+    <item>Probably needs coffee</item>
+    <item>Ready when you\'re upright</item>
+    <item>Don\'t just stare, tap Heat</item>
+    <item>Waiting on your caffeine fix</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>Default (Theme)</item>
+    <item>Sesame + Maple</item>
+    <item>Malted Chocolate + Maple</item>
+    <item>Pebble Grey + Walnut</item>
+    <item>Woodland + Walnut</item>
+    <item>Desert Rose + Maple</item>
+    <item>Matte Black</item>
+    <item>Matte Black + Walnut</item>
+    <item>Matte White</item>
+    <item>Stone Blue + Walnut</item>
+    <item>Matte White + Maple</item>
+    <item>Smoke Green + Maple</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>Obsidian</item>
+    <item>Graphite</item>
+    <item>Slate</item>
+    <item>Storm</item>
+    <item>Cobalt</item>
+    <item>Fjord</item>
+    <item>Eucalyptus</item>
+    <item>Moss</item>
+    <item>Lichen</item>
+    <item>Espresso</item>
+    <item>Cacao</item>
+    <item>Oxblood</item>
+    <item>Plum</item>
+    <item>Terracotta</item>
+    <item>Sienna</item>
+    <item>Blush Clay</item>
+    <item>Ochre</item>
+    <item>Oat</item>
+    <item>Warm Fog</item>
+    <item>Chalk</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>Smoked Oak</item>
+    <item>Ash</item>
+    <item>Cherry</item>
+    <item>Teak</item>
+    <item>Olivewood</item>
+    <item>Brushed Brass</item>
+    <item>Aged Copper</item>
+    <item>Brushed Steel</item>
+    <item>Gunmetal</item>
+    <item>Match Body</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>Matte Black</item>
+    <item>Charcoal</item>
+    <item>Graphite</item>
+    <item>Pewter</item>
+    <item>Pebble Grey</item>
+    <item>Brushed Steel</item>
+    <item>Stone</item>
+    <item>Fog</item>
+    <item>Chalk</item>
+    <item>Matte White</item>
+    <item>Espresso</item>
+    <item>Smoked Walnut</item>
+    <item>Umber</item>
+    <item>Driftwood</item>
+    <item>Taupe</item>
+    <item>Oat</item>
+    <item>Linen</item>
+    <item>Moss</item>
+    <item>Lichen</item>
+    <item>Sage Mist</item>
+    <item>Slate</item>
+    <item>Storm</item>
+    <item>Glacier</item>
+    <item>Plum Ash</item>
+    <item>Mauve</item>
+    <item>Blush Fog</item>
+    <item>Oxblood</item>
+    <item>Desert Rose</item>
+    <item>Crimson</item>
+    <item>Terracotta</item>
+    <item>Mahogany</item>
+    <item>Malted Chocolate</item>
+    <item>Apricot</item>
+    <item>Copper</item>
+    <item>Burnt Sienna</item>
+    <item>Clay</item>
+    <item>Walnut</item>
+    <item>Dark Roast</item>
+    <item>Maple</item>
+    <item>Buttercream</item>
+    <item>Brass</item>
+    <item>Honey</item>
+    <item>Ochre</item>
+    <item>Dark Olive</item>
+    <item>Pistachio</item>
+    <item>Citron</item>
+    <item>Matcha</item>
+    <item>Woodland</item>
+    <item>Mint</item>
+    <item>Emerald</item>
+    <item>Eucalyptus</item>
+    <item>Deep Pine</item>
+    <item>Seafoam</item>
+    <item>Lagoon</item>
+    <item>Verdigris</item>
+    <item>Abyss</item>
+    <item>Sky</item>
+    <item>Cerulean</item>
+    <item>Harbor Blue</item>
+    <item>Midnight</item>
+    <item>Periwinkle</item>
+    <item>Cobalt</item>
+    <item>Stone Blue</item>
+    <item>Aubergine</item>
+    <item>Lavender</item>
+    <item>Indigo</item>
+    <item>Iris</item>
+    <item>Fig</item>
+    <item>Wisteria</item>
+    <item>Orchid</item>
+    <item>Mulberry</item>
+    <item>Bordeaux</item>
+    <item>Warm Pink</item>
+    <item>Peony</item>
+    <item>Berry</item>
+  </string-array>
+  <string name="setup_done_title">You’re all set</string>
+  <string name="setup_done_sub">Your kettle is connected and ready to brew.</string>
+  <string name="setup_done_btn">Ready to Brew</string>
+  <string name="dur_s">%1$ss</string>
+  <string name="dur_ms">%1$sm %2$ss</string>
+  <string name="setup_notif_title">Notifications</string>
+  <string name="setup_notif_sub">Water ready alerts and live status</string>
+  <string name="setup_allow">Allow</string>
+  <string name="setup_allowed">Allowed</string>
+  <string name="msg_unlock_c1">Caffeinated hex! Unlocked: %1$s</string>
+  <string name="msg_unlock_c2">Classic CSS taste. Unlocked: %1$s</string>
+  <string name="msg_unlock_c3">Pure industrial design. Unlocked: %1$s</string>
+</resources>

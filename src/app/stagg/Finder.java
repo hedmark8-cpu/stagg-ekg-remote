@@ -8,6 +8,8 @@ import java.util.concurrent.atomic.*;
 
 /** Zero-dependency local Wi-Fi scanner for Stagg EKG kettles (HTTP port 80 fingerprint). */
 public class Finder {
+  public static final String ERR_NO_WIFI = "NO_WIFI";
+
   public static class Found {
     public final String ip;
     public final String kind; // "Legacy" or "Pro"
@@ -16,6 +18,17 @@ public class Finder {
 
   public interface Callback {
     void done(ArrayList<Found> found, String error);
+  }
+
+  public interface Progress {
+    void onFound(Found f);
+    void onPass(int pass);
+  }
+
+  public static class Handle {
+    final AtomicBoolean cancelled = new AtomicBoolean(false);
+    public void cancel() { cancelled.set(true); }
+    public boolean isCancelled() { return cancelled.get(); }
   }
 
   static String localSubnetPrefix() {
@@ -42,25 +55,28 @@ public class Finder {
     return null;
   }
 
-  static String probeHost(String ip) {
+  static String probeHost(String ip, int tcpTimeoutMs, int httpTimeoutMs, AtomicBoolean cancelled) {
+    if (cancelled != null && cancelled.get()) return null;
     // Fast TCP port 80 check first
     Socket s = new Socket();
     try {
-      s.connect(new InetSocketAddress(ip, 80), 260);
+      s.connect(new InetSocketAddress(ip, 80), tcpTimeoutMs);
     } catch (IOException e) {
       return null;
     } finally {
       try { s.close(); } catch (IOException ignored) {}
     }
+    if (cancelled != null && cancelled.get()) return null;
 
     // Legacy firmware (1.2.5CL) fingerprint
-    String state = fetch(ip, "/cli?cmd=state", 900);
+    String state = fetch(ip, "/cli?cmd=state", httpTimeoutMs);
     if (state != null && (state.contains("cmd len 5:") || (state.contains("tempr=") && state.contains("units=")))) {
       return "Legacy";
     }
+    if (cancelled != null && cancelled.get()) return null;
 
     // Newer Pro firmware (1.2.26+) fingerprint
-    String root = fetch(ip, "/", 900);
+    String root = fetch(ip, "/", httpTimeoutMs);
     if (root != null && (root.contains("Current version:") || root.contains("Stagg"))) {
       return "Pro";
     }
@@ -74,6 +90,7 @@ public class Finder {
       c = (HttpURLConnection) new URL("http://" + ip + path).openConnection();
       c.setConnectTimeout(timeoutMs);
       c.setReadTimeout(timeoutMs);
+      c.setInstanceFollowRedirects(false);
       c.setRequestProperty("Connection", "close");
       if (c.getResponseCode() != 200) return null;
       InputStream in = c.getInputStream();
@@ -92,34 +109,81 @@ public class Finder {
     }
   }
 
-  public static void scan(final Callback cb) {
+  static void sweepSubnet(
+      final String prefix,
+      final String self,
+      final int tcpTimeoutMs,
+      final int httpTimeoutMs,
+      final int maxSeconds,
+      final Set<String> seen,
+      final List<Found> results,
+      final Progress progress,
+      final AtomicBoolean cancelled) {
+    final ExecutorService pool = Executors.newFixedThreadPool(64);
+    final CountDownLatch latch = new CountDownLatch(254);
+    for (int i = 1; i <= 254; i++) {
+      final String ip = prefix + i;
+      pool.execute(new Runnable() { public void run() {
+        try {
+          if (!cancelled.get() && !ip.equals(self) && !seen.contains(ip)) {
+            String kind = probeHost(ip, tcpTimeoutMs, httpTimeoutMs, cancelled);
+            if (kind != null && !cancelled.get() && seen.add(ip)) {
+              Found f = new Found(ip, kind);
+              results.add(f);
+              if (progress != null) progress.onFound(f);
+            }
+          }
+        } finally {
+          latch.countDown();
+        }
+      }});
+    }
+    try { latch.await(maxSeconds, TimeUnit.SECONDS); } catch (InterruptedException ignored) {}
+    pool.shutdownNow();
+  }
+
+  public static Handle scan(final Callback cb) {
+    return scan(null, null, cb);
+  }
+
+  public static Handle scan(final String preferredIp, final Progress progress, final Callback cb) {
+    final Handle handle = new Handle();
     new Thread(new Runnable() { public void run() {
       final String self = localSubnetPrefix();
       if (self == null) {
-        cb.done(new ArrayList<Found>(), "Connect to Wi-Fi first");
+        if (!handle.isCancelled()) cb.done(new ArrayList<Found>(), ERR_NO_WIFI);
         return;
       }
       final String prefix = self.substring(0, self.lastIndexOf('.') + 1);
       final List<Found> results = Collections.synchronizedList(new ArrayList<Found>());
-      final ExecutorService pool = Executors.newFixedThreadPool(32);
-      final CountDownLatch latch = new CountDownLatch(254);
+      final Set<String> seen = Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
 
-      for (int i = 1; i <= 254; i++) {
-        final String ip = prefix + i;
-        pool.execute(new Runnable() { public void run() {
-          try {
-            if (!ip.equals(self)) {
-              String kind = probeHost(ip);
-              if (kind != null) results.add(new Found(ip, kind));
-            }
-          } finally {
-            latch.countDown();
-          }
-        }});
+      // Fast-path: check last-known IP first before sweeping the subnet
+      if (preferredIp != null && preferredIp.matches("\\d+\\.\\d+\\.\\d+\\.\\d+") && !preferredIp.equals(self)) {
+        String kind = probeHost(preferredIp, 550, 1200, handle.cancelled);
+        if (kind != null && !handle.isCancelled() && seen.add(preferredIp)) {
+          Found f = new Found(preferredIp, kind);
+          results.add(f);
+          if (progress != null) progress.onFound(f);
+        }
       }
 
-      try { latch.await(8, TimeUnit.SECONDS); } catch (InterruptedException ignored) {}
-      pool.shutdownNow();
+      // Pass 1: fast sweep (also warms ARP and wakes sleeping ESP32 kettles)
+      if (!handle.isCancelled()) {
+        if (progress != null) progress.onPass(1);
+        sweepSubnet(prefix, self, 380, 1200, 6, seen, results, progress, handle.cancelled);
+      }
+
+      // Pass 2: automatic retry with wider timeout if Pass 1 found nothing
+      if (results.isEmpty() && !handle.isCancelled()) {
+        if (progress != null) progress.onPass(2);
+        try { Thread.sleep(250); } catch (InterruptedException ignored) {}
+        if (!handle.isCancelled()) {
+          sweepSubnet(prefix, self, 750, 1400, 9, seen, results, progress, handle.cancelled);
+        }
+      }
+
+      if (handle.isCancelled()) return;
 
       ArrayList<Found> sorted = new ArrayList<Found>(results);
       Collections.sort(sorted, new Comparator<Found>() {
@@ -131,5 +195,6 @@ public class Finder {
       });
       cb.done(sorted, null);
     }}, "stagg-finder").start();
+    return handle;
   }
 }

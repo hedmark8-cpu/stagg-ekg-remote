@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">Brühen</string>
+  <string name="tab_presets">Vorlagen</string>
+  <string name="tab_history">Verlauf</string>
+  <string name="title_settings">Einstellungen</string>
+  <string name="dial_target">ZIEL</string>
+  <string name="status_not_connected">Nicht verbunden</string>
+  <string name="status_no_connection">Keine Verbindung</string>
+  <string name="status_ready">Bereit</string>
+  <string name="status_heating">Heizt</string>
+  <string name="status_holding">Hält</string>
+  <string name="status_holding_left">Hält · %1$s</string>
+  <string name="status_cooling">Kühlt ab</string>
+  <string name="status_off_base">Von Basis</string>
+  <string name="status_in_menu">Im Menü</string>
+  <string name="conn_connect">Verbinden</string>
+  <string name="conn_disconnect">Trennen</string>
+  <string name="conn_simulated">Simuliert</string>
+  <string name="conn_sim_active">Simulierter Kocher (echte Verbindung blockiert)</string>
+  <string name="conn_ble_only_off">Nur BLE · Nicht verbunden</string>
+  <string name="conn_ble_connected">Per BLE verbunden%1$s</string>
+  <string name="conn_ble_connecting">BLE verbindet…</string>
+  <string name="conn_ble_fallback">Per BLE-Fallback verbunden%1$s</string>
+  <string name="conn_no_wifi">Kein WLAN · verbinden für den Kocher</string>
+  <string name="conn_cant_reach">Kocher nicht erreichbar</string>
+  <string name="conn_connected_to">Verbunden mit %1$s</string>
+  <string name="no_wifi_msg">WLAN verbinden, um den Kocher zu erreichen</string>
+  <string name="dial_searching">Suche Kocher…</string>
+  <string name="dial_tap_connect">Zum Verbinden tippen</string>
+  <string name="dial_tap_find">Tippen zum Suchen</string>
+  <string name="water_temp">Wasser %1$s</string>
+  <string name="water_temp_preview">Wasser %1$s (Vorschau)</string>
+  <string name="water_temp_sim">Wasser %1$s (Sim)</string>
+  <string name="water_temp_sim_mult">Wasser %1$s (Sim %2$s)</string>
+  <string name="btn_heat">Heizen</string>
+  <string name="btn_tap_to_stop">%1$s · zum Stoppen tippen</string>
+  <string name="btn_stopping">Stoppt…</string>
+  <string name="btn_starting">Startet…</string>
+  <string name="hdr_favourites">FAVORITEN</string>
+  <string name="btn_all_presets">Alle Vorlagen ›</string>
+  <string name="no_favourites">Keine Favoriten — in Vorlagen hinzufügen</string>
+  <string name="sched_add">Zeitplan hinzufügen</string>
+  <string name="sched_sub">Automatisch zur Wunschzeit heizen</string>
+  <string name="sched_saving">Speichert…</string>
+  <string name="sched_cancelling">Wird abgebrochen…</string>
+  <string name="sched_once">Einmal</string>
+  <string name="sched_daily">Täglich</string>
+  <string name="btn_cancel">Abbrechen</string>
+  <string name="btn_find_kettle">Kocher suchen</string>
+  <string name="btn_searching">Suche…</string>
+  <string name="btn_continue_offline">Ohne Verbindung fortfahren</string>
+  <string name="presets_sub">Bis zu 4 Favoriten für den Brüh-Bildschirm markieren</string>
+  <string name="preset_edit">Vorlage bearbeiten</string>
+  <string name="preset_name">Name</string>
+  <string name="preset_temp">Temperatur</string>
+  <string name="preset_tap_adjust">Tippen zum Anpassen</string>
+  <string name="preset_hold">Warmhaltezeit</string>
+  <string name="preset_hold_sub">Wird bei Auswahl angewendet</string>
+  <string name="preset_sched_this">Diese Temperatur planen</string>
+  <string name="btn_save">Speichern</string>
+  <string name="btn_delete">Löschen</string>
+  <string name="btn_clear">Leeren</string>
+  <string name="btn_close">Schließen</string>
+  <string name="btn_view">Ansehen</string>
+  <string name="hist_empty_title">Noch kein Heizverlauf</string>
+  <string name="hist_empty_sub">Starte einen Brühvorgang, um Start-, Zieltemperatur und Dauer aufzuzeichnen.</string>
+  <string name="hist_completed">Fertig</string>
+  <string name="hist_cancelled">Abgebrochen</string>
+  <string name="hist_start">Start</string>
+  <string name="hist_target">Ziel</string>
+  <string name="hist_time_to_target">Zeit bis Ziel</string>
+  <string name="hist_ran_for">Laufzeit</string>
+  <string name="sched_sheet_title">Heizen planen</string>
+  <string name="sched_start_in">Start in</string>
+  <string name="sched_start_at">Start um</string>
+  <string name="sched_min">Min</string>
+  <string name="sched_type_time">Zeit eingeben</string>
+  <string name="sched_starts_at">Startet um</string>
+  <string name="sched_save">Zeitplan speichern</string>
+  <string name="sec_connection">Verbindung</string>
+  <string name="sec_appearance">Darstellung</string>
+  <string name="sec_preferences">Optionen</string>
+  <string name="sec_experimental">Experimentell</string>
+  <string name="set_theme">Design</string>
+  <string name="theme_auto">Auto</string>
+  <string name="theme_light">Hell</string>
+  <string name="theme_dark">Dunkel</string>
+  <string name="theme_designer">Designer</string>
+  <string name="theme_sys_dark">System (Dunkel)</string>
+  <string name="theme_sys_light">System (Hell)</string>
+  <string name="theme_tap_designer">Designer zum Anpassen tippen</string>
+  <string name="set_amoled">AMOLED-Schwarz</string>
+  <string name="set_amoled_sub">Echtes Schwarz statt Dunkelkaffee</string>
+  <string name="set_text_size">Textgröße</string>
+  <string name="set_text_size_sub" formatted="false">% tippen für 100 %</string>
+  <string name="set_mono">Monochrome Temperaturleiste</string>
+  <string name="set_mono_sub">Akzentfarbe statt Verlauf</string>
+  <string name="set_kettle_colour">Kocher-Farbe</string>
+  <string name="set_kettle_colour_sub">Fellow Stagg EKG Finish wählen</string>
+  <string name="set_gradient">Hintergrundverlauf</string>
+  <string name="set_bubbles">Blasen</string>
+  <string name="set_wisps">Dampf</string>
+  <string name="set_glow">Kocher-Leuchten</string>
+  <string name="grad_solid">Uni</string>
+  <string name="grad_linear">Linear</string>
+  <string name="grad_radial">Radial</string>
+  <string name="grad_diagonal">Diagonal</string>
+  <string name="grad_horizon">Horizont</string>
+  <string name="grad_ambient">Ambient</string>
+  <string name="bub_classic">Klassik</string>
+  <string name="bub_microfoam">Mikroschaum</string>
+  <string name="bub_vortex">Wirbel</string>
+  <string name="bub_geyser">Geysir</string>
+  <string name="bub_orbit">Orbit</string>
+  <string name="bub_ripple">Welle</string>
+  <string name="wisp_classic">Klassik</string>
+  <string name="wisp_plume">Fahne</string>
+  <string name="wisp_billow">Wolke</string>
+  <string name="wisp_ribbon">Band</string>
+  <string name="wisp_prism">Prisma</string>
+  <string name="wisp_braid">Zopf</string>
+  <string name="glow_off">Aus</string>
+  <string name="glow_studio">Studio</string>
+  <string name="glow_thermal">Thermo</string>
+  <string name="glow_aura">Aura</string>
+  <string name="glow_pulse">Puls</string>
+  <string name="glow_stovetop">Herd</string>
+  <string name="set_units">Temperatureinheit</string>
+  <string name="set_time_fmt">Zeitformat</string>
+  <string name="set_hold_default">Standard ohne Vorlagen-Haltezeit</string>
+  <string name="set_off">Aus</string>
+  <string name="set_ready_alert">Bereit-Hinweis</string>
+  <string name="set_ready_alert_sub">Melden, wenn Zieltemperatur erreicht</string>
+  <string name="set_persist_notif">Dauerhafte Benachrichtigung</string>
+  <string name="set_persist_notif_sub">Hält Verbindung im Hintergrund stabil</string>
+  <string name="set_idle">15-Min.-Inaktivität</string>
+  <string name="set_idle_sub">Nach 15 Minuten Inaktivität trennen</string>
+  <string name="set_punny">Witzige Bereit-Texte</string>
+  <string name="set_punny_sub">Zufälliger Kaffeespruch wenn bereit</string>
+  <string name="set_crash_log">Letztes Fehlerprotokoll</string>
+  <string name="set_crash_log_sub">Tippen zum Ansehen, Kopieren, Löschen</string>
+  <string name="btn_copy_log">Protokoll kopieren</string>
+  <string name="set_ble_fallback">BLE-Fallback</string>
+  <string name="set_ble_fallback_sub">Bluetooth nutzen bei WLAN-Ausfall (1.2.26+)</string>
+  <string name="set_ble_only">Nur-BLE-Modus</string>
+  <string name="set_ble_only_sub">WLAN überspringen, über Bluetooth verbinden</string>
+  <string name="set_haptics">Haptisches Feedback</string>
+  <string name="set_haptics_sub">Feines Vibrieren an Rad &amp; Tasten</string>
+  <string name="dbg_sim_conn">Verbindung simulieren</string>
+  <string name="dbg_sim_conn_sub">Blockiert echte Verbindung</string>
+  <string name="dbg_preview_boil">Kochanimation testen</string>
+  <string name="dbg_preview_boil_sub">Heizeffekte am Zifferblatt testen</string>
+  <string name="dbg_sim_boil">Volles Kochen simulieren</string>
+  <string name="dbg_sim_boil_sub">Echte Stagg-PID-Kurve (6m 49s bei 1×)</string>
+  <string name="dbg_sim_speed">Sim-Tempo</string>
+  <string name="dbg_water_temp">Debug-Wassertemp.</string>
+  <string name="dbg_lang">Sprache (Debug)</string>
+  <string name="dbg_lang_sys">System</string>
+  <string name="dbg_lock">Debug sperren</string>
+  <string name="des_matches_theme">Folgt Designer-Theme</string>
+  <string name="des_fellow_sub">Matte Fellow-Farben &amp; Natur-Akzente</string>
+  <string name="des_body">KÖRPER</string>
+  <string name="des_handle">GRIFF &amp; DECKEL</string>
+  <string name="des_apply_finish">Finish anwenden</string>
+  <string name="des_hex_btn">Hex Designer · Eigene Hex-Farben</string>
+  <string name="des_hex_sub">Beliebige Hex-Farbe für Körper &amp; Akzent</string>
+  <string name="des_apply_hex">Hex-Finish anwenden</string>
+  <string name="des_sheet_sub">Theme-Farbgenerator</string>
+  <string name="des_use_kettle">Kocher-Farben nutzen</string>
+  <string name="des_apply">Anwenden</string>
+  <string name="des_apply_theme">Theme-Farben anwenden</string>
+  <string name="des_seg_body">Körper</string>
+  <string name="des_seg_accent">Akzent</string>
+  <string name="hold_set">Setzen</string>
+  <string name="hold_default">Standard</string>
+  <string name="hold_min_val">%1$d Min</string>
+  <string name="hold_badge_off"> · Halten aus</string>
+  <string name="hold_badge_min"> · Halten %1$dm</string>
+  <string name="preset_hold_off">Halten aus</string>
+  <string name="preset_hold_min">Halten %1$dm</string>
+  <string name="preset_boil">Kochen</string>
+  <string name="preset_numbered">Vorlage %1$d</string>
+  <string name="preset_favourite">Favorit</string>
+  <string name="preset_tap_edit">Tippen zum Bearbeiten</string>
+  <string name="preset_name_hint">Optionaler Name (z. B. Kaffee)</string>
+  <string name="preset_deleted">Vorlage gelöscht</string>
+  <string name="preset_reset_title">Vorlagen zurücksetzen?</string>
+  <string name="preset_reset_sub">Stellt 80, 85, 93 und Kochen (100°C) wieder her und löscht alle anderen.</string>
+  <string name="btn_reset">Zurücksetzen</string>
+  <string name="presets_reset_done">Vorlagen zurückgesetzt</string>
+  <string name="btn_add">+ Neu</string>
+  <string name="btn_edit">Ändern</string>
+  <string name="btn_choose">Wählen</string>
+  <string name="btn_done">Fertig</string>
+  <string name="btn_keep">Behalten</string>
+  <string name="hist_stopped">Gestoppt</string>
+  <string name="hist_lifted">Angehoben</string>
+  <string name="hist_deleted">Eintrag gelöscht</string>
+  <string name="chart_no_data">Keine Kurvendaten für diesen Lauf</string>
+  <string name="sched_warn">Kocher zuerst füllen. App-Sicherheitsprüfungen gelten nicht für Zeitpläne.</string>
+  <string name="sched_daily_at">Täglich um %1$s</string>
+  <string name="sched_tomorrow_at">Morgen um %1$s</string>
+  <string name="sched_today_at">Heute um %1$s</string>
+  <string name="sched_use_wheels">Räder nutzen</string>
+  <string name="sched_sent_ble">Zeitplan per BLE gesendet</string>
+  <string name="sched_saved">Zeitplan gespeichert</string>
+  <string name="sched_cancel_title">Zeitplan abbrechen?</string>
+  <string name="sched_cancel_btn">Löschen</string>
+  <string name="sched_cancelled_ble">Zeitplan per BLE abgebrochen</string>
+  <string name="sched_cancelled">Zeitplan abgebrochen</string>
+  <string name="temp_set_title">Temperatur setzen</string>
+  <string name="temp_brew_title">Brühtemperatur</string>
+  <string name="temp_slide_hint">Wischen oder − / + tippen</string>
+  <string name="temp_step_c">0,5 °C Schritte</string>
+  <string name="temp_step_f">1 °F Schritte</string>
+  <string name="temp_save_preset">Als Vorlage</string>
+  <string name="des_fellow_palette_sub">Kuratierte Körper- &amp; Akzentpalette</string>
+  <string name="des_custom">Eigen</string>
+  <string name="des_hue">Farbton</string>
+  <string name="des_sat">Sättigung</string>
+  <string name="des_bri">Helligkeit</string>
+  <string name="des_hex_applied">Hex-Finish angewendet</string>
+  <string name="des_kettle_palette">Kocher-Palette</string>
+  <string name="des_apply_as_palette">%1$s als App-Palette nutzen</string>
+  <string name="des_theme_colours">Theme-Farben</string>
+  <string name="des_bg">Hintergrund</string>
+  <string name="ip_hint">Kocher-IP-Adresse</string>
+  <string name="err_connect_first">Zuerst mit dem Kocher verbinden</string>
+  <string name="err_wait_ble">Zuerst auf BLE-Verbindung warten</string>
+  <string name="err_ble_power">BLE-Einschalten auf dieser Firmware nicht verfügbar</string>
+  <string name="err_ble_target">BLE-Zieltemperatur auf dieser Firmware nicht verfügbar</string>
+  <string name="err_ble_stop">BLE-Stopp auf dieser Firmware nicht verfügbar</string>
+  <string name="err_ble_not_conn">BLE nicht verbunden</string>
+  <string name="err_ble_hold">Warmhalten per BLE auf dieser Firmware nicht unterstützt</string>
+  <string name="err_ble_sched_unsup">Zeitplan per BLE auf dieser Firmware nicht unterstützt</string>
+  <string name="err_ble_sched_send">Zeitplan konnte nicht per BLE gesendet werden</string>
+  <string name="err_ble_sched_cancel">Zeitplan konnte nicht per BLE abgebrochen werden</string>
+  <string name="msg_heating_ble">Heizt per BLE</string>
+  <string name="msg_watching">Überwacht bis zum Abschalten</string>
+  <string name="err_temp_range">Temperatur zwischen %1$s eingeben</string>
+  <string name="msg_closest_temp">Nächste akzeptierte Temp.: %1$s</string>
+  <string name="err_max_favs">Max. 4 Favoriten auf Brühen. Erst einen abwählen.</string>
+  <string name="err_max_presets">Max. 8 Vorlagen. Eine bearbeiten oder löschen.</string>
+  <string name="msg_units_changed">Einheiten geändert</string>
+  <string name="msg_sim_active_toast">Simulation aktiv — zum Verbinden in Einstellungen deaktivieren</string>
+  <string name="msg_scanning_ble">Suche Kocher per BLE…</string>
+  <string name="err_enter_ip">IP-Adresse eingeben, z. B. 192.168.1.50</string>
+  <string name="msg_connecting">Verbinde…</string>
+  <string name="err_stop_before_change">Heizen stoppen vor Kocher-Wechsel</string>
+  <string name="msg_connected">Verbunden</string>
+  <string name="msg_scanning_kettle">Suche Kocher…</string>
+  <string name="msg_no_kettle">Kein Kocher gefunden</string>
+  <string name="msg_found_connecting">%1$s gefunden · Verbinde…</string>
+  <string name="msg_found_many">%1$d Kocher gefunden</string>
+  <string name="msg_no_crash_log">Kein Fehlerprotokoll vorhanden</string>
+  <string name="msg_crash_cleared">Fehlerprotokoll gelöscht</string>
+  <string name="msg_crash_copied">Fehlerprotokoll kopiert</string>
+  <string name="msg_ble_only_on">Nur-BLE aktiv · Verbinden tippen</string>
+  <string name="msg_ble_fallback_on">BLE-Fallback aktiv</string>
+  <string name="msg_bt_denied">Bluetooth-Berechtigung verweigert</string>
+  <string name="msg_fresh_pun">Frischer Spruch!</string>
+  <string name="msg_unlocked">Freigeschaltet: %1$s</string>
+  <string name="msg_already_unlocked">%1$s bereits freigeschaltet!</string>
+  <string name="set_boil_lab">Koch-Labor</string>
+  <string name="notif_water_ready">Wasser ist bereit</string>
+  <string name="notif_reached">%1$s erreicht</string>
+  <string name="notif_heating_to">Heizt auf %1$s</string>
+  <string name="notif_holding">Hält %1$s</string>
+  <string name="notif_cooling_to">Kühlt auf %1$s ab</string>
+  <string name="notif_off_base">Kocher von der Basis genommen</string>
+  <string name="notif_place_base">Zum Überwachen auf Basis stellen</string>
+  <string name="notif_cant_reach">Kocher nicht erreichbar</string>
+  <string name="notif_check_wifi">WLAN-Verbindung prüfen</string>
+  <string name="notif_ble_nearby">Kocher in der Nähe lassen</string>
+  <string name="notif_disconnected">Getrennt</string>
+  <string name="notif_idle_body">Nach 15 Minuten Inaktivität.</string>
+  <string name="notif_hold_ended">Warmhalten beendet. Kocher ist aus.</string>
+  <string name="notif_wifi_lost">WLAN-Verbindung verloren.</string>
+  <string name="notif_connecting">Verbinde mit Kocher…</string>
+  <string name="notif_stop">Stopp</string>
+  <string name="notif_kettle_alert">Kocher-Warnung</string>
+  <string name="set_language">Sprache</string>
+  <string name="setup_welcome_sub">Präzise Steuerung für deinen Fellow Stagg EKG Kocher</string>
+  <string name="setup_choose_lang">Sprache wählen</string>
+  <string name="setup_prefs_title">Deine Einstellungen</string>
+  <string name="setup_prefs_sub">Jederzeit in den Einstellungen änderbar</string>
+  <string name="setup_find_title">Kocher finden</string>
+  <string name="setup_find_sub">Stelle sicher, dass dein Stagg EKG Pro im selben WLAN wie dein Smartphone ist.</string>
+  <string name="setup_continue">Weiter</string>
+  <string name="setup_back">Zurück</string>
+  <string name="setup_skip">Erstmal überspringen</string>
+  <string name="setup_get_started">Loslegen</string>
+  <string name="setup_manual_ip">Oder IP-Adresse manuell eingeben</string>
+  <string name="dbg_replay_setup">Willkommens-Setup wiederholen</string>
+  <string-array name="ready_puns">
+    <item>Bereit zum Aufgießen</item>
+    <item>Ruhe vor dem Kochen</item>
+    <item>Bohnen warten schon</item>
+    <item>Voll unter Dampf (gleich)</item>
+    <item>Zeit für Filterkaffee</item>
+    <item>Nicht nur schauen, Heizen tippen</item>
+    <item>Koffein-Standby</item>
+    <item>Zu Diensten deiner Tasse</item>
+    <item>Perfekt temperiert (bald)</item>
+    <item>Bereit für den ersten Schluck</item>
+    <item>Abwarten und Kaffee brühen</item>
+    <item>Wasser marsch?</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>Standard (Theme)</item>
+    <item>Sesam + Ahorn</item>
+    <item>Malzschokolade + Ahorn</item>
+    <item>Kieselgrau + Walnuss</item>
+    <item>Waldgrün + Walnuss</item>
+    <item>Wüstenrose + Ahorn</item>
+    <item>Mattschwarz</item>
+    <item>Mattschwarz + Walnuss</item>
+    <item>Mattweiß</item>
+    <item>Steinblau + Walnuss</item>
+    <item>Mattweiß + Ahorn</item>
+    <item>Rauchgrün + Ahorn</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>Obsidian</item>
+    <item>Graphit</item>
+    <item>Schiefer</item>
+    <item>Sturm</item>
+    <item>Kobalt</item>
+    <item>Fjord</item>
+    <item>Eukalyptus</item>
+    <item>Moos</item>
+    <item>Flechte</item>
+    <item>Espresso</item>
+    <item>Kakao</item>
+    <item>Ochsenblut</item>
+    <item>Pflaume</item>
+    <item>Terrakotta</item>
+    <item>Sienna</item>
+    <item>Rosaton</item>
+    <item>Ocker</item>
+    <item>Hafer</item>
+    <item>Warmer Nebel</item>
+    <item>Kreide</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>Räuchereiche</item>
+    <item>Esche</item>
+    <item>Kirsche</item>
+    <item>Teak</item>
+    <item>Olivenholz</item>
+    <item>Messing gebürstet</item>
+    <item>Kupfer patiniert</item>
+    <item>Stahl gebürstet</item>
+    <item>Gunmetal</item>
+    <item>Wie Körper</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>Mattschwarz</item>
+    <item>Kohle</item>
+    <item>Graphit</item>
+    <item>Zinn</item>
+    <item>Kieselgrau</item>
+    <item>Stahl gebürstet</item>
+    <item>Stein</item>
+    <item>Nebel</item>
+    <item>Kreide</item>
+    <item>Mattweiß</item>
+    <item>Espresso</item>
+    <item>Räucherwalnuss</item>
+    <item>Umbra</item>
+    <item>Treibholz</item>
+    <item>Taupe</item>
+    <item>Hafer</item>
+    <item>Leinen</item>
+    <item>Moos</item>
+    <item>Flechte</item>
+    <item>Salbeinebel</item>
+    <item>Schiefer</item>
+    <item>Sturm</item>
+    <item>Gletscher</item>
+    <item>Pflaumenasche</item>
+    <item>Mauve</item>
+    <item>Rosanebel</item>
+    <item>Ochsenblut</item>
+    <item>Wüstenrose</item>
+    <item>Karmesin</item>
+    <item>Terrakotta</item>
+    <item>Mahagoni</item>
+    <item>Malzschokolade</item>
+    <item>Aprikose</item>
+    <item>Kupfer</item>
+    <item>Gebrannte Sienna</item>
+    <item>Ton</item>
+    <item>Walnuss</item>
+    <item>Dunkle Röstung</item>
+    <item>Ahorn</item>
+    <item>Buttercreme</item>
+    <item>Messing</item>
+    <item>Honig</item>
+    <item>Ocker</item>
+    <item>Dunkeloliv</item>
+    <item>Pistazie</item>
+    <item>Zitrone</item>
+    <item>Matcha</item>
+    <item>Waldgrün</item>
+    <item>Minze</item>
+    <item>Smaragd</item>
+    <item>Eukalyptus</item>
+    <item>Tiefkiefer</item>
+    <item>Meerschaum</item>
+    <item>Lagune</item>
+    <item>Grünspan</item>
+    <item>Tiefsee</item>
+    <item>Himmel</item>
+    <item>Coelin</item>
+    <item>Hafenblau</item>
+    <item>Mitternacht</item>
+    <item>Immergrün</item>
+    <item>Kobalt</item>
+    <item>Steinblau</item>
+    <item>Aubergine</item>
+    <item>Lavendel</item>
+    <item>Indigo</item>
+    <item>Iris</item>
+    <item>Feige</item>
+    <item>Glyzinie</item>
+    <item>Orchidee</item>
+    <item>Maulbeere</item>
+    <item>Bordeaux</item>
+    <item>Warmrosa</item>
+    <item>Pfingstrose</item>
+    <item>Beere</item>
+  </string-array>
+  <string name="setup_done_title">Alles bereit</string>
+  <string name="setup_done_sub">Dein Wasserkocher ist verbunden und startklar.</string>
+  <string name="setup_done_btn">Los geht’s</string>
+  <string name="dur_s">%1$s s</string>
+  <string name="dur_ms">%1$s Min. %2$s s</string>
+  <string name="setup_notif_title">Benachrichtigungen</string>
+  <string name="setup_notif_sub">Fertig-Hinweise und Live-Status</string>
+  <string name="setup_allow">Erlauben</string>
+  <string name="setup_allowed">Erlaubt</string>
+  <string name="msg_unlock_c1">Koffein-Hex! Freigeschaltet: %1$s</string>
+  <string name="msg_unlock_c2">Klassischer CSS-Geschmack. Freigeschaltet: %1$s</string>
+  <string name="msg_unlock_c3">Pures Industriedesign. Freigeschaltet: %1$s</string>
+</resources>

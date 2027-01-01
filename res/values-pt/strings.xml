@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">Preparar</string>
+  <string name="tab_presets">Predef.</string>
+  <string name="tab_history">Histórico</string>
+  <string name="title_settings">Ajustes</string>
+  <string name="dial_target">ALVO</string>
+  <string name="status_not_connected">Desconectado</string>
+  <string name="status_no_connection">Sem conexão</string>
+  <string name="status_ready">Pronto</string>
+  <string name="status_heating">Aquecendo</string>
+  <string name="status_holding">Mantendo</string>
+  <string name="status_holding_left">Mant. · %1$s</string>
+  <string name="status_cooling">Esfriando</string>
+  <string name="status_off_base">Fora da base</string>
+  <string name="status_in_menu">No menu</string>
+  <string name="conn_connect">Conectar</string>
+  <string name="conn_disconnect">Desconectar</string>
+  <string name="conn_simulated">Simulado</string>
+  <string name="conn_sim_active">Chaleira simulada (conexão real bloqueada)</string>
+  <string name="conn_ble_only_off">Só BLE · Desconectado</string>
+  <string name="conn_ble_connected">Conectado via BLE%1$s</string>
+  <string name="conn_ble_connecting">Conectando via BLE…</string>
+  <string name="conn_ble_fallback">Conectado via reserva BLE%1$s</string>
+  <string name="conn_no_wifi">Sem Wi-Fi · conecte-se para achar a chaleira</string>
+  <string name="conn_cant_reach">Chaleira inacessível</string>
+  <string name="conn_connected_to">Conectado a %1$s</string>
+  <string name="no_wifi_msg">Conecte-se ao Wi-Fi para alcançar a chaleira</string>
+  <string name="dial_searching">Procurando chaleira…</string>
+  <string name="dial_tap_connect">Toque para conectar</string>
+  <string name="dial_tap_find">Toque para procurar</string>
+  <string name="water_temp">Água %1$s</string>
+  <string name="water_temp_preview">Água %1$s (Prévia)</string>
+  <string name="water_temp_sim">Água %1$s (Sim)</string>
+  <string name="water_temp_sim_mult">Água %1$s (Sim %2$s)</string>
+  <string name="btn_heat">Aquecer</string>
+  <string name="btn_tap_to_stop">%1$s · toque para parar</string>
+  <string name="btn_stopping">Parando…</string>
+  <string name="btn_starting">Iniciando…</string>
+  <string name="hdr_favourites">FAVORITOS</string>
+  <string name="btn_all_presets">Ver todos ›</string>
+  <string name="no_favourites">Sem favoritos — adicione em Predef.</string>
+  <string name="sched_add">Agendar aquecimento</string>
+  <string name="sched_sub">Aquecer automaticamente no horário</string>
+  <string name="sched_saving">Salvando…</string>
+  <string name="sched_cancelling">Cancelando…</string>
+  <string name="sched_once">Uma vez</string>
+  <string name="sched_daily">Diário</string>
+  <string name="btn_cancel">Cancelar</string>
+  <string name="btn_find_kettle">Buscar chaleira</string>
+  <string name="btn_searching">Buscando…</string>
+  <string name="btn_continue_offline">Continuar sem conectar</string>
+  <string name="presets_sub">Favorite até 4 opções para a tela Preparar</string>
+  <string name="preset_edit">Editar predefinição</string>
+  <string name="preset_name">Nome</string>
+  <string name="preset_temp">Temperatura</string>
+  <string name="preset_tap_adjust">Toque para ajustar</string>
+  <string name="preset_hold">Manter aquecido</string>
+  <string name="preset_hold_sub">Aplicado ao tocar nesta predefinição</string>
+  <string name="preset_sched_this">Agendar esta temperatura</string>
+  <string name="btn_save">Salvar</string>
+  <string name="btn_delete">Excluir</string>
+  <string name="btn_clear">Limpar</string>
+  <string name="btn_close">Fechar</string>
+  <string name="btn_view">Ver</string>
+  <string name="hist_empty_title">Sem histórico ainda</string>
+  <string name="hist_empty_sub">Inicie um preparo para registrar temperatura inicial, alvo e tempo.</string>
+  <string name="hist_completed">Concluído</string>
+  <string name="hist_cancelled">Cancelado</string>
+  <string name="hist_start">Início</string>
+  <string name="hist_target">Alvo</string>
+  <string name="hist_time_to_target">Tempo</string>
+  <string name="hist_ran_for">Duração</string>
+  <string name="sched_sheet_title">Agendar aquecimento</string>
+  <string name="sched_start_in">Iniciar em</string>
+  <string name="sched_start_at">Iniciar às</string>
+  <string name="sched_min">min</string>
+  <string name="sched_type_time">Digitar horário</string>
+  <string name="sched_starts_at">Inicia</string>
+  <string name="sched_save">Salvar agenda</string>
+  <string name="sec_connection">Conexão</string>
+  <string name="sec_appearance">Aparência</string>
+  <string name="sec_preferences">Preferências</string>
+  <string name="sec_experimental">Experimental</string>
+  <string name="set_theme">Tema</string>
+  <string name="theme_auto">Auto</string>
+  <string name="theme_light">Claro</string>
+  <string name="theme_dark">Escuro</string>
+  <string name="theme_designer">Designer</string>
+  <string name="theme_sys_dark">Sistema (Escuro)</string>
+  <string name="theme_sys_light">Sistema (Claro)</string>
+  <string name="theme_tap_designer">Toque em Designer para personalizar</string>
+  <string name="set_amoled">Preto AMOLED</string>
+  <string name="set_amoled_sub">Preto puro em vez de café escuro</string>
+  <string name="set_text_size">Tamanho do texto</string>
+  <string name="set_text_size_sub" formatted="false">Toque em % para voltar a 100%</string>
+  <string name="set_mono">Barra monocromática</string>
+  <string name="set_mono_sub">Usar cor de destaque sem degradê</string>
+  <string name="set_kettle_colour">Cor da chaleira</string>
+  <string name="set_kettle_colour_sub">Escolha um acabamento Fellow Stagg EKG</string>
+  <string name="set_gradient">Degradê de fundo</string>
+  <string name="set_bubbles">Bolhas</string>
+  <string name="set_wisps">Vapor</string>
+  <string name="set_glow">Brilho da chaleira</string>
+  <string name="grad_solid">Sólido</string>
+  <string name="grad_linear">Linear</string>
+  <string name="grad_radial">Radial</string>
+  <string name="grad_diagonal">Diagonal</string>
+  <string name="grad_horizon">Horizonte</string>
+  <string name="grad_ambient">Ambiente</string>
+  <string name="bub_classic">Clássico</string>
+  <string name="bub_microfoam">Microespuma</string>
+  <string name="bub_vortex">Vórtice</string>
+  <string name="bub_geyser">Gêiser</string>
+  <string name="bub_orbit">Órbita</string>
+  <string name="bub_ripple">Onda</string>
+  <string name="wisp_classic">Clássico</string>
+  <string name="wisp_plume">Pluma</string>
+  <string name="wisp_billow">Nuvem</string>
+  <string name="wisp_ribbon">Fita</string>
+  <string name="wisp_prism">Prisma</string>
+  <string name="wisp_braid">Trança</string>
+  <string name="glow_off">Deslig.</string>
+  <string name="glow_studio">Studio</string>
+  <string name="glow_thermal">Térmico</string>
+  <string name="glow_aura">Aura</string>
+  <string name="glow_pulse">Pulso</string>
+  <string name="glow_stovetop">Fogão</string>
+  <string name="set_units">Unidades</string>
+  <string name="set_time_fmt">Formato de hora</string>
+  <string name="set_hold_default">Padrão quando a predefinição não define</string>
+  <string name="set_off">Deslig.</string>
+  <string name="set_ready_alert">Alerta de pronto</string>
+  <string name="set_ready_alert_sub">Avisar ao atingir a temperatura</string>
+  <string name="set_persist_notif">Notificação fixa</string>
+  <string name="set_persist_notif_sub">Ajuda a manter a conexão em segundo plano</string>
+  <string name="set_idle">Desconectar em 15 min</string>
+  <string name="set_idle_sub">Desconectar após 15 min sem uso</string>
+  <string name="set_punny">Frases divertidas</string>
+  <string name="set_punny_sub">Exibir um trocadilho de café ao ficar pronto</string>
+  <string name="set_crash_log">Último log de erro</string>
+  <string name="set_crash_log_sub">Toque para ver, copiar ou limpar</string>
+  <string name="btn_copy_log">Copiar log</string>
+  <string name="set_ble_fallback">Reserva BLE</string>
+  <string name="set_ble_fallback_sub">Usar Bluetooth se o Wi-Fi cair (1.2.26+)</string>
+  <string name="set_ble_only">Modo só BLE</string>
+  <string name="set_ble_only_sub">Ignorar Wi-Fi e conectar por Bluetooth</string>
+  <string name="set_haptics">Retorno tátil</string>
+  <string name="set_haptics_sub">Vibração sutil no dial e botões</string>
+  <string name="dbg_sim_conn">Simular conexão</string>
+  <string name="dbg_sim_conn_sub">Bloqueia conexão real</string>
+  <string name="dbg_preview_boil">Prévia de fervura</string>
+  <string name="dbg_preview_boil_sub">Simula bolhas, vapor e brilho no dial</string>
+  <string name="dbg_sim_boil">Simular fervura completa</string>
+  <string name="dbg_sim_boil_sub">Curva PID Stagg real (6m 49s a 1×)</string>
+  <string name="dbg_sim_speed">Velocidade sim.</string>
+  <string name="dbg_water_temp">Temp. água (debug)</string>
+  <string name="dbg_lang">Idioma (Debug)</string>
+  <string name="dbg_lang_sys">Sistema</string>
+  <string name="dbg_lock">Bloquear debug</string>
+  <string name="des_matches_theme">Segue o tema Designer</string>
+  <string name="des_fellow_sub">Corpos foscos e detalhes naturais estilo Fellow</string>
+  <string name="des_body">CORPO</string>
+  <string name="des_handle">ALÇA E TAMPA</string>
+  <string name="des_apply_finish">Aplicar acabamento</string>
+  <string name="des_hex_btn">Hex Designer · Seletor hex</string>
+  <string name="des_hex_sub">Escolha qualquer cor hex para corpo e destaque</string>
+  <string name="des_apply_hex">Aplicar acabamento hex</string>
+  <string name="des_sheet_sub">Gerador de paleta de tema</string>
+  <string name="des_use_kettle">Usar cores da chaleira</string>
+  <string name="des_apply">Aplicar</string>
+  <string name="des_apply_theme">Aplicar cores do tema</string>
+  <string name="des_seg_body">Corpo</string>
+  <string name="des_seg_accent">Destaque</string>
+  <string name="hold_set">Definir</string>
+  <string name="hold_default">Padrão</string>
+  <string name="hold_min_val">%1$d min</string>
+  <string name="hold_badge_off"> · Sem mant.</string>
+  <string name="hold_badge_min"> · Mant. %1$dm</string>
+  <string name="preset_hold_off">Sem mant.</string>
+  <string name="preset_hold_min">Mant. %1$dm</string>
+  <string name="preset_boil">Ferver</string>
+  <string name="preset_numbered">Predef. %1$d</string>
+  <string name="preset_favourite">Favorito</string>
+  <string name="preset_tap_edit">Toque para editar</string>
+  <string name="preset_name_hint">Nome opcional (ex. Café)</string>
+  <string name="preset_deleted">Predefinição excluída</string>
+  <string name="preset_reset_title">Redefinir predefinições?</string>
+  <string name="preset_reset_sub">Restaura 80, 85, 93 e Ferver (100°C) e remove as outras.</string>
+  <string name="btn_reset">Redefinir</string>
+  <string name="presets_reset_done">Predefinições redefinidas</string>
+  <string name="btn_add">+ Novo</string>
+  <string name="btn_edit">Editar</string>
+  <string name="btn_choose">Escolher</string>
+  <string name="btn_done">Pronto</string>
+  <string name="btn_keep">Manter</string>
+  <string name="hist_stopped">Parado</string>
+  <string name="hist_lifted">Levantada</string>
+  <string name="hist_deleted">Entrada excluída</string>
+  <string name="chart_no_data">Nenhuma curva registrada neste preparo</string>
+  <string name="sched_warn">Encha a chaleira antes. A segurança do app não cobre aquecimento agendado.</string>
+  <string name="sched_daily_at">Diário às %1$s</string>
+  <string name="sched_tomorrow_at">Amanhã às %1$s</string>
+  <string name="sched_today_at">Hoje às %1$s</string>
+  <string name="sched_use_wheels">Usar roletas</string>
+  <string name="sched_sent_ble">Agenda enviada via BLE</string>
+  <string name="sched_saved">Agenda salva</string>
+  <string name="sched_cancel_title">Cancelar agenda?</string>
+  <string name="sched_cancel_btn">Cancelar agenda</string>
+  <string name="sched_cancelled_ble">Agenda cancelada via BLE</string>
+  <string name="sched_cancelled">Agenda cancelada</string>
+  <string name="temp_set_title">Definir temperatura</string>
+  <string name="temp_brew_title">Temperatura de preparo</string>
+  <string name="temp_slide_hint">Deslize ou toque em − / +</string>
+  <string name="temp_step_c">Passo de 0,5 °C</string>
+  <string name="temp_step_f">Passo de 1 °F</string>
+  <string name="temp_save_preset">Salvar predef.</string>
+  <string name="des_fellow_palette_sub">Paleta curada de corpo e destaque</string>
+  <string name="des_custom">Pers.</string>
+  <string name="des_hue">Matiz</string>
+  <string name="des_sat">Saturação</string>
+  <string name="des_bri">Brilho</string>
+  <string name="des_hex_applied">Acabamento hex aplicado</string>
+  <string name="des_kettle_palette">Paleta da chaleira</string>
+  <string name="des_apply_as_palette">Aplicar %1$s como paleta do app</string>
+  <string name="des_theme_colours">Cores do tema</string>
+  <string name="des_bg">Fundo</string>
+  <string name="ip_hint">Endereço IP da chaleira</string>
+  <string name="err_connect_first">Conecte-se à chaleira primeiro</string>
+  <string name="err_wait_ble">Aguarde a conexão BLE primeiro</string>
+  <string name="err_ble_power">Comando de ligar por BLE indisponível neste firmware</string>
+  <string name="err_ble_target">Ajuste de alvo por BLE indisponível neste firmware</string>
+  <string name="err_ble_stop">Parada por BLE indisponível neste firmware</string>
+  <string name="err_ble_not_conn">BLE desconectado</string>
+  <string name="err_ble_hold">Manter aquecido por BLE não suportado neste firmware</string>
+  <string name="err_ble_sched_unsup">Agendamento por BLE não suportado neste firmware</string>
+  <string name="err_ble_sched_send">Não foi possível enviar a agenda via BLE</string>
+  <string name="err_ble_sched_cancel">Não foi possível cancelar a agenda via BLE</string>
+  <string name="msg_heating_ble">Aquecendo via BLE</string>
+  <string name="msg_watching">Monitorando até desligar</string>
+  <string name="err_temp_range">Digite uma temperatura entre %1$s</string>
+  <string name="msg_closest_temp">Valor mais próximo aceito: %1$s</string>
+  <string name="err_max_favs">Máximo de 4 favoritos em Preparar. Remova um antes.</string>
+  <string name="err_max_presets">Limite de 8 predefinições. Edite ou exclua uma.</string>
+  <string name="msg_units_changed">Unidades alteradas</string>
+  <string name="msg_sim_active_toast">Simulação ativa — desative em Ajustes para conectar</string>
+  <string name="msg_scanning_ble">Buscando chaleira via BLE…</string>
+  <string name="err_enter_ip">Digite o IP da chaleira, ex. 192.168.1.50</string>
+  <string name="msg_connecting">Conectando…</string>
+  <string name="err_stop_before_change">Pare o aquecimento antes de trocar de chaleira</string>
+  <string name="msg_connected">Conectado</string>
+  <string name="msg_scanning_kettle">Buscando chaleira…</string>
+  <string name="msg_no_kettle">Nenhuma chaleira encontrada</string>
+  <string name="msg_found_connecting">Encontrada %1$s · Conectando…</string>
+  <string name="msg_found_many">%1$d chaleiras encontradas</string>
+  <string name="msg_no_crash_log">Nenhum log de erro salvo</string>
+  <string name="msg_crash_cleared">Log de erro limpo</string>
+  <string name="msg_crash_copied">Log de erro copiado</string>
+  <string name="msg_ble_only_on">Modo só BLE ativo · toque em Conectar</string>
+  <string name="msg_ble_fallback_on">Reserva BLE ativada</string>
+  <string name="msg_bt_denied">Permissão de Bluetooth negada</string>
+  <string name="msg_fresh_pun">Nova frase!</string>
+  <string name="msg_unlocked">Desbloqueado: %1$s</string>
+  <string name="msg_already_unlocked">%1$s já desbloqueado!</string>
+  <string name="set_boil_lab">Lab de fervura</string>
+  <string name="notif_water_ready">Água pronta</string>
+  <string name="notif_reached">Atingiu %1$s</string>
+  <string name="notif_heating_to">Aquecendo a %1$s</string>
+  <string name="notif_holding">Mantendo %1$s</string>
+  <string name="notif_cooling_to">Esfriando a %1$s</string>
+  <string name="notif_off_base">Chaleira fora da base</string>
+  <string name="notif_place_base">Coloque na base para monitorar</string>
+  <string name="notif_cant_reach">Chaleira inacessível</string>
+  <string name="notif_check_wifi">Verifique a conexão Wi-Fi</string>
+  <string name="notif_ble_nearby">Mantenha a chaleira perto</string>
+  <string name="notif_disconnected">Desconectado</string>
+  <string name="notif_idle_body">Após 15 minutos sem atividade.</string>
+  <string name="notif_hold_ended">Manter aquecido encerrado. Chaleira desligada.</string>
+  <string name="notif_wifi_lost">Conexão Wi-Fi perdida.</string>
+  <string name="notif_connecting">Conectando à chaleira…</string>
+  <string name="notif_stop">Parar</string>
+  <string name="notif_kettle_alert">Alerta da chaleira</string>
+  <string name="set_language">Idioma</string>
+  <string name="setup_welcome_sub">Controle preciso para sua chaleira Fellow Stagg EKG</string>
+  <string name="setup_choose_lang">Escolha seu idioma</string>
+  <string name="setup_prefs_title">Suas preferências</string>
+  <string name="setup_prefs_sub">Você pode alterar isso a qualquer momento em Ajustes</string>
+  <string name="setup_find_title">Encontre sua chaleira</string>
+  <string name="setup_find_sub">Verifique se a Stagg EKG Pro está na mesma rede Wi-Fi que o celular.</string>
+  <string name="setup_continue">Continuar</string>
+  <string name="setup_back">Voltar</string>
+  <string name="setup_skip">Pular por enquanto</string>
+  <string name="setup_get_started">Começar</string>
+  <string name="setup_manual_ip">Ou digite o endereço IP manualmente</string>
+  <string name="dbg_replay_setup">Rever tela inicial</string>
+  <string-array name="ready_puns">
+    <item>Pronto para passar</item>
+    <item>Calma antes da fervura</item>
+    <item>Só falta o café</item>
+    <item>A serviço da sua xícara</item>
+    <item>Não fique olhando, toque Aquecer</item>
+    <item>Esperando sua dose de cafeína</item>
+    <item>Pronto pro primeiro gole</item>
+    <item>Paciência em infusão</item>
+    <item>A todo vapor (quase)</item>
+    <item>Água no ponto</item>
+    <item>Hora do coado</item>
+    <item>Pronto para fluir</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>Padrão (Tema)</item>
+    <item>Gergelim + Bordo</item>
+    <item>Chocolate maltado + Bordo</item>
+    <item>Cinza seixo + Nogueira</item>
+    <item>Floresta + Nogueira</item>
+    <item>Rosa deserto + Bordo</item>
+    <item>Preto fosco</item>
+    <item>Preto fosco + Nogueira</item>
+    <item>Branco fosco</item>
+    <item>Azul pedra + Nogueira</item>
+    <item>Branco fosco + Bordo</item>
+    <item>Verde fumaça + Bordo</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>Obsidiana</item>
+    <item>Grafite</item>
+    <item>Ardósia</item>
+    <item>Tempestade</item>
+    <item>Cobalto</item>
+    <item>Fiorde</item>
+    <item>Eucalipto</item>
+    <item>Musgo</item>
+    <item>Líquen</item>
+    <item>Espresso</item>
+    <item>Cacau</item>
+    <item>Sangue de boi</item>
+    <item>Ameixa</item>
+    <item>Terracota</item>
+    <item>Siena</item>
+    <item>Argila rosa</item>
+    <item>Ocre</item>
+    <item>Aveia</item>
+    <item>Névoa quente</item>
+    <item>Giz</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>Carvalho defumado</item>
+    <item>Freixo</item>
+    <item>Cerejeira</item>
+    <item>Teca</item>
+    <item>Oliveira</item>
+    <item>Latão escovado</item>
+    <item>Cobre envelhecido</item>
+    <item>Aço escovado</item>
+    <item>Chumbo</item>
+    <item>Igual ao corpo</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>Preto fosco</item>
+    <item>Carvão</item>
+    <item>Grafite</item>
+    <item>Estanho</item>
+    <item>Cinza seixo</item>
+    <item>Aço escovado</item>
+    <item>Pedra</item>
+    <item>Névoa</item>
+    <item>Giz</item>
+    <item>Branco fosco</item>
+    <item>Espresso</item>
+    <item>Nogueira defumada</item>
+    <item>Sombra</item>
+    <item>Madeira flutuante</item>
+    <item>Taupe</item>
+    <item>Aveia</item>
+    <item>Linho</item>
+    <item>Musgo</item>
+    <item>Líquen</item>
+    <item>Névoa sálvia</item>
+    <item>Ardósia</item>
+    <item>Tempestade</item>
+    <item>Geleira</item>
+    <item>Ameixa cinza</item>
+    <item>Malva</item>
+    <item>Névoa rosa</item>
+    <item>Sangue de boi</item>
+    <item>Rosa deserto</item>
+    <item>Carmesim</item>
+    <item>Terracota</item>
+    <item>Mogno</item>
+    <item>Chocolate maltado</item>
+    <item>Damasco</item>
+    <item>Cobre</item>
+    <item>Siena queimada</item>
+    <item>Argila</item>
+    <item>Nogueira</item>
+    <item>Torra escura</item>
+    <item>Bordo</item>
+    <item>Creme</item>
+    <item>Latão</item>
+    <item>Mel</item>
+    <item>Ocre</item>
+    <item>Oliva escuro</item>
+    <item>Pistache</item>
+    <item>Cidra</item>
+    <item>Matcha</item>
+    <item>Floresta</item>
+    <item>Menta</item>
+    <item>Esmeralda</item>
+    <item>Eucalipto</item>
+    <item>Pinho profundo</item>
+    <item>Espuma do mar</item>
+    <item>Lagoa</item>
+    <item>Azinhavre</item>
+    <item>Abismo</item>
+    <item>Céu</item>
+    <item>Cerúleo</item>
+    <item>Azul porto</item>
+    <item>Meia-noite</item>
+    <item>Pervinca</item>
+    <item>Cobalto</item>
+    <item>Azul pedra</item>
+    <item>Berinjela</item>
+    <item>Lavanda</item>
+    <item>Índigo</item>
+    <item>Íris</item>
+    <item>Figo</item>
+    <item>Glicínia</item>
+    <item>Orquídea</item>
+    <item>Amora</item>
+    <item>Bordô</item>
+    <item>Rosa quente</item>
+    <item>Peônia</item>
+    <item>Fruta vermelha</item>
+  </string-array>
+  <string name="setup_done_title">Tudo pronto</string>
+  <string name="setup_done_sub">Sua chaleira está conectada e pronta para preparar.</string>
+  <string name="setup_done_btn">Começar</string>
+  <string name="dur_s">%1$ss</string>
+  <string name="dur_ms">%1$smin %2$ss</string>
+  <string name="setup_notif_title">Notificações</string>
+  <string name="setup_notif_sub">Alertas de água pronta e status ao vivo</string>
+  <string name="setup_allow">Permitir</string>
+  <string name="setup_allowed">Permitido</string>
+  <string name="msg_unlock_c1">Hex cafeinado! Desbloqueado: %1$s</string>
+  <string name="msg_unlock_c2">Gosto CSS clássico. Desbloqueado: %1$s</string>
+  <string name="msg_unlock_c3">Puro design industrial. Desbloqueado: %1$s</string>
+</resources>

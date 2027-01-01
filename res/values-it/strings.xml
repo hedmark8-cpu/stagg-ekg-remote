@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">Prepara</string>
+  <string name="tab_presets">Preset</string>
+  <string name="tab_history">Storico</string>
+  <string name="title_settings">Impostazioni</string>
+  <string name="dial_target">OBIETTIVO</string>
+  <string name="status_not_connected">Non connesso</string>
+  <string name="status_no_connection">Nessuna connessione</string>
+  <string name="status_ready">Pronto</string>
+  <string name="status_heating">Riscalda</string>
+  <string name="status_holding">Mantiene</string>
+  <string name="status_holding_left">Mant. · %1$s</string>
+  <string name="status_cooling">Raffredda</string>
+  <string name="status_off_base">Fuori base</string>
+  <string name="status_in_menu">Nel menu</string>
+  <string name="conn_connect">Connetti</string>
+  <string name="conn_disconnect">Disconnetti</string>
+  <string name="conn_simulated">Simulato</string>
+  <string name="conn_sim_active">Bollitore simulato (connessione reale bloccata)</string>
+  <string name="conn_ble_only_off">Solo BLE · Non connesso</string>
+  <string name="conn_ble_connected">Connesso via BLE%1$s</string>
+  <string name="conn_ble_connecting">Connessione BLE…</string>
+  <string name="conn_ble_fallback">Connesso via backup BLE%1$s</string>
+  <string name="conn_no_wifi">Nessun Wi-Fi · connettiti per il bollitore</string>
+  <string name="conn_cant_reach">Bollitore non raggiungibile</string>
+  <string name="conn_connected_to">Connesso a %1$s</string>
+  <string name="no_wifi_msg">Connettiti al Wi-Fi per raggiungere il bollitore</string>
+  <string name="dial_searching">Ricerca bollitore…</string>
+  <string name="dial_tap_connect">Tocca per connettere</string>
+  <string name="dial_tap_find">Tocca per cercare</string>
+  <string name="water_temp">Acqua %1$s</string>
+  <string name="water_temp_preview">Acqua %1$s (Antepr.)</string>
+  <string name="water_temp_sim">Acqua %1$s (Sim)</string>
+  <string name="water_temp_sim_mult">Acqua %1$s (Sim %2$s)</string>
+  <string name="btn_heat">Scalda</string>
+  <string name="btn_tap_to_stop">%1$s · tocca per fermare</string>
+  <string name="btn_stopping">Arresto…</string>
+  <string name="btn_starting">Avvio…</string>
+  <string name="hdr_favourites">PREFERITI</string>
+  <string name="btn_all_presets">Tutti i preset ›</string>
+  <string name="no_favourites">Nessun preferito — aggiungilo in Preset</string>
+  <string name="sched_add">Aggiungi programma</string>
+  <string name="sched_sub">Scalda automaticamente a un’ora fissa</string>
+  <string name="sched_saving">Salvataggio…</string>
+  <string name="sched_cancelling">Annullamento…</string>
+  <string name="sched_once">Una volta</string>
+  <string name="sched_daily">Ogni giorno</string>
+  <string name="btn_cancel">Annulla</string>
+  <string name="btn_find_kettle">Trova bollitore</string>
+  <string name="btn_searching">Ricerca…</string>
+  <string name="btn_continue_offline">Continua senza connettere</string>
+  <string name="presets_sub">Scegli fino a 4 preferiti per la schermata Prepara</string>
+  <string name="preset_edit">Modifica preset</string>
+  <string name="preset_name">Nome</string>
+  <string name="preset_temp">Temperatura</string>
+  <string name="preset_tap_adjust">Tocca per regolare</string>
+  <string name="preset_hold">Mantenimento</string>
+  <string name="preset_hold_sub">Applicato quando tocchi questo preset</string>
+  <string name="preset_sched_this">Programma questa temperatura</string>
+  <string name="btn_save">Salva</string>
+  <string name="btn_delete">Elimina</string>
+  <string name="btn_clear">Cancella</string>
+  <string name="btn_close">Chiudi</string>
+  <string name="btn_view">Vedi</string>
+  <string name="hist_empty_title">Nessuna cronologia</string>
+  <string name="hist_empty_sub">Avvia un riscaldamento da Prepara per salvare temperature e durata.</string>
+  <string name="hist_completed">Completato</string>
+  <string name="hist_cancelled">Annullato</string>
+  <string name="hist_start">Inizio</string>
+  <string name="hist_target">Obiettivo</string>
+  <string name="hist_time_to_target">Tempo</string>
+  <string name="hist_ran_for">Durata</string>
+  <string name="sched_sheet_title">Programma bollitore</string>
+  <string name="sched_start_in">Tra</string>
+  <string name="sched_start_at">Alle</string>
+  <string name="sched_min">min</string>
+  <string name="sched_type_time">Digita orario</string>
+  <string name="sched_starts_at">Avvio</string>
+  <string name="sched_save">Salva programma</string>
+  <string name="sec_connection">Connessione</string>
+  <string name="sec_appearance">Aspetto</string>
+  <string name="sec_preferences">Preferenze</string>
+  <string name="sec_experimental">Sperimentale</string>
+  <string name="set_theme">Tema</string>
+  <string name="theme_auto">Auto</string>
+  <string name="theme_light">Chiaro</string>
+  <string name="theme_dark">Scuro</string>
+  <string name="theme_designer">Designer</string>
+  <string name="theme_sys_dark">Sistema (Scuro)</string>
+  <string name="theme_sys_light">Sistema (Chiaro)</string>
+  <string name="theme_tap_designer">Tocca Designer per personalizzare</string>
+  <string name="set_amoled">Nero AMOLED</string>
+  <string name="set_amoled_sub">Nero puro invece di caffè scuro</string>
+  <string name="set_text_size">Dimensione testo</string>
+  <string name="set_text_size_sub" formatted="false">Tocca % per ripristinare 100%</string>
+  <string name="set_mono">Barra monocromatica</string>
+  <string name="set_mono_sub">Usa colore d’accento senza sfumatura</string>
+  <string name="set_kettle_colour">Colore bollitore</string>
+  <string name="set_kettle_colour_sub">Scegli una finitura Fellow Stagg EKG</string>
+  <string name="set_gradient">Sfondo sfumato</string>
+  <string name="set_bubbles">Bolle</string>
+  <string name="set_wisps">Vapore</string>
+  <string name="set_glow">Alone bollitore</string>
+  <string name="grad_solid">Pieno</string>
+  <string name="grad_linear">Lineare</string>
+  <string name="grad_radial">Radiale</string>
+  <string name="grad_diagonal">Diagonale</string>
+  <string name="grad_horizon">Orizzonte</string>
+  <string name="grad_ambient">Ambiente</string>
+  <string name="bub_classic">Classico</string>
+  <string name="bub_microfoam">Microschiuma</string>
+  <string name="bub_vortex">Vortice</string>
+  <string name="bub_geyser">Geyser</string>
+  <string name="bub_orbit">Orbita</string>
+  <string name="bub_ripple">Onda</string>
+  <string name="wisp_classic">Classico</string>
+  <string name="wisp_plume">Pennacchio</string>
+  <string name="wisp_billow">Nuvola</string>
+  <string name="wisp_ribbon">Nastro</string>
+  <string name="wisp_prism">Prisma</string>
+  <string name="wisp_braid">Treccia</string>
+  <string name="glow_off">No</string>
+  <string name="glow_studio">Studio</string>
+  <string name="glow_thermal">Termico</string>
+  <string name="glow_aura">Aura</string>
+  <string name="glow_pulse">Impulso</string>
+  <string name="glow_stovetop">Fornello</string>
+  <string name="set_units">Unità temperatura</string>
+  <string name="set_time_fmt">Formato ora</string>
+  <string name="set_hold_default">Predefinito se il preset non lo imposta</string>
+  <string name="set_off">No</string>
+  <string name="set_ready_alert">Avviso pronto</string>
+  <string name="set_ready_alert_sub">Avvisa al raggiungimento della temperatura</string>
+  <string name="set_persist_notif">Notifica fissa</string>
+  <string name="set_persist_notif_sub">Mantiene attiva la connessione in background</string>
+  <string name="set_idle">Timeout 15 min</string>
+  <string name="set_idle_sub">Disconnetti dopo 15 min di inattività</string>
+  <string name="set_punny">Frasi simpatiche</string>
+  <string name="set_punny_sub">Mostra una battuta sul caffè quando pronto</string>
+  <string name="set_crash_log">Ultimo log errori</string>
+  <string name="set_crash_log_sub">Tocca per vedere, copiare o cancellare</string>
+  <string name="btn_copy_log">Copia log</string>
+  <string name="set_ble_fallback">Backup BLE</string>
+  <string name="set_ble_fallback_sub">Usa Bluetooth se cade il Wi-Fi (1.2.26+)</string>
+  <string name="set_ble_only">Solo BLE</string>
+  <string name="set_ble_only_sub">Salta il Wi-Fi e connetti via Bluetooth</string>
+  <string name="set_haptics">Feedback aptico</string>
+  <string name="set_haptics_sub">Leggera vibrazione su ghiera e tasti</string>
+  <string name="dbg_sim_conn">Simula connessione</string>
+  <string name="dbg_sim_conn_sub">Blocca la connessione reale</string>
+  <string name="dbg_preview_boil">Anteprima bollitura</string>
+  <string name="dbg_preview_boil_sub">Simula bolle, vapore e alone sulla ghiera</string>
+  <string name="dbg_sim_boil">Simula bollitura completa</string>
+  <string name="dbg_sim_boil_sub">Curva PID Stagg reale (6m 49s a 1×)</string>
+  <string name="dbg_sim_speed">Velocità sim.</string>
+  <string name="dbg_water_temp">Temp. acqua (debug)</string>
+  <string name="dbg_lang">Lingua (Debug)</string>
+  <string name="dbg_lang_sys">Sistema</string>
+  <string name="dbg_lock">Blocca debug</string>
+  <string name="des_matches_theme">Segue il tema Designer</string>
+  <string name="des_fellow_sub">Corpi opachi e accenti naturali stile Fellow</string>
+  <string name="des_body">CORPO</string>
+  <string name="des_handle">MANICO E COPERCHIO</string>
+  <string name="des_apply_finish">Applica finitura</string>
+  <string name="des_hex_btn">Hex Designer · Selettore hex</string>
+  <string name="des_hex_sub">Scegli qualsiasi colore hex per corpo e accento</string>
+  <string name="des_apply_hex">Applica finitura hex</string>
+  <string name="des_sheet_sub">Generatore palette tema</string>
+  <string name="des_use_kettle">Usa colori del bollitore</string>
+  <string name="des_apply">Applica</string>
+  <string name="des_apply_theme">Applica colori tema</string>
+  <string name="des_seg_body">Corpo</string>
+  <string name="des_seg_accent">Accento</string>
+  <string name="hold_set">Imposta</string>
+  <string name="hold_default">Predefinito</string>
+  <string name="hold_min_val">%1$d min</string>
+  <string name="hold_badge_off"> · No mant.</string>
+  <string name="hold_badge_min"> · Mant. %1$dm</string>
+  <string name="preset_hold_off">No mant.</string>
+  <string name="preset_hold_min">Mant. %1$dm</string>
+  <string name="preset_boil">Bollitura</string>
+  <string name="preset_numbered">Preset %1$d</string>
+  <string name="preset_favourite">Preferito</string>
+  <string name="preset_tap_edit">Tocca per modificare</string>
+  <string name="preset_name_hint">Etichetta opzionale (es. Caffè)</string>
+  <string name="preset_deleted">Preset eliminato</string>
+  <string name="preset_reset_title">Ripristinare i preset?</string>
+  <string name="preset_reset_sub">Ripristina 80, 85, 93 e Bollitura (100°C) ed elimina gli altri.</string>
+  <string name="btn_reset">Ripristina</string>
+  <string name="presets_reset_done">Preset ripristinati</string>
+  <string name="btn_add">+ Aggiungi</string>
+  <string name="btn_edit">Modifica</string>
+  <string name="btn_choose">Scegli</string>
+  <string name="btn_done">Fatto</string>
+  <string name="btn_keep">Mantieni</string>
+  <string name="hist_stopped">Fermato</string>
+  <string name="hist_lifted">Sollevato</string>
+  <string name="hist_deleted">Voce eliminata</string>
+  <string name="chart_no_data">Nessuna curva registrata per questo ciclo</string>
+  <string name="sched_warn">Riempi prima il bollitore. I controlli dell’app non coprono i programmi.</string>
+  <string name="sched_daily_at">Ogni giorno alle %1$s</string>
+  <string name="sched_tomorrow_at">Domani alle %1$s</string>
+  <string name="sched_today_at">Oggi alle %1$s</string>
+  <string name="sched_use_wheels">Usa rotelle</string>
+  <string name="sched_sent_ble">Programma inviato via BLE</string>
+  <string name="sched_saved">Programma salvato</string>
+  <string name="sched_cancel_title">Annullare il programma?</string>
+  <string name="sched_cancel_btn">Annulla programma</string>
+  <string name="sched_cancelled_ble">Programma annullato via BLE</string>
+  <string name="sched_cancelled">Programma annullato</string>
+  <string name="temp_set_title">Imposta temperatura</string>
+  <string name="temp_brew_title">Temperatura infusione</string>
+  <string name="temp_slide_hint">Scorri o tocca − / + per regolare</string>
+  <string name="temp_step_c">Passo 0,5 °C</string>
+  <string name="temp_step_f">Passo 1 °F</string>
+  <string name="temp_save_preset">Salva preset</string>
+  <string name="des_fellow_palette_sub">Palette curata corpo e accento</string>
+  <string name="des_custom">Pers.</string>
+  <string name="des_hue">Tonalità</string>
+  <string name="des_sat">Saturazione</string>
+  <string name="des_bri">Luminosità</string>
+  <string name="des_hex_applied">Finitura hex applicata</string>
+  <string name="des_kettle_palette">Palette bollitore</string>
+  <string name="des_apply_as_palette">Applica %1$s come palette dell’app</string>
+  <string name="des_theme_colours">Colori tema</string>
+  <string name="des_bg">Sfondo</string>
+  <string name="ip_hint">Indirizzo IP bollitore</string>
+  <string name="err_connect_first">Connetti prima il bollitore</string>
+  <string name="err_wait_ble">Attendi prima la connessione BLE</string>
+  <string name="err_ble_power">Accensione BLE non disponibile su questo firmware</string>
+  <string name="err_ble_target">Temperatura BLE non disponibile su questo firmware</string>
+  <string name="err_ble_stop">Arresto BLE non disponibile su questo firmware</string>
+  <string name="err_ble_not_conn">BLE non connesso</string>
+  <string name="err_ble_hold">Mantenimento BLE non supportato su questo firmware</string>
+  <string name="err_ble_sched_unsup">Programmazione BLE non supportata su questo firmware</string>
+  <string name="err_ble_sched_send">Impossibile inviare il programma via BLE</string>
+  <string name="err_ble_sched_cancel">Impossibile annullare il programma via BLE</string>
+  <string name="msg_heating_ble">Riscaldamento via BLE</string>
+  <string name="msg_watching">Monitoraggio fino allo spegnimento</string>
+  <string name="err_temp_range">Inserisci una temperatura tra %1$s</string>
+  <string name="msg_closest_temp">Valore più vicino accettato: %1$s</string>
+  <string name="err_max_favs">Massimo 4 preferiti in Prepara. Rimuovine uno prima.</string>
+  <string name="err_max_presets">Limite di 8 preset. Modificane o eliminane uno.</string>
+  <string name="msg_units_changed">Unità modificate</string>
+  <string name="msg_sim_active_toast">Simulazione attiva — disattivala in Impostazioni per connettere</string>
+  <string name="msg_scanning_ble">Ricerca bollitore via BLE…</string>
+  <string name="err_enter_ip">Inserisci l’IP del bollitore, es. 192.168.1.50</string>
+  <string name="msg_connecting">Connessione…</string>
+  <string name="err_stop_before_change">Ferma il riscaldamento prima di cambiare bollitore</string>
+  <string name="msg_connected">Connesso</string>
+  <string name="msg_scanning_kettle">Ricerca bollitore…</string>
+  <string name="msg_no_kettle">Nessun bollitore trovato</string>
+  <string name="msg_found_connecting">Trovato %1$s · Connessione…</string>
+  <string name="msg_found_many">%1$d bollitori trovati</string>
+  <string name="msg_no_crash_log">Nessun log errori salvato</string>
+  <string name="msg_crash_cleared">Log errori cancellato</string>
+  <string name="msg_crash_copied">Log errori copiato</string>
+  <string name="msg_ble_only_on">Modalità solo BLE attiva · tocca Connetti</string>
+  <string name="msg_ble_fallback_on">Backup BLE attivo</string>
+  <string name="msg_bt_denied">Permesso Bluetooth negato</string>
+  <string name="msg_fresh_pun">Nuova battuta!</string>
+  <string name="msg_unlocked">Sbloccato: %1$s</string>
+  <string name="msg_already_unlocked">%1$s già sbloccato!</string>
+  <string name="set_boil_lab">Lab bollitura</string>
+  <string name="notif_water_ready">Acqua pronta</string>
+  <string name="notif_reached">Raggiunti %1$s</string>
+  <string name="notif_heating_to">Riscaldamento a %1$s</string>
+  <string name="notif_holding">Mantenimento %1$s</string>
+  <string name="notif_cooling_to">Raffreddamento a %1$s</string>
+  <string name="notif_off_base">Bollitore fuori base</string>
+  <string name="notif_place_base">Riponi sulla base per monitorare</string>
+  <string name="notif_cant_reach">Bollitore non raggiungibile</string>
+  <string name="notif_check_wifi">Controlla la connessione Wi-Fi</string>
+  <string name="notif_ble_nearby">Tieni il bollitore vicino</string>
+  <string name="notif_disconnected">Disconnesso</string>
+  <string name="notif_idle_body">Dopo 15 minuti di inattività.</string>
+  <string name="notif_hold_ended">Mantenimento terminato. Il bollitore è spento.</string>
+  <string name="notif_wifi_lost">Connessione Wi-Fi persa.</string>
+  <string name="notif_connecting">Connessione al bollitore…</string>
+  <string name="notif_stop">Ferma</string>
+  <string name="notif_kettle_alert">Avviso bollitore</string>
+  <string name="set_language">Lingua</string>
+  <string name="setup_welcome_sub">Controllo preciso per il tuo bollitore Fellow Stagg EKG</string>
+  <string name="setup_choose_lang">Scegli la lingua</string>
+  <string name="setup_prefs_title">Le tue preferenze</string>
+  <string name="setup_prefs_sub">Puoi cambiarle in qualsiasi momento nelle Impostazioni</string>
+  <string name="setup_find_title">Trova il bollitore</string>
+  <string name="setup_find_sub">Assicurati che Stagg EKG Pro sia sulla stessa rete Wi-Fi del telefono.</string>
+  <string name="setup_continue">Continua</string>
+  <string name="setup_back">Indietro</string>
+  <string name="setup_skip">Salta per ora</string>
+  <string name="setup_get_started">Inizia</string>
+  <string name="setup_manual_ip">Oppure inserisci l’indirizzo IP</string>
+  <string name="dbg_replay_setup">Ripeti configurazione iniziale</string>
+  <string-array name="ready_puns">
+    <item>Pronto a versare</item>
+    <item>Calma prima del bollore</item>
+    <item>Mancano solo i chicchi</item>
+    <item>Al servizio della tua tazza</item>
+    <item>Non fissarmi, tocca Scalda</item>
+    <item>In attesa del tuo caffè</item>
+    <item>Pronto per il primo sorso</item>
+    <item>Pazienza in infusione</item>
+    <item>Tutto vapore (quasi)</item>
+    <item>Caffeina in arrivo</item>
+    <item>Pronto a partire</item>
+    <item>Acqua al punto giusto</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>Predefinito (Tema)</item>
+    <item>Sesamo + Acero</item>
+    <item>Cioccolato maltato + Acero</item>
+    <item>Grigio ciottolo + Noce</item>
+    <item>Bosco + Noce</item>
+    <item>Rosa deserto + Acero</item>
+    <item>Nero opaco</item>
+    <item>Nero opaco + Noce</item>
+    <item>Bianco opaco</item>
+    <item>Blu pietra + Noce</item>
+    <item>Bianco opaco + Acero</item>
+    <item>Verde fumo + Acero</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>Ossidiana</item>
+    <item>Grafite</item>
+    <item>Ardesia</item>
+    <item>Tempesta</item>
+    <item>Cobalto</item>
+    <item>Fiordo</item>
+    <item>Eucalipto</item>
+    <item>Muschio</item>
+    <item>Lichene</item>
+    <item>Espresso</item>
+    <item>Cacao</item>
+    <item>Sangue di bue</item>
+    <item>Prugna</item>
+    <item>Terracotta</item>
+    <item>Siena</item>
+    <item>Argilla rosa</item>
+    <item>Ocra</item>
+    <item>Avena</item>
+    <item>Nebbia calda</item>
+    <item>Gesso</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>Rovere affumicato</item>
+    <item>Frassino</item>
+    <item>Ciliegio</item>
+    <item>Teak</item>
+    <item>Ulivo</item>
+    <item>Ottone spazzolato</item>
+    <item>Rame invecchiato</item>
+    <item>Acciaio spazzolato</item>
+    <item>Canna di fucile</item>
+    <item>Come il corpo</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>Nero opaco</item>
+    <item>Carbone</item>
+    <item>Grafite</item>
+    <item>Peltro</item>
+    <item>Grigio ciottolo</item>
+    <item>Acciaio spazzolato</item>
+    <item>Pietra</item>
+    <item>Nebbia</item>
+    <item>Gesso</item>
+    <item>Bianco opaco</item>
+    <item>Espresso</item>
+    <item>Noce affumicato</item>
+    <item>Terra d’ombra</item>
+    <item>Legno marino</item>
+    <item>Tortora</item>
+    <item>Avena</item>
+    <item>Lino</item>
+    <item>Muschio</item>
+    <item>Lichene</item>
+    <item>Nebbia salvia</item>
+    <item>Ardesia</item>
+    <item>Tempesta</item>
+    <item>Ghiacciaio</item>
+    <item>Prugna cenere</item>
+    <item>Malva</item>
+    <item>Nebbia rosa</item>
+    <item>Sangue di bue</item>
+    <item>Rosa deserto</item>
+    <item>Cremisi</item>
+    <item>Terracotta</item>
+    <item>Mogano</item>
+    <item>Cioccolato maltato</item>
+    <item>Albicocca</item>
+    <item>Rame</item>
+    <item>Siena bruciata</item>
+    <item>Argilla</item>
+    <item>Noce</item>
+    <item>Tostatura scura</item>
+    <item>Acero</item>
+    <item>Crema</item>
+    <item>Ottone</item>
+    <item>Miele</item>
+    <item>Ocra</item>
+    <item>Oliva scuro</item>
+    <item>Pistacchio</item>
+    <item>Cedro</item>
+    <item>Matcha</item>
+    <item>Bosco</item>
+    <item>Menta</item>
+    <item>Smeraldo</item>
+    <item>Eucalipto</item>
+    <item>Pino scuro</item>
+    <item>Schiuma</item>
+    <item>Laguna</item>
+    <item>Verderame</item>
+    <item>Abisso</item>
+    <item>Cielo</item>
+    <item>Ceruleo</item>
+    <item>Blu porto</item>
+    <item>Mezzanotte</item>
+    <item>Pervinca</item>
+    <item>Cobalto</item>
+    <item>Blu pietra</item>
+    <item>Melanzana</item>
+    <item>Lavanda</item>
+    <item>Indaco</item>
+    <item>Iris</item>
+    <item>Fico</item>
+    <item>Glicine</item>
+    <item>Orchidea</item>
+    <item>Mora</item>
+    <item>Bordeaux</item>
+    <item>Rosa caldo</item>
+    <item>Peonia</item>
+    <item>Bacca</item>
+  </string-array>
+  <string name="setup_done_title">Tutto pronto</string>
+  <string name="setup_done_sub">Il bollitore è connesso e pronto per l’estrazione.</string>
+  <string name="setup_done_btn">Inizia</string>
+  <string name="dur_s">%1$s s</string>
+  <string name="dur_ms">%1$s min %2$s s</string>
+  <string name="setup_notif_title">Notifiche</string>
+  <string name="setup_notif_sub">Avvisi acqua pronta e stato live</string>
+  <string name="setup_allow">Consenti</string>
+  <string name="setup_allowed">Consentito</string>
+  <string name="msg_unlock_c1">Hex alla caffeina! Sbloccato: %1$s</string>
+  <string name="msg_unlock_c2">Gusto CSS classico. Sbloccato: %1$s</string>
+  <string name="msg_unlock_c3">Puro design industriale. Sbloccato: %1$s</string>
+</resources>

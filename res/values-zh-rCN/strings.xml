@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">冲煮</string>
+  <string name="tab_presets">预设</string>
+  <string name="tab_history">记录</string>
+  <string name="title_settings">设置</string>
+  <string name="dial_target">目标</string>
+  <string name="status_not_connected">未连接</string>
+  <string name="status_no_connection">无连接</string>
+  <string name="status_ready">就绪</string>
+  <string name="status_heating">加热中</string>
+  <string name="status_holding">保温中</string>
+  <string name="status_holding_left">保温中 · %1$s</string>
+  <string name="status_cooling">降温中</string>
+  <string name="status_off_base">离开底座</string>
+  <string name="status_in_menu">菜单中</string>
+  <string name="conn_connect">连接</string>
+  <string name="conn_disconnect">断开连接</string>
+  <string name="conn_simulated">模拟</string>
+  <string name="conn_sim_active">模拟手冲壶（已屏蔽真实连接）</string>
+  <string name="conn_ble_only_off">仅 BLE · 未连接</string>
+  <string name="conn_ble_connected">已通过 BLE 连接%1$s</string>
+  <string name="conn_ble_connecting">BLE 连接中…</string>
+  <string name="conn_ble_fallback">已通过 BLE 备用连接%1$s</string>
+  <string name="conn_no_wifi">未连接 Wi-Fi · 请连接以查找手冲壶</string>
+  <string name="conn_cant_reach">无法连接手冲壶</string>
+  <string name="conn_connected_to">已连接至 %1$s</string>
+  <string name="no_wifi_msg">请先连接 Wi-Fi 以访问手冲壶</string>
+  <string name="dial_searching">正在搜索手冲壶…</string>
+  <string name="dial_tap_connect">点击连接</string>
+  <string name="dial_tap_find">点击查找手冲壶</string>
+  <string name="water_temp">水温 %1$s</string>
+  <string name="water_temp_preview">水温 %1$s（预览）</string>
+  <string name="water_temp_sim">水温 %1$s（模拟）</string>
+  <string name="water_temp_sim_mult">水温 %1$s（模拟 %2$s）</string>
+  <string name="btn_heat">加热</string>
+  <string name="btn_tap_to_stop">%1$s · 点击停止</string>
+  <string name="btn_stopping">停止中…</string>
+  <string name="btn_starting">启动中…</string>
+  <string name="hdr_favourites">常用</string>
+  <string name="btn_all_presets">全部预设 ›</string>
+  <string name="no_favourites">暂无常用 — 前往预设页面添加</string>
+  <string name="sched_add">添加定时</string>
+  <string name="sched_sub">在指定时间自动加热</string>
+  <string name="sched_saving">保存中…</string>
+  <string name="sched_cancelling">取消中…</string>
+  <string name="sched_once">单次</string>
+  <string name="sched_daily">每天</string>
+  <string name="btn_cancel">取消</string>
+  <string name="btn_find_kettle">查找手冲壶</string>
+  <string name="btn_searching">搜索中…</string>
+  <string name="btn_continue_offline">暂不连接继续使用</string>
+  <string name="presets_sub">最多收藏 4 个常用预设显示在冲煮页</string>
+  <string name="preset_edit">编辑预设</string>
+  <string name="preset_name">名称</string>
+  <string name="preset_temp">温度</string>
+  <string name="preset_tap_adjust">点击调整</string>
+  <string name="preset_hold">保温时长</string>
+  <string name="preset_hold_sub">点击此预设时自动应用</string>
+  <string name="preset_sched_this">定时此温度</string>
+  <string name="btn_save">保存</string>
+  <string name="btn_delete">删除</string>
+  <string name="btn_clear">清空</string>
+  <string name="btn_close">关闭</string>
+  <string name="btn_view">查看</string>
+  <string name="hist_empty_title">暂无加热记录</string>
+  <string name="hist_empty_sub">从冲煮页开始加热，即可记录起始温度、目标温度与用时。</string>
+  <string name="hist_completed">已完成</string>
+  <string name="hist_cancelled">已取消</string>
+  <string name="hist_start">起始</string>
+  <string name="hist_target">目标</string>
+  <string name="hist_time_to_target">达温用时</string>
+  <string name="hist_ran_for">加热时长</string>
+  <string name="sched_sheet_title">定时加热</string>
+  <string name="sched_start_in">倒计时</string>
+  <string name="sched_start_at">指定时间</string>
+  <string name="sched_min">分</string>
+  <string name="sched_type_time">手动输入时间</string>
+  <string name="sched_starts_at">开始时间</string>
+  <string name="sched_save">保存定时</string>
+  <string name="sec_connection">连接</string>
+  <string name="sec_appearance">外观</string>
+  <string name="sec_preferences">偏好设置</string>
+  <string name="sec_experimental">实验性功能</string>
+  <string name="set_theme">主题</string>
+  <string name="theme_auto">自动</string>
+  <string name="theme_light">浅色</string>
+  <string name="theme_dark">深色</string>
+  <string name="theme_designer">设计师</string>
+  <string name="theme_sys_dark">系统（深色）</string>
+  <string name="theme_sys_light">系统（浅色）</string>
+  <string name="theme_tap_designer">点击设计师自定义配色</string>
+  <string name="set_amoled">AMOLED 纯黑</string>
+  <string name="set_amoled_sub">使用纯黑替代深咖背景</string>
+  <string name="set_text_size">字体大小</string>
+  <string name="set_text_size_sub" formatted="false">点击 % 重置为 100%</string>
+  <string name="set_mono">单色温度条</string>
+  <string name="set_mono_sub">使用强调色替代渐变</string>
+  <string name="set_kettle_colour">壶身配色</string>
+  <string name="set_kettle_colour_sub">选择 Fellow Stagg EKG 配色</string>
+  <string name="set_gradient">背景渐变</string>
+  <string name="set_bubbles">气泡</string>
+  <string name="set_wisps">蒸汽</string>
+  <string name="set_glow">壶身光晕</string>
+  <string name="grad_solid">纯色</string>
+  <string name="grad_linear">线性</string>
+  <string name="grad_radial">径向</string>
+  <string name="grad_diagonal">对角</string>
+  <string name="grad_horizon">地平</string>
+  <string name="grad_ambient">氛围</string>
+  <string name="bub_classic">经典</string>
+  <string name="bub_microfoam">微泡</string>
+  <string name="bub_vortex">漩涡</string>
+  <string name="bub_geyser">喷泉</string>
+  <string name="bub_orbit">轨道</string>
+  <string name="bub_ripple">涟漪</string>
+  <string name="wisp_classic">经典</string>
+  <string name="wisp_plume">轻烟</string>
+  <string name="wisp_billow">翻涌</string>
+  <string name="wisp_ribbon">丝带</string>
+  <string name="wisp_prism">棱镜</string>
+  <string name="wisp_braid">编织</string>
+  <string name="glow_off">关闭</string>
+  <string name="glow_studio">工作室</string>
+  <string name="glow_thermal">热感</string>
+  <string name="glow_aura">光环</string>
+  <string name="glow_pulse">脉冲</string>
+  <string name="glow_stovetop">炉火</string>
+  <string name="set_units">温度单位</string>
+  <string name="set_time_fmt">时间格式</string>
+  <string name="set_hold_default">预设未指定保温时的默认值</string>
+  <string name="set_off">关闭</string>
+  <string name="set_ready_alert">达温提醒</string>
+  <string name="set_ready_alert_sub">水温到达目标时通知</string>
+  <string name="set_persist_notif">常驻通知</string>
+  <string name="set_persist_notif_sub">有助于保持后台连接稳定</string>
+  <string name="set_idle">15 分钟空闲断开</string>
+  <string name="set_idle_sub">15 分钟无操作后自动断开连接</string>
+  <string name="set_punny">趣味就绪标语</string>
+  <string name="set_punny_sub">就绪时随机显示咖啡趣句</string>
+  <string name="set_crash_log">最近崩溃日志</string>
+  <string name="set_crash_log_sub">点击查看、复制或清除</string>
+  <string name="btn_copy_log">复制日志</string>
+  <string name="set_ble_fallback">BLE 备用连接</string>
+  <string name="set_ble_fallback_sub">Wi-Fi 断开时改用蓝牙（1.2.26+）</string>
+  <string name="set_ble_only">仅 BLE 模式</string>
+  <string name="set_ble_only_sub">跳过 Wi-Fi 直接使用蓝牙连接</string>
+  <string name="set_haptics">触感反馈</string>
+  <string name="set_haptics_sub">旋钮与按钮提供细腻震动</string>
+  <string name="dbg_sim_conn">模拟手冲壶连接</string>
+  <string name="dbg_sim_conn_sub">屏蔽真实连接</string>
+  <string name="dbg_preview_boil">预览沸腾动画</string>
+  <string name="dbg_preview_boil_sub">在表盘模拟加热效果（气泡、蒸汽、光晕）</string>
+  <string name="dbg_sim_boil">模拟完整沸腾</string>
+  <string name="dbg_sim_boil_sub">真实 Stagg PID 曲线（1× 约 6 分 49 秒）</string>
+  <string name="dbg_sim_speed">模拟倍速</string>
+  <string name="dbg_water_temp">调试水温</string>
+  <string name="dbg_lang">语言（调试）</string>
+  <string name="dbg_lang_sys">系统</string>
+  <string name="dbg_lock">锁定调试控件</string>
+  <string name="des_matches_theme">跟随设计师主题</string>
+  <string name="des_fellow_sub">Fellow 风格哑光壶身与自然配件</string>
+  <string name="des_body">壶身</string>
+  <string name="des_handle">手柄与壶盖钮</string>
+  <string name="des_apply_finish">应用配色</string>
+  <string name="des_hex_btn">Hex 设计师 · 自定义色值</string>
+  <string name="des_hex_sub">自由挑选壶身与配件的 Hex 颜色</string>
+  <string name="des_apply_hex">应用 Hex 配色</string>
+  <string name="des_sheet_sub">主题配色生成器</string>
+  <string name="des_use_kettle">使用当前壶身配色</string>
+  <string name="des_apply">应用</string>
+  <string name="des_apply_theme">应用主题配色</string>
+  <string name="des_seg_body">壶身</string>
+  <string name="des_seg_accent">配件</string>
+  <string name="hold_set">设置</string>
+  <string name="hold_default">默认</string>
+  <string name="hold_min_val">%1$d 分钟</string>
+  <string name="hold_badge_off"> · 不保温</string>
+  <string name="hold_badge_min"> · 保温 %1$d分</string>
+  <string name="preset_hold_off">不保温</string>
+  <string name="preset_hold_min">保温 %1$d分</string>
+  <string name="preset_boil">沸腾</string>
+  <string name="preset_numbered">预设 %1$d</string>
+  <string name="preset_favourite">常用</string>
+  <string name="preset_tap_edit">点击编辑</string>
+  <string name="preset_name_hint">可选名称（如：手冲）</string>
+  <string name="preset_deleted">已删除预设</string>
+  <string name="preset_reset_title">重置预设？</string>
+  <string name="preset_reset_sub">将恢复 80、85、93 和沸腾（100°C），并移除其余预设。</string>
+  <string name="btn_reset">重置</string>
+  <string name="presets_reset_done">已重置预设</string>
+  <string name="btn_add">+ 添加</string>
+  <string name="btn_edit">编辑</string>
+  <string name="btn_choose">选择</string>
+  <string name="btn_done">完成</string>
+  <string name="btn_keep">保留</string>
+  <string name="hist_stopped">已停止</string>
+  <string name="hist_lifted">已提起</string>
+  <string name="hist_deleted">已删除记录</string>
+  <string name="chart_no_data">本次加热未记录温度曲线</string>
+  <string name="sched_warn">请先加水。定时加热期间 App 安全检测不会生效。</string>
+  <string name="sched_daily_at">每天 %1$s</string>
+  <string name="sched_tomorrow_at">明天 %1$s</string>
+  <string name="sched_today_at">今天 %1$s</string>
+  <string name="sched_use_wheels">改用滚轮</string>
+  <string name="sched_sent_ble">已通过 BLE 发送定时</string>
+  <string name="sched_saved">定时已保存</string>
+  <string name="sched_cancel_title">取消定时？</string>
+  <string name="sched_cancel_btn">取消定时</string>
+  <string name="sched_cancelled_ble">已通过 BLE 取消定时</string>
+  <string name="sched_cancelled">定时已取消</string>
+  <string name="temp_set_title">设置温度</string>
+  <string name="temp_brew_title">冲煮温度</string>
+  <string name="temp_slide_hint">滑动或点击 − / + 调整</string>
+  <string name="temp_step_c">每步 0.5 °C</string>
+  <string name="temp_step_f">每步 1 °F</string>
+  <string name="temp_save_preset">存为预设</string>
+  <string name="des_fellow_palette_sub">精选壶身与配件色盘</string>
+  <string name="des_custom">自定义</string>
+  <string name="des_hue">色相</string>
+  <string name="des_sat">饱和度</string>
+  <string name="des_bri">亮度</string>
+  <string name="des_hex_applied">已应用 Hex 配色</string>
+  <string name="des_kettle_palette">手冲壶色盘</string>
+  <string name="des_apply_as_palette">将 %1$s 设为 App 主题配色</string>
+  <string name="des_theme_colours">主题色彩</string>
+  <string name="des_bg">背景</string>
+  <string name="ip_hint">手冲壶 IP 地址</string>
+  <string name="err_connect_first">请先连接手冲壶</string>
+  <string name="err_wait_ble">请先等待 BLE 连接完成</string>
+  <string name="err_ble_power">此固件不支持 BLE 电源控制</string>
+  <string name="err_ble_target">此固件不支持 BLE 温度写入</string>
+  <string name="err_ble_stop">此固件不支持 BLE 停止加热</string>
+  <string name="err_ble_not_conn">BLE 未连接</string>
+  <string name="err_ble_hold">此固件不支持 BLE 保温设置</string>
+  <string name="err_ble_sched_unsup">此固件不支持 BLE 定时功能</string>
+  <string name="err_ble_sched_send">无法通过 BLE 发送定时</string>
+  <string name="err_ble_sched_cancel">无法通过 BLE 取消定时</string>
+  <string name="msg_heating_ble">通过 BLE 加热中</string>
+  <string name="msg_watching">监控中，直到自动关闭</string>
+  <string name="err_temp_range">请输入 %1$s 范围内的温度</string>
+  <string name="msg_closest_temp">手冲壶可接受的最近温度：%1$s</string>
+  <string name="err_max_favs">冲煮页最多显示 4 个常用，请先取消一个。</string>
+  <string name="err_max_presets">最多支持 8 个预设，请先编辑或删除现有项。</string>
+  <string name="msg_units_changed">单位已更改</string>
+  <string name="msg_sim_active_toast">模拟模式开启中 — 请在设置中关闭后再连接</string>
+  <string name="msg_scanning_ble">正在通过 BLE 搜索手冲壶…</string>
+  <string name="err_enter_ip">请输入手冲壶 IP，如 192.168.1.50</string>
+  <string name="msg_connecting">连接中…</string>
+  <string name="err_stop_before_change">切换手冲壶前请先停止加热</string>
+  <string name="msg_connected">已连接</string>
+  <string name="msg_scanning_kettle">正在搜索手冲壶…</string>
+  <string name="msg_no_kettle">未找到手冲壶</string>
+  <string name="msg_found_connecting">已发现 %1$s · 连接中…</string>
+  <string name="msg_found_many">发现 %1$d 台手冲壶</string>
+  <string name="msg_no_crash_log">暂无崩溃日志</string>
+  <string name="msg_crash_cleared">崩溃日志已清除</string>
+  <string name="msg_crash_copied">崩溃日志已复制</string>
+  <string name="msg_ble_only_on">已开启仅 BLE 模式 · 点击连接开始搜索</string>
+  <string name="msg_ble_fallback_on">已开启 BLE 备用连接</string>
+  <string name="msg_bt_denied">蓝牙权限被拒绝</string>
+  <string name="msg_fresh_pun">换一句！</string>
+  <string name="msg_unlocked">已解锁：%1$s</string>
+  <string name="msg_already_unlocked">%1$s 已经解锁！</string>
+  <string name="set_boil_lab">沸腾实验室</string>
+  <string name="notif_water_ready">水已烧好</string>
+  <string name="notif_reached">已达 %1$s</string>
+  <string name="notif_heating_to">正加热至 %1$s</string>
+  <string name="notif_holding">保温于 %1$s</string>
+  <string name="notif_cooling_to">正降温至 %1$s</string>
+  <string name="notif_off_base">手冲壶已离开底座</string>
+  <string name="notif_place_base">放回底座以继续监控</string>
+  <string name="notif_cant_reach">无法连接手冲壶</string>
+  <string name="notif_check_wifi">请检查 Wi-Fi 连接</string>
+  <string name="notif_ble_nearby">请保持在手冲壶附近</string>
+  <string name="notif_disconnected">已断开连接</string>
+  <string name="notif_idle_body">因 15 分钟无操作已自动断开。</string>
+  <string name="notif_hold_ended">保温结束，手冲壶已关闭。</string>
+  <string name="notif_wifi_lost">Wi-Fi 连接已断开。</string>
+  <string name="notif_connecting">正在连接手冲壶…</string>
+  <string name="notif_stop">停止</string>
+  <string name="notif_kettle_alert">手冲壶提醒</string>
+  <string name="set_language">语言</string>
+  <string name="setup_welcome_sub">精准控制您的 Fellow Stagg EKG 手冲壶</string>
+  <string name="setup_choose_lang">选择您的语言</string>
+  <string name="setup_prefs_title">偏好设置</string>
+  <string name="setup_prefs_sub">随时可在设置中修改</string>
+  <string name="setup_find_title">查找您的手冲壶</string>
+  <string name="setup_find_sub">请确保 Stagg EKG Pro 与手机连接至同一 Wi-Fi 网络。</string>
+  <string name="setup_continue">继续</string>
+  <string name="setup_back">返回</string>
+  <string name="setup_skip">暂时跳过</string>
+  <string name="setup_get_started">开始使用</string>
+  <string name="setup_manual_ip">或手动输入 IP 地址</string>
+  <string name="dbg_replay_setup">重播欢迎引导</string>
+  <string-array name="ready_puns">
+    <item>随时准备注水</item>
+    <item>就差咖啡豆了</item>
+    <item>静候您的一杯好咖啡</item>
+    <item>沸腾前的宁静</item>
+    <item>手冲模式待命中</item>
+    <item>别光看着，点加热吧</item>
+    <item>等待您的咖啡因补给</item>
+    <item>蓄势待发</item>
+    <item>好水不怕等</item>
+    <item>准备唤醒这一天</item>
+    <item>随时为您效劳</item>
+    <item>来杯手冲吧</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>默认（主题）</item>
+    <item>芝麻白 + 枫木</item>
+    <item>麦芽可可 + 枫木</item>
+    <item>卵石灰 + 胡桃木</item>
+    <item>森林绿 + 胡桃木</item>
+    <item>沙漠玫瑰 + 枫木</item>
+    <item>哑光黑</item>
+    <item>哑光黑 + 胡桃木</item>
+    <item>哑光白</item>
+    <item>石板蓝 + 胡桃木</item>
+    <item>哑光白 + 枫木</item>
+    <item>烟熏绿 + 枫木</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>黑曜石</item>
+    <item>石墨灰</item>
+    <item>石板灰</item>
+    <item>风暴蓝</item>
+    <item>钴蓝</item>
+    <item>峡湾青</item>
+    <item>尤加利</item>
+    <item>苔藓绿</item>
+    <item>地衣绿</item>
+    <item>浓缩棕</item>
+    <item>可可</item>
+    <item>牛血红</item>
+    <item>李子紫</item>
+    <item>赤陶</item>
+    <item>赭红</item>
+    <item>粉雾陶</item>
+    <item>赭黄</item>
+    <item>燕麦白</item>
+    <item>暖雾灰</item>
+    <item>粉笔白</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>烟熏橡木</item>
+    <item>梣木</item>
+    <item>樱桃木</item>
+    <item>柚木</item>
+    <item>橄榄木</item>
+    <item>拉丝黄铜</item>
+    <item>复古红铜</item>
+    <item>拉丝精钢</item>
+    <item>枪灰</item>
+    <item>同壶身色</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>哑光黑</item>
+    <item>炭黑</item>
+    <item>石墨灰</item>
+    <item>锡灰</item>
+    <item>卵石灰</item>
+    <item>拉丝精钢</item>
+    <item>石头灰</item>
+    <item>雾灰</item>
+    <item>粉笔白</item>
+    <item>哑光白</item>
+    <item>浓缩棕</item>
+    <item>烟熏胡桃</item>
+    <item>深褐</item>
+    <item>漂流木</item>
+    <item>灰褐</item>
+    <item>燕麦白</item>
+    <item>亚麻</item>
+    <item>苔藓绿</item>
+    <item>地衣绿</item>
+    <item>鼠尾草雾</item>
+    <item>石板灰</item>
+    <item>风暴蓝</item>
+    <item>冰川蓝</item>
+    <item>灰李紫</item>
+    <item>藕荷</item>
+    <item>粉雾</item>
+    <item>牛血红</item>
+    <item>沙漠玫瑰</item>
+    <item>绯红</item>
+    <item>赤陶</item>
+    <item>红木</item>
+    <item>麦芽可可</item>
+    <item>杏桃</item>
+    <item>红铜</item>
+    <item>焦赭</item>
+    <item>陶土</item>
+    <item>胡桃木</item>
+    <item>深烘棕</item>
+    <item>枫木</item>
+    <item>奶油黄</item>
+    <item>黄铜</item>
+    <item>蜂蜜黄</item>
+    <item>赭黄</item>
+    <item>深橄榄</item>
+    <item>开心果</item>
+    <item>柠檬黄</item>
+    <item>抹茶</item>
+    <item>森林绿</item>
+    <item>薄荷绿</item>
+    <item>祖母绿</item>
+    <item>尤加利</item>
+    <item>深松绿</item>
+    <item>海沫绿</item>
+    <item>泻湖蓝</item>
+    <item>铜绿</item>
+    <item>深渊蓝</item>
+    <item>天空蓝</item>
+    <item>蔚蓝</item>
+    <item>海港蓝</item>
+    <item>午夜蓝</item>
+    <item>长春花蓝</item>
+    <item>钴蓝</item>
+    <item>石板蓝</item>
+    <item>茄紫</item>
+    <item>薰衣草</item>
+    <item>靛蓝</item>
+    <item>鸢尾紫</item>
+    <item>无花果紫</item>
+    <item>紫藤</item>
+    <item>兰花紫</item>
+    <item>桑葚紫</item>
+    <item>波尔多红</item>
+    <item>暖粉红</item>
+    <item>牡丹粉</item>
+    <item>莓果红</item>
+  </string-array>
+  <string name="setup_done_title">设置完成</string>
+  <string name="setup_done_sub">手冲壶已连接，随时可以开始冲煮。</string>
+  <string name="setup_done_btn">开始冲煮</string>
+  <string name="dur_s">%1$s秒</string>
+  <string name="dur_ms">%1$s分%2$s秒</string>
+  <string name="setup_notif_title">通知</string>
+  <string name="setup_notif_sub">水温就绪提醒与实时状态</string>
+  <string name="setup_allow">允许</string>
+  <string name="setup_allowed">已允许</string>
+  <string name="msg_unlock_c1">咖啡因色码！已解锁：%1$s</string>
+  <string name="msg_unlock_c2">经典 CSS 品味。已解锁：%1$s</string>
+  <string name="msg_unlock_c3">纯粹工业设计。已解锁：%1$s</string>
+</resources>

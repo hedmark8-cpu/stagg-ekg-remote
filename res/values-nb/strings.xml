@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">Brygg</string>
+  <string name="tab_presets">Forvalg</string>
+  <string name="tab_history">Historikk</string>
+  <string name="title_settings">Innstillinger</string>
+  <string name="dial_target">MÅL</string>
+  <string name="status_not_connected">Ikke tilkoblet</string>
+  <string name="status_no_connection">Ingen tilkobling</string>
+  <string name="status_ready">Klar</string>
+  <string name="status_heating">Varmer</string>
+  <string name="status_holding">Holder</string>
+  <string name="status_holding_left">Holder · %1$s</string>
+  <string name="status_cooling">Avkjøler</string>
+  <string name="status_off_base">Av basen</string>
+  <string name="status_in_menu">I meny</string>
+  <string name="conn_connect">Koble til</string>
+  <string name="conn_disconnect">Koble fra</string>
+  <string name="conn_simulated">Simulert</string>
+  <string name="conn_sim_active">Simulert kanne (ekte tilkobling blokkert)</string>
+  <string name="conn_ble_only_off">Kun BLE · Ikke tilkoblet</string>
+  <string name="conn_ble_connected">Tilkoblet via BLE%1$s</string>
+  <string name="conn_ble_connecting">Kobler til via BLE…</string>
+  <string name="conn_ble_fallback">Tilkoblet via BLE-reserve%1$s</string>
+  <string name="conn_no_wifi">Ikke på Wi-Fi · koble til for å nå kannen</string>
+  <string name="conn_cant_reach">Får ikke kontakt med kannen</string>
+  <string name="conn_connected_to">Tilkoblet %1$s</string>
+  <string name="no_wifi_msg">Koble til Wi-Fi for å nå kannen</string>
+  <string name="dial_searching">Søker etter kanne…</string>
+  <string name="dial_tap_connect">Trykk for å koble til</string>
+  <string name="dial_tap_find">Trykk for å finne kanne</string>
+  <string name="water_temp">Vann %1$s</string>
+  <string name="water_temp_preview">Vann %1$s (Forh.)</string>
+  <string name="water_temp_sim">Vann %1$s (Sim)</string>
+  <string name="water_temp_sim_mult">Vann %1$s (Sim %2$s)</string>
+  <string name="btn_heat">Varm</string>
+  <string name="btn_tap_to_stop">%1$s · trykk for å stoppe</string>
+  <string name="btn_stopping">Stopper…</string>
+  <string name="btn_starting">Starter…</string>
+  <string name="hdr_favourites">FAVORITTER</string>
+  <string name="btn_all_presets">Alle forvalg ›</string>
+  <string name="no_favourites">Ingen favoritter ennå — legg til i Forvalg</string>
+  <string name="sched_add">Legg til tidsplan</string>
+  <string name="sched_sub">Varm automatisk til fast tid</string>
+  <string name="sched_saving">Lagrer…</string>
+  <string name="sched_cancelling">Avbryter…</string>
+  <string name="sched_once">Én gang</string>
+  <string name="sched_daily">Daglig</string>
+  <string name="btn_cancel">Avbryt</string>
+  <string name="btn_find_kettle">Finn kanne</string>
+  <string name="btn_searching">Søker…</string>
+  <string name="btn_continue_offline">Fortsett uten tilkobling</string>
+  <string name="presets_sub">Merk opptil 4 favoritter for Brygg-skjermen</string>
+  <string name="preset_edit">Rediger forvalg</string>
+  <string name="preset_name">Navn</string>
+  <string name="preset_temp">Temperatur</string>
+  <string name="preset_tap_adjust">Trykk for å justere</string>
+  <string name="preset_hold">Holdetid</string>
+  <string name="preset_hold_sub">Brukes når du velger dette forvalget</string>
+  <string name="preset_sched_this">Planlegg denne temperaturen</string>
+  <string name="btn_save">Lagre</string>
+  <string name="btn_delete">Slett</string>
+  <string name="btn_clear">Tøm</string>
+  <string name="btn_close">Lukk</string>
+  <string name="btn_view">Vis</string>
+  <string name="hist_empty_title">Ingen historikk ennå</string>
+  <string name="hist_empty_sub">Start en brygging fra Brygg for å logge temperaturer og tid.</string>
+  <string name="hist_completed">Fullført</string>
+  <string name="hist_cancelled">Avbrutt</string>
+  <string name="hist_start">Start</string>
+  <string name="hist_target">Mål</string>
+  <string name="hist_time_to_target">Tid til mål</string>
+  <string name="hist_ran_for">Varighet</string>
+  <string name="sched_sheet_title">Planlegg oppvarming</string>
+  <string name="sched_start_in">Start om</string>
+  <string name="sched_start_at">Start kl.</string>
+  <string name="sched_min">min</string>
+  <string name="sched_type_time">Skriv tid</string>
+  <string name="sched_starts_at">Starter</string>
+  <string name="sched_save">Lagre tidsplan</string>
+  <string name="sec_connection">Tilkobling</string>
+  <string name="sec_appearance">Utseende</string>
+  <string name="sec_preferences">Preferanser</string>
+  <string name="sec_experimental">Eksperimentelt</string>
+  <string name="set_theme">Tema</string>
+  <string name="theme_auto">Auto</string>
+  <string name="theme_light">Lyst</string>
+  <string name="theme_dark">Mørkt</string>
+  <string name="theme_designer">Designer</string>
+  <string name="theme_sys_dark">System (Mørkt)</string>
+  <string name="theme_sys_light">System (Lyst)</string>
+  <string name="theme_tap_designer">Trykk på Designer for å tilpasse</string>
+  <string name="set_amoled">AMOLED-svart</string>
+  <string name="set_amoled_sub">Ekte svart i stedet for mørk kaffe</string>
+  <string name="set_text_size">Tekststørrelse</string>
+  <string name="set_text_size_sub" formatted="false">Trykk på % for å tilbakestille til 100 %</string>
+  <string name="set_mono">Monokrom temperaturlinje</string>
+  <string name="set_mono_sub">Bruk aksentfarge i stedet for gradering</string>
+  <string name="set_kettle_colour">Kannefarge</string>
+  <string name="set_kettle_colour_sub">Velg en Fellow Stagg EKG-finish</string>
+  <string name="set_gradient">Bakgrunnsgradering</string>
+  <string name="set_bubbles">Bobler</string>
+  <string name="set_wisps">Damp</string>
+  <string name="set_glow">Kanneglød</string>
+  <string name="grad_solid">Heldekk</string>
+  <string name="grad_linear">Lineær</string>
+  <string name="grad_radial">Radiell</string>
+  <string name="grad_diagonal">Diagonal</string>
+  <string name="grad_horizon">Horisont</string>
+  <string name="grad_ambient">Ambient</string>
+  <string name="bub_classic">Klassisk</string>
+  <string name="bub_microfoam">Mikroskum</string>
+  <string name="bub_vortex">Virvel</string>
+  <string name="bub_geyser">Geysir</string>
+  <string name="bub_orbit">Bane</string>
+  <string name="bub_ripple">Bølge</string>
+  <string name="wisp_classic">Klassisk</string>
+  <string name="wisp_plume">Fane</string>
+  <string name="wisp_billow">Sky</string>
+  <string name="wisp_ribbon">Bånd</string>
+  <string name="wisp_prism">Prisme</string>
+  <string name="wisp_braid">Flette</string>
+  <string name="glow_off">Av</string>
+  <string name="glow_studio">Studio</string>
+  <string name="glow_thermal">Termisk</string>
+  <string name="glow_aura">Aura</string>
+  <string name="glow_pulse">Puls</string>
+  <string name="glow_stovetop">Komfyr</string>
+  <string name="set_units">Temperaturenhet</string>
+  <string name="set_time_fmt">Tidsformat</string>
+  <string name="set_hold_default">Standard når forvalg mangler holdetid</string>
+  <string name="set_off">Av</string>
+  <string name="set_ready_alert">Klar-varsel</string>
+  <string name="set_ready_alert_sub">Varsle når vannet når måltemperatur</string>
+  <string name="set_persist_notif">Fast varsling</string>
+  <string name="set_persist_notif_sub">Hjelper med å holde tilkoblingen i bakgrunnen</string>
+  <string name="set_idle">15-min tidsavbrudd</string>
+  <string name="set_idle_sub">Koble fra etter 15 min uten aktivitet</string>
+  <string name="set_punny">Morsomme klar-tekster</string>
+  <string name="set_punny_sub">Vis et tilfeldig kaffeordspill når klar</string>
+  <string name="set_crash_log">Siste krasjlogg</string>
+  <string name="set_crash_log_sub">Trykk for å vise, kopiere eller tømme</string>
+  <string name="btn_copy_log">Kopier logg</string>
+  <string name="set_ble_fallback">BLE-reserve</string>
+  <string name="set_ble_fallback_sub">Bruk Bluetooth hvis Wi-Fi faller ut (1.2.26+)</string>
+  <string name="set_ble_only">Kun BLE-modus</string>
+  <string name="set_ble_only_sub">Hopp over Wi-Fi og koble via Bluetooth</string>
+  <string name="set_haptics">Haptisk tilbakemelding</string>
+  <string name="set_haptics_sub">Diskré vibrasjon på hjul og knapper</string>
+  <string name="dbg_sim_conn">Simuler tilkobling</string>
+  <string name="dbg_sim_conn_sub">Blokkerer ekte tilkobling</string>
+  <string name="dbg_preview_boil">Forhåndsvis koking</string>
+  <string name="dbg_preview_boil_sub">Simuler bobler, damp og glød på skiven</string>
+  <string name="dbg_sim_boil">Simuler full koking</string>
+  <string name="dbg_sim_boil_sub">Ekte Stagg PID-kurve (6m 49s ved 1×)</string>
+  <string name="dbg_sim_speed">Sim-fart</string>
+  <string name="dbg_water_temp">Debug vanntemp.</string>
+  <string name="dbg_lang">Språk (Debug)</string>
+  <string name="dbg_lang_sys">System</string>
+  <string name="dbg_lock">Lås debug</string>
+  <string name="des_matches_theme">Følger Designer-tema</string>
+  <string name="des_fellow_sub">Fellow-inspirerte matte kropper og naturaksenter</string>
+  <string name="des_body">KROPP</string>
+  <string name="des_handle">HÅNDTAK OG LOKK</string>
+  <string name="des_apply_finish">Bruk finish</string>
+  <string name="des_hex_btn">Hex Designer · Egen hex-velger</string>
+  <string name="des_hex_sub">Velg valgfri hex-farge for kropp og aksent</string>
+  <string name="des_apply_hex">Bruk hex-finish</string>
+  <string name="des_sheet_sub">Temapalett-generator</string>
+  <string name="des_use_kettle">Bruk kannens farger</string>
+  <string name="des_apply">Bruk</string>
+  <string name="des_apply_theme">Bruk temafarger</string>
+  <string name="des_seg_body">Kropp</string>
+  <string name="des_seg_accent">Aksent</string>
+  <string name="hold_set">Sett</string>
+  <string name="hold_default">Standard</string>
+  <string name="hold_min_val">%1$d min</string>
+  <string name="hold_badge_off"> · Hold av</string>
+  <string name="hold_badge_min"> · Hold %1$dm</string>
+  <string name="preset_hold_off">Hold av</string>
+  <string name="preset_hold_min">Hold %1$dm</string>
+  <string name="preset_boil">Kok</string>
+  <string name="preset_numbered">Forvalg %1$d</string>
+  <string name="preset_favourite">Favoritt</string>
+  <string name="preset_tap_edit">Trykk for å redigere</string>
+  <string name="preset_name_hint">Valgfritt navn (f.eks. Kaffe)</string>
+  <string name="preset_deleted">Forvalg slettet</string>
+  <string name="preset_reset_title">Tilbakestill forvalg?</string>
+  <string name="preset_reset_sub">Gjenoppretter 80, 85, 93 og Kok (100°C) og fjerner resten.</string>
+  <string name="btn_reset">Tilbakestill</string>
+  <string name="presets_reset_done">Forvalg tilbakestilt</string>
+  <string name="btn_add">+ Legg til</string>
+  <string name="btn_edit">Rediger</string>
+  <string name="btn_choose">Velg</string>
+  <string name="btn_done">Ferdig</string>
+  <string name="btn_keep">Behold</string>
+  <string name="hist_stopped">Stoppet</string>
+  <string name="hist_lifted">Løftet</string>
+  <string name="hist_deleted">Oppføring slettet</string>
+  <string name="chart_no_data">Ingen kurvedata lagret for denne økten</string>
+  <string name="sched_warn">Fyll kannen først. Appens sikkerhetssjekker dekker ikke planlagt oppvarming.</string>
+  <string name="sched_daily_at">Daglig kl. %1$s</string>
+  <string name="sched_tomorrow_at">I morgen kl. %1$s</string>
+  <string name="sched_today_at">I dag kl. %1$s</string>
+  <string name="sched_use_wheels">Bruk hjul</string>
+  <string name="sched_sent_ble">Tidsplan sendt via BLE</string>
+  <string name="sched_saved">Tidsplan lagret</string>
+  <string name="sched_cancel_title">Avbryt tidsplan?</string>
+  <string name="sched_cancel_btn">Avbryt tidsplan</string>
+  <string name="sched_cancelled_ble">Tidsplan avbrutt via BLE</string>
+  <string name="sched_cancelled">Tidsplan avbrutt</string>
+  <string name="temp_set_title">Sett temperatur</string>
+  <string name="temp_brew_title">Bryggetemperatur</string>
+  <string name="temp_slide_hint">Dra eller trykk på − / +</string>
+  <string name="temp_step_c">0,5 °C steg</string>
+  <string name="temp_step_f">1 °F steg</string>
+  <string name="temp_save_preset">Lagre forvalg</string>
+  <string name="des_fellow_palette_sub">Utvalgt kropp- og aksentpalett</string>
+  <string name="des_custom">Egen</string>
+  <string name="des_hue">Nyanse</string>
+  <string name="des_sat">Metning</string>
+  <string name="des_bri">Lysstyrke</string>
+  <string name="des_hex_applied">Hex-finish brukt</string>
+  <string name="des_kettle_palette">Kannepalett</string>
+  <string name="des_apply_as_palette">Bruk %1$s som app-palett</string>
+  <string name="des_theme_colours">Temafarger</string>
+  <string name="des_bg">Bakgrunn</string>
+  <string name="ip_hint">Kannens IP-adresse</string>
+  <string name="err_connect_first">Koble til kannen først</string>
+  <string name="err_wait_ble">Vent på BLE-tilkobling først</string>
+  <string name="err_ble_power">BLE-strømkommando ikke tilgjengelig på denne firmwaren</string>
+  <string name="err_ble_target">BLE-måltemperatur ikke tilgjengelig på denne firmwaren</string>
+  <string name="err_ble_stop">BLE-stopp ikke tilgjengelig på denne firmwaren</string>
+  <string name="err_ble_not_conn">BLE ikke tilkoblet</string>
+  <string name="err_ble_hold">Holdetid via BLE støttes ikke på denne firmwaren</string>
+  <string name="err_ble_sched_unsup">Tidsplan via BLE støttes ikke på denne firmwaren</string>
+  <string name="err_ble_sched_send">Kunne ikke sende tidsplan via BLE</string>
+  <string name="err_ble_sched_cancel">Kunne ikke avbryte tidsplan via BLE</string>
+  <string name="msg_heating_ble">Varmer via BLE</string>
+  <string name="msg_watching">Overvåker til den slår seg av</string>
+  <string name="err_temp_range">Skriv en temperatur mellom %1$s</string>
+  <string name="msg_closest_temp">Nærmeste kannen godtar: %1$s</string>
+  <string name="err_max_favs">Maks 4 favoritter på Brygg. Fjern én først.</string>
+  <string name="err_max_presets">Maks 8 forvalg. Rediger eller slett et.</string>
+  <string name="msg_units_changed">Enheter endret</string>
+  <string name="msg_sim_active_toast">Simulering aktiv — slå av i Innstillinger for å koble til</string>
+  <string name="msg_scanning_ble">Søker etter kanne via BLE…</string>
+  <string name="err_enter_ip">Skriv kannens IP, f.eks. 192.168.1.50</string>
+  <string name="msg_connecting">Kobler til…</string>
+  <string name="err_stop_before_change">Stopp oppvarming før du bytter kanne</string>
+  <string name="msg_connected">Tilkoblet</string>
+  <string name="msg_scanning_kettle">Søker etter kanne…</string>
+  <string name="msg_no_kettle">Ingen kanne funnet</string>
+  <string name="msg_found_connecting">Fant %1$s · Kobler til…</string>
+  <string name="msg_found_many">Fant %1$d kanner</string>
+  <string name="msg_no_crash_log">Ingen krasjlogg lagret</string>
+  <string name="msg_crash_cleared">Krasjlogg tømt</string>
+  <string name="msg_crash_copied">Krasjlogg kopiert</string>
+  <string name="msg_ble_only_on">Kun BLE aktivert · trykk Koble til</string>
+  <string name="msg_ble_fallback_on">BLE-reserve aktivert</string>
+  <string name="msg_bt_denied">Bluetooth-tillatelse avslått</string>
+  <string name="msg_fresh_pun">Ny kaffevits!</string>
+  <string name="msg_unlocked">Låst opp: %1$s</string>
+  <string name="msg_already_unlocked">%1$s allerede låst opp!</string>
+  <string name="set_boil_lab">Kokelab</string>
+  <string name="notif_water_ready">Vannet er klart</string>
+  <string name="notif_reached">Nådde %1$s</string>
+  <string name="notif_heating_to">Varmer til %1$s</string>
+  <string name="notif_holding">Holder %1$s</string>
+  <string name="notif_cooling_to">Avkjøler til %1$s</string>
+  <string name="notif_off_base">Kannen er av basen</string>
+  <string name="notif_place_base">Sett på basen for å overvåke</string>
+  <string name="notif_cant_reach">Får ikke kontakt med kannen</string>
+  <string name="notif_check_wifi">Sjekk Wi-Fi-tilkoblingen</string>
+  <string name="notif_ble_nearby">Hold kannen i nærheten</string>
+  <string name="notif_disconnected">Frakoblet</string>
+  <string name="notif_idle_body">Etter 15 minutter uten aktivitet.</string>
+  <string name="notif_hold_ended">Holdetiden er over. Kannen er av.</string>
+  <string name="notif_wifi_lost">Wi-Fi-tilkoblingen ble brutt.</string>
+  <string name="notif_connecting">Kobler til kannen…</string>
+  <string name="notif_stop">Stopp</string>
+  <string name="notif_kettle_alert">Kannevarsel</string>
+  <string name="set_language">Språk</string>
+  <string name="setup_welcome_sub">Presisjonskontroll for din Fellow Stagg EKG-kanne</string>
+  <string name="setup_choose_lang">Velg språk</string>
+  <string name="setup_prefs_title">Dine innstillinger</string>
+  <string name="setup_prefs_sub">Du kan endre dette når som helst i Innstillinger</string>
+  <string name="setup_find_title">Finn kannen din</string>
+  <string name="setup_find_sub">Sørg for at Stagg EKG Pro er på samme Wi-Fi-nettverk som telefonen.</string>
+  <string name="setup_continue">Fortsett</string>
+  <string name="setup_back">Tilbake</string>
+  <string name="setup_skip">Hopp over</string>
+  <string name="setup_get_started">Kom i gang</string>
+  <string name="setup_manual_ip">Eller skriv inn IP-adresse manuelt</string>
+  <string name="dbg_replay_setup">Vis velkomstveiledning igjen</string>
+  <string-array name="ready_puns">
+    <item>Klar til å helle</item>
+    <item>Stille før koking</item>
+    <item>Mangler bare bønner</item>
+    <item>Tid for håndbrygg</item>
+    <item>Ikke bare stirr, trykk Varm</item>
+    <item>Koffein på vent</item>
+    <item>Klar for første slurk</item>
+    <item>Til koppens tjeneste</item>
+    <item>Full damp (snart)</item>
+    <item>Vann klar til dyst</item>
+    <item>Kaffetørst?</item>
+    <item>Klar til å brygge</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>Standard (Tema)</item>
+    <item>Sesam + Lønn</item>
+    <item>Maltsjokolade + Lønn</item>
+    <item>Steingrå + Valnøtt</item>
+    <item>Skoggrønn + Valnøtt</item>
+    <item>Ørkenrose + Lønn</item>
+    <item>Mattsvart</item>
+    <item>Mattsvart + Valnøtt</item>
+    <item>Matthvit</item>
+    <item>Steinblå + Valnøtt</item>
+    <item>Matthvit + Lønn</item>
+    <item>Røykgrønn + Lønn</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>Obsidian</item>
+    <item>Grafitt</item>
+    <item>Skifer</item>
+    <item>Storm</item>
+    <item>Kobolt</item>
+    <item>Fjord</item>
+    <item>Eukalyptus</item>
+    <item>Mose</item>
+    <item>Lav</item>
+    <item>Espresso</item>
+    <item>Kakao</item>
+    <item>Okseblod</item>
+    <item>Plomme</item>
+    <item>Terrakotta</item>
+    <item>Siena</item>
+    <item>Rosa leire</item>
+    <item>Oker</item>
+    <item>Havre</item>
+    <item>Varm tåke</item>
+    <item>Kritt</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>Røkt eik</item>
+    <item>Ask</item>
+    <item>Kirsebær</item>
+    <item>Teak</item>
+    <item>Oliventre</item>
+    <item>Børstet messing</item>
+    <item>Aldret kobber</item>
+    <item>Børstet stål</item>
+    <item>Gunmetal</item>
+    <item>Som kropp</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>Mattsvart</item>
+    <item>Kull</item>
+    <item>Grafitt</item>
+    <item>Tinn</item>
+    <item>Steingrå</item>
+    <item>Børstet stål</item>
+    <item>Stein</item>
+    <item>Tåke</item>
+    <item>Kritt</item>
+    <item>Matthvit</item>
+    <item>Espresso</item>
+    <item>Røkt valnøtt</item>
+    <item>Umbra</item>
+    <item>Drivved</item>
+    <item>Taupe</item>
+    <item>Havre</item>
+    <item>Lin</item>
+    <item>Mose</item>
+    <item>Lav</item>
+    <item>Salvietåke</item>
+    <item>Skifer</item>
+    <item>Storm</item>
+    <item>Isbre</item>
+    <item>Askeplomme</item>
+    <item>Malva</item>
+    <item>Rosa tåke</item>
+    <item>Okseblod</item>
+    <item>Ørkenrose</item>
+    <item>Karmosin</item>
+    <item>Terrakotta</item>
+    <item>Mahogni</item>
+    <item>Maltsjokolade</item>
+    <item>Aprikos</item>
+    <item>Kobber</item>
+    <item>Brent siena</item>
+    <item>Leire</item>
+    <item>Valnøtt</item>
+    <item>Mørkbrent</item>
+    <item>Lønn</item>
+    <item>Smørkrem</item>
+    <item>Messing</item>
+    <item>Honning</item>
+    <item>Oker</item>
+    <item>Mørk oliven</item>
+    <item>Pistasj</item>
+    <item>Sitron</item>
+    <item>Matcha</item>
+    <item>Skoggrønn</item>
+    <item>Mynte</item>
+    <item>Smaragd</item>
+    <item>Eukalyptus</item>
+    <item>Dyp furu</item>
+    <item>Sjøskum</item>
+    <item>Lagune</item>
+    <item>Irrgrønn</item>
+    <item>Avgrunn</item>
+    <item>Himmel</item>
+    <item>Cerulean</item>
+    <item>Havneblå</item>
+    <item>Midnatt</item>
+    <item>Gravmyrt</item>
+    <item>Kobolt</item>
+    <item>Steinblå</item>
+    <item>Aubergine</item>
+    <item>Lavendel</item>
+    <item>Indigo</item>
+    <item>Iris</item>
+    <item>Fiken</item>
+    <item>Blåregn</item>
+    <item>Orkidé</item>
+    <item>Morbær</item>
+    <item>Bordeaux</item>
+    <item>Varmrosa</item>
+    <item>Peon</item>
+    <item>Bær</item>
+  </string-array>
+  <string name="setup_done_title">Alt er klart</string>
+  <string name="setup_done_sub">Vannkokeren er tilkoblet og klar til brygging.</string>
+  <string name="setup_done_btn">Start brygging</string>
+  <string name="dur_s">%1$s s</string>
+  <string name="dur_ms">%1$s min %2$s s</string>
+  <string name="setup_notif_title">Varsler</string>
+  <string name="setup_notif_sub">Varsler når vannet er klart og status</string>
+  <string name="setup_allow">Tillat</string>
+  <string name="setup_allowed">Tillatt</string>
+  <string name="msg_unlock_c1">Koffein-hex! Låst opp: %1$s</string>
+  <string name="msg_unlock_c2">Klassisk CSS-smak. Låst opp: %1$s</string>
+  <string name="msg_unlock_c3">Ren industridesign. Låst opp: %1$s</string>
+</resources>

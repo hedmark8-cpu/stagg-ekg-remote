@@ -65,8 +65,6 @@ public class TempBar extends View {
 
     // Thumb ring + coloured center
     p.setStyle(Paint.Style.FILL);
-    p.setColor(0x40000000);
-    g.drawCircle(thumbX, cy + 2 * dp, (dragging ? 15 : 13) * dp, p);
     p.setColor(MainActivity.FG);
     g.drawCircle(thumbX, cy, (dragging ? 14 : 12) * dp, p);
     p.setColor(Dial.colour(frac));

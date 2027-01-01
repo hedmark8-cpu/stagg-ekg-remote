@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">Brygg</string>
+  <string name="tab_presets">Förval</string>
+  <string name="tab_history">Historik</string>
+  <string name="title_settings">Inställningar</string>
+  <string name="dial_target">MÅL</string>
+  <string name="status_not_connected">Ej ansluten</string>
+  <string name="status_no_connection">Ingen anslutning</string>
+  <string name="status_ready">Redo</string>
+  <string name="status_heating">Värmer</string>
+  <string name="status_holding">Håller</string>
+  <string name="status_holding_left">Håller · %1$s</string>
+  <string name="status_cooling">Svalnar</string>
+  <string name="status_off_base">Av basen</string>
+  <string name="status_in_menu">I meny</string>
+  <string name="conn_connect">Anslut</string>
+  <string name="conn_disconnect">Koppla från</string>
+  <string name="conn_simulated">Simulerad</string>
+  <string name="conn_sim_active">Simulerad kanna (riktig anslutning blockerad)</string>
+  <string name="conn_ble_only_off">Endast BLE · Ej ansluten</string>
+  <string name="conn_ble_connected">Ansluten via BLE%1$s</string>
+  <string name="conn_ble_connecting">Ansluter via BLE…</string>
+  <string name="conn_ble_fallback">Ansluten via BLE-reserv%1$s</string>
+  <string name="conn_no_wifi">Inget Wi-Fi · anslut för att nå kannan</string>
+  <string name="conn_cant_reach">Kan inte nå kannan</string>
+  <string name="conn_connected_to">Ansluten till %1$s</string>
+  <string name="no_wifi_msg">Anslut till Wi-Fi för att nå kannan</string>
+  <string name="dial_searching">Söker efter kanna…</string>
+  <string name="dial_tap_connect">Tryck för att ansluta</string>
+  <string name="dial_tap_find">Tryck för att söka</string>
+  <string name="water_temp">Vatten %1$s</string>
+  <string name="water_temp_preview">Vatten %1$s (Förh.)</string>
+  <string name="water_temp_sim">Vatten %1$s (Sim)</string>
+  <string name="water_temp_sim_mult">Vatten %1$s (Sim %2$s)</string>
+  <string name="btn_heat">Värm</string>
+  <string name="btn_tap_to_stop">%1$s · tryck för att stoppa</string>
+  <string name="btn_stopping">Stoppar…</string>
+  <string name="btn_starting">Startar…</string>
+  <string name="hdr_favourites">FAVORITER</string>
+  <string name="btn_all_presets">Alla förval ›</string>
+  <string name="no_favourites">Inga favoriter ännu — lägg till i Förval</string>
+  <string name="sched_add">Lägg till schema</string>
+  <string name="sched_sub">Värm automatiskt vid vald tid</string>
+  <string name="sched_saving">Sparar…</string>
+  <string name="sched_cancelling">Avbryter…</string>
+  <string name="sched_once">En gång</string>
+  <string name="sched_daily">Dagligen</string>
+  <string name="btn_cancel">Avbryt</string>
+  <string name="btn_find_kettle">Hitta kanna</string>
+  <string name="btn_searching">Söker…</string>
+  <string name="btn_continue_offline">Fortsätt utan anslutning</string>
+  <string name="presets_sub">Stjärnmarkera upp till 4 favoriter för Brygg-skärmen</string>
+  <string name="preset_edit">Redigera förval</string>
+  <string name="preset_name">Namn</string>
+  <string name="preset_temp">Temperatur</string>
+  <string name="preset_tap_adjust">Tryck för att ändra</string>
+  <string name="preset_hold">Varmhållning</string>
+  <string name="preset_hold_sub">Används när detta förval väljs</string>
+  <string name="preset_sched_this">Schemalägg denna temperatur</string>
+  <string name="btn_save">Spara</string>
+  <string name="btn_delete">Ta bort</string>
+  <string name="btn_clear">Rensa</string>
+  <string name="btn_close">Stäng</string>
+  <string name="btn_view">Visa</string>
+  <string name="hist_empty_title">Ingen historik ännu</string>
+  <string name="hist_empty_sub">Starta en bryggning från Brygg för att logga temperaturer och tid.</string>
+  <string name="hist_completed">Klar</string>
+  <string name="hist_cancelled">Avbruten</string>
+  <string name="hist_start">Start</string>
+  <string name="hist_target">Mål</string>
+  <string name="hist_time_to_target">Tid till mål</string>
+  <string name="hist_ran_for">Körtid</string>
+  <string name="sched_sheet_title">Schemalägg värme</string>
+  <string name="sched_start_in">Starta om</string>
+  <string name="sched_start_at">Starta kl.</string>
+  <string name="sched_min">min</string>
+  <string name="sched_type_time">Skriv tid</string>
+  <string name="sched_starts_at">Startar</string>
+  <string name="sched_save">Spara schema</string>
+  <string name="sec_connection">Anslutning</string>
+  <string name="sec_appearance">Utseende</string>
+  <string name="sec_preferences">Allmänt</string>
+  <string name="sec_experimental">Experimentellt</string>
+  <string name="set_theme">Tema</string>
+  <string name="theme_auto">Auto</string>
+  <string name="theme_light">Ljust</string>
+  <string name="theme_dark">Mörkt</string>
+  <string name="theme_designer">Designer</string>
+  <string name="theme_sys_dark">System (Mörkt)</string>
+  <string name="theme_sys_light">System (Ljust)</string>
+  <string name="theme_tap_designer">Tryck på Designer för att anpassa</string>
+  <string name="set_amoled">AMOLED-svart</string>
+  <string name="set_amoled_sub">Äkta svart istället för mörkt kaffe</string>
+  <string name="set_text_size">Textstorlek</string>
+  <string name="set_text_size_sub" formatted="false">Tryck på % för att återställa 100 %</string>
+  <string name="set_mono">Monokrom temperaturlist</string>
+  <string name="set_mono_sub">Använd accentfärg istället för toning</string>
+  <string name="set_kettle_colour">Kannans färg</string>
+  <string name="set_kettle_colour_sub">Välj en Fellow Stagg EKG-finish</string>
+  <string name="set_gradient">Bakgrundstoning</string>
+  <string name="set_bubbles">Bubblor</string>
+  <string name="set_wisps">Ånga</string>
+  <string name="set_glow">Kannans glöd</string>
+  <string name="grad_solid">Enfärg</string>
+  <string name="grad_linear">Linjär</string>
+  <string name="grad_radial">Radiell</string>
+  <string name="grad_diagonal">Diagonal</string>
+  <string name="grad_horizon">Horisont</string>
+  <string name="grad_ambient">Ambient</string>
+  <string name="bub_classic">Klassisk</string>
+  <string name="bub_microfoam">Mikroskum</string>
+  <string name="bub_vortex">Virvel</string>
+  <string name="bub_geyser">Gejser</string>
+  <string name="bub_orbit">Bana</string>
+  <string name="bub_ripple">Våg</string>
+  <string name="wisp_classic">Klassisk</string>
+  <string name="wisp_plume">Plym</string>
+  <string name="wisp_billow">Moln</string>
+  <string name="wisp_ribbon">Band</string>
+  <string name="wisp_prism">Prisma</string>
+  <string name="wisp_braid">Fläta</string>
+  <string name="glow_off">Av</string>
+  <string name="glow_studio">Studio</string>
+  <string name="glow_thermal">Termisk</string>
+  <string name="glow_aura">Aura</string>
+  <string name="glow_pulse">Puls</string>
+  <string name="glow_stovetop">Spis</string>
+  <string name="set_units">Temperaturenhet</string>
+  <string name="set_time_fmt">Tidsformat</string>
+  <string name="set_hold_default">Standard när förval saknar hålltid</string>
+  <string name="set_off">Av</string>
+  <string name="set_ready_alert">Klar-notis</string>
+  <string name="set_ready_alert_sub">Meddela när vattnet nått måltemperatur</string>
+  <string name="set_persist_notif">Beständig notis</string>
+  <string name="set_persist_notif_sub">Hjälper till att hålla anslutningen i bakgrunden</string>
+  <string name="set_idle">15-min timeout</string>
+  <string name="set_idle_sub">Koppla från efter 15 min inaktivitet</string>
+  <string name="set_punny">Roliga redo-texter</string>
+  <string name="set_punny_sub">Visa en kaffevits när kannan är redo</string>
+  <string name="set_crash_log">Senaste kraschlogg</string>
+  <string name="set_crash_log_sub">Tryck för att visa, kopiera eller rensa</string>
+  <string name="btn_copy_log">Kopiera logg</string>
+  <string name="set_ble_fallback">BLE-reserv</string>
+  <string name="set_ble_fallback_sub">Använd Bluetooth om Wi-Fi tappas (1.2.26+)</string>
+  <string name="set_ble_only">Endast BLE-läge</string>
+  <string name="set_ble_only_sub">Hoppa över Wi-Fi och anslut via Bluetooth</string>
+  <string name="set_haptics">Haptisk feedback</string>
+  <string name="set_haptics_sub">Subtil vibration på ratt &amp; knappar</string>
+  <string name="dbg_sim_conn">Simulera anslutning</string>
+  <string name="dbg_sim_conn_sub">Blockerar riktig anslutning</string>
+  <string name="dbg_preview_boil">Förhandsgranska kok</string>
+  <string name="dbg_preview_boil_sub">Simulera bubblor, ånga och glöd på urtavlan</string>
+  <string name="dbg_sim_boil">Simulera fullt kok</string>
+  <string name="dbg_sim_boil_sub">Verklig Stagg PID-kurva (6m 49s vid 1×)</string>
+  <string name="dbg_sim_speed">Sim-hastighet</string>
+  <string name="dbg_water_temp">Debug vattentemp.</string>
+  <string name="dbg_lang">Språk (Debug)</string>
+  <string name="dbg_lang_sys">System</string>
+  <string name="dbg_lock">Lås debug</string>
+  <string name="des_matches_theme">Följer Designer-tema</string>
+  <string name="des_fellow_sub">Fellow-inspirerade matta färger &amp; naturaccenter</string>
+  <string name="des_body">KROPP</string>
+  <string name="des_handle">HANDTAG &amp; LOCK</string>
+  <string name="des_apply_finish">Använd finish</string>
+  <string name="des_hex_btn">Hex Designer · Egen hex-väljare</string>
+  <string name="des_hex_sub">Välj valfri hex-färg för kropp &amp; accent</string>
+  <string name="des_apply_hex">Använd hex-finish</string>
+  <string name="des_sheet_sub">Temapalett-generator</string>
+  <string name="des_use_kettle">Använd kannans färger</string>
+  <string name="des_apply">Använd</string>
+  <string name="des_apply_theme">Använd temafärger</string>
+  <string name="des_seg_body">Kropp</string>
+  <string name="des_seg_accent">Accent</string>
+  <string name="hold_set">Ställ in</string>
+  <string name="hold_default">Standard</string>
+  <string name="hold_min_val">%1$d min</string>
+  <string name="hold_badge_off"> · Håll av</string>
+  <string name="hold_badge_min"> · Håll %1$dm</string>
+  <string name="preset_hold_off">Håll av</string>
+  <string name="preset_hold_min">Håll %1$dm</string>
+  <string name="preset_boil">Koka</string>
+  <string name="preset_numbered">Förval %1$d</string>
+  <string name="preset_favourite">Favorit</string>
+  <string name="preset_tap_edit">Tryck för att redigera</string>
+  <string name="preset_name_hint">Valfritt namn (t.ex. Kaffe)</string>
+  <string name="preset_deleted">Förval borttaget</string>
+  <string name="preset_reset_title">Återställ förval?</string>
+  <string name="preset_reset_sub">Återställer 80, 85, 93 och Koka (100°C) och tar bort övriga.</string>
+  <string name="btn_reset">Återställ</string>
+  <string name="presets_reset_done">Förval återställda</string>
+  <string name="btn_add">+ Lägg till</string>
+  <string name="btn_edit">Ändra</string>
+  <string name="btn_choose">Välj</string>
+  <string name="btn_done">Klar</string>
+  <string name="btn_keep">Behåll</string>
+  <string name="hist_stopped">Stoppad</string>
+  <string name="hist_lifted">Lyft</string>
+  <string name="hist_deleted">Post borttagen</string>
+  <string name="chart_no_data">Ingen kurvdata sparad för denna gång</string>
+  <string name="sched_warn">Fyll kannan först. Appens säkerhetskontroller täcker inte schemalagd värme.</string>
+  <string name="sched_daily_at">Dagligen kl. %1$s</string>
+  <string name="sched_tomorrow_at">Imorgon kl. %1$s</string>
+  <string name="sched_today_at">Idag kl. %1$s</string>
+  <string name="sched_use_wheels">Använd hjul</string>
+  <string name="sched_sent_ble">Schema skickat via BLE</string>
+  <string name="sched_saved">Schema sparat</string>
+  <string name="sched_cancel_title">Avbryt schema?</string>
+  <string name="sched_cancel_btn">Avbryt schema</string>
+  <string name="sched_cancelled_ble">Schema avbrutet via BLE</string>
+  <string name="sched_cancelled">Schema avbrutet</string>
+  <string name="temp_set_title">Ställ in temperatur</string>
+  <string name="temp_brew_title">Bryggtemperatur</string>
+  <string name="temp_slide_hint">Dra eller tryck på − / +</string>
+  <string name="temp_step_c">0,5 °C steg</string>
+  <string name="temp_step_f">1 °F steg</string>
+  <string name="temp_save_preset">Spara förval</string>
+  <string name="des_fellow_palette_sub">Utvald kropp- &amp; accentpalett</string>
+  <string name="des_custom">Egen</string>
+  <string name="des_hue">Nyans</string>
+  <string name="des_sat">Mättnad</string>
+  <string name="des_bri">Ljusstyrka</string>
+  <string name="des_hex_applied">Hex-finish tillämpad</string>
+  <string name="des_kettle_palette">Kannpalett</string>
+  <string name="des_apply_as_palette">Använd %1$s som app-palett</string>
+  <string name="des_theme_colours">Temafärger</string>
+  <string name="des_bg">Bakgrund</string>
+  <string name="ip_hint">Kannans IP-adress</string>
+  <string name="err_connect_first">Anslut till kannan först</string>
+  <string name="err_wait_ble">Vänta på BLE-anslutning först</string>
+  <string name="err_ble_power">BLE-strömkommando stöds inte i denna firmware</string>
+  <string name="err_ble_target">BLE-måltemperatur stöds inte i denna firmware</string>
+  <string name="err_ble_stop">BLE-stopp stöds inte i denna firmware</string>
+  <string name="err_ble_not_conn">BLE ej ansluten</string>
+  <string name="err_ble_hold">Varmhållning via BLE stöds inte i denna firmware</string>
+  <string name="err_ble_sched_unsup">Schemaläggning via BLE stöds inte i denna firmware</string>
+  <string name="err_ble_sched_send">Kunde inte skicka schema via BLE</string>
+  <string name="err_ble_sched_cancel">Kunde inte avbryta schema via BLE</string>
+  <string name="msg_heating_ble">Värmer via BLE</string>
+  <string name="msg_watching">Övervakar tills den stängs av</string>
+  <string name="err_temp_range">Ange en temperatur mellan %1$s</string>
+  <string name="msg_closest_temp">Närmaste som kannan godtar: %1$s</string>
+  <string name="err_max_favs">Max 4 favoriter på Brygg. Ta bort en först.</string>
+  <string name="err_max_presets">Max 8 förval. Redigera eller ta bort ett.</string>
+  <string name="msg_units_changed">Enheter ändrade</string>
+  <string name="msg_sim_active_toast">Simulering aktiv — stäng av i Inställningar för att ansluta</string>
+  <string name="msg_scanning_ble">Söker efter kanna via BLE…</string>
+  <string name="err_enter_ip">Ange kannans IP, t.ex. 192.168.1.50</string>
+  <string name="msg_connecting">Ansluter…</string>
+  <string name="err_stop_before_change">Stoppa värmning innan du byter kanna</string>
+  <string name="msg_connected">Ansluten</string>
+  <string name="msg_scanning_kettle">Söker efter kanna…</string>
+  <string name="msg_no_kettle">Ingen kanna hittades</string>
+  <string name="msg_found_connecting">Hittade %1$s · Ansluter…</string>
+  <string name="msg_found_many">Hittade %1$d kannor</string>
+  <string name="msg_no_crash_log">Ingen kraschlogg sparad</string>
+  <string name="msg_crash_cleared">Kraschlogg rensad</string>
+  <string name="msg_crash_copied">Kraschlogg kopierad</string>
+  <string name="msg_ble_only_on">Endast BLE aktiverat · tryck på Anslut</string>
+  <string name="msg_ble_fallback_on">BLE-reserv aktiverad</string>
+  <string name="msg_bt_denied">Bluetooth-behörighet nekad</string>
+  <string name="msg_fresh_pun">Nytt skämt!</string>
+  <string name="msg_unlocked">Upplåst: %1$s</string>
+  <string name="msg_already_unlocked">%1$s redan upplåst!</string>
+  <string name="set_boil_lab">Koklabb</string>
+  <string name="notif_water_ready">Vattnet är klart</string>
+  <string name="notif_reached">Nådde %1$s</string>
+  <string name="notif_heating_to">Värmer till %1$s</string>
+  <string name="notif_holding">Håller %1$s</string>
+  <string name="notif_cooling_to">Svalnar till %1$s</string>
+  <string name="notif_off_base">Kannan är av basen</string>
+  <string name="notif_place_base">Ställ på basen för att övervaka</string>
+  <string name="notif_cant_reach">Kan inte nå kannan</string>
+  <string name="notif_check_wifi">Kontrollera Wi-Fi-anslutningen</string>
+  <string name="notif_ble_nearby">Håll kannan i närheten</string>
+  <string name="notif_disconnected">Frånkopplad</string>
+  <string name="notif_idle_body">Efter 15 minuters inaktivitet.</string>
+  <string name="notif_hold_ended">Varmhållning avslutad. Kannan är avstängd.</string>
+  <string name="notif_wifi_lost">Wi-Fi-anslutningen bröts.</string>
+  <string name="notif_connecting">Ansluter till kannan…</string>
+  <string name="notif_stop">Stopp</string>
+  <string name="notif_kettle_alert">Kannvarning</string>
+  <string name="set_language">Språk</string>
+  <string name="setup_welcome_sub">Precisionskontroll för din Fellow Stagg EKG-kanna</string>
+  <string name="setup_choose_lang">Välj språk</string>
+  <string name="setup_prefs_title">Dina inställningar</string>
+  <string name="setup_prefs_sub">Du kan ändra detta när som helst i Inställningar</string>
+  <string name="setup_find_title">Hitta din kanna</string>
+  <string name="setup_find_sub">Se till att din Stagg EKG Pro är på samma Wi-Fi-nätverk som mobilen.</string>
+  <string name="setup_continue">Fortsätt</string>
+  <string name="setup_back">Tillbaka</string>
+  <string name="setup_skip">Hoppa över</string>
+  <string name="setup_get_started">Kom igång</string>
+  <string name="setup_manual_ip">Eller ange IP-adress manuellt</string>
+  <string name="dbg_replay_setup">Visa välkomstguide igen</string>
+  <string-array name="ready_puns">
+    <item>Redo att hälla</item>
+    <item>Lugnet före koket</item>
+    <item>Bara bönor saknas</item>
+    <item>Dags för fika</item>
+    <item>Titta inte bara, tryck Värm</item>
+    <item>Koffein på standby</item>
+    <item>Redo för första klunken</item>
+    <item>Till din muggs tjänst</item>
+    <item>Full ånga (snart)</item>
+    <item>Perfekt för handbrygg</item>
+    <item>Vatten redo</item>
+    <item>Kaffesugen?</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>Standard (Tema)</item>
+    <item>Sesam + Lönn</item>
+    <item>Maltchoklad + Lönn</item>
+    <item>Kiselgrå + Valnöt</item>
+    <item>Skogsgrön + Valnöt</item>
+    <item>Ökenros + Lönn</item>
+    <item>Mattsvart</item>
+    <item>Mattsvart + Valnöt</item>
+    <item>Mattvit</item>
+    <item>Stenblå + Valnöt</item>
+    <item>Mattvit + Lönn</item>
+    <item>Rökgrön + Lönn</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>Obsidian</item>
+    <item>Grafit</item>
+    <item>Skiffer</item>
+    <item>Storm</item>
+    <item>Kobolt</item>
+    <item>Fjord</item>
+    <item>Eukalyptus</item>
+    <item>Mossa</item>
+    <item>Lav</item>
+    <item>Espresso</item>
+    <item>Kakao</item>
+    <item>Oxblod</item>
+    <item>Plommon</item>
+    <item>Terrakotta</item>
+    <item>Siena</item>
+    <item>Rosa lera</item>
+    <item>Ockra</item>
+    <item>Havre</item>
+    <item>Varm dimma</item>
+    <item>Krita</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>Rökt ek</item>
+    <item>Ask</item>
+    <item>Körsbär</item>
+    <item>Teak</item>
+    <item>Olivträ</item>
+    <item>Borstad mässing</item>
+    <item>Åldrad koppar</item>
+    <item>Borstat stål</item>
+    <item>Gunmetal</item>
+    <item>Som kropp</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>Mattsvart</item>
+    <item>Kol</item>
+    <item>Grafit</item>
+    <item>Tenn</item>
+    <item>Kiselgrå</item>
+    <item>Borstat stål</item>
+    <item>Sten</item>
+    <item>Dimma</item>
+    <item>Krita</item>
+    <item>Mattvit</item>
+    <item>Espresso</item>
+    <item>Rökt valnöt</item>
+    <item>Umbra</item>
+    <item>Drivved</item>
+    <item>Taupe</item>
+    <item>Havre</item>
+    <item>Linne</item>
+    <item>Mossa</item>
+    <item>Lav</item>
+    <item>Salviadimma</item>
+    <item>Skiffer</item>
+    <item>Storm</item>
+    <item>Glaciär</item>
+    <item>Askplommon</item>
+    <item>Malva</item>
+    <item>Rosa dimma</item>
+    <item>Oxblod</item>
+    <item>Ökenros</item>
+    <item>Karmosin</item>
+    <item>Terrakotta</item>
+    <item>Mahogny</item>
+    <item>Maltchoklad</item>
+    <item>Aprikos</item>
+    <item>Koppar</item>
+    <item>Bränd siena</item>
+    <item>Lera</item>
+    <item>Valnöt</item>
+    <item>Mörkrost</item>
+    <item>Lönn</item>
+    <item>Smörkräm</item>
+    <item>Mässing</item>
+    <item>Honung</item>
+    <item>Ockra</item>
+    <item>Mörkoliv</item>
+    <item>Pistage</item>
+    <item>Citron</item>
+    <item>Matcha</item>
+    <item>Skogsgrön</item>
+    <item>Mynta</item>
+    <item>Smaragd</item>
+    <item>Eukalyptus</item>
+    <item>Djup tall</item>
+    <item>Havsskum</item>
+    <item>Lagun</item>
+    <item>Ärg</item>
+    <item>Djuphav</item>
+    <item>Himmel</item>
+    <item>Cerulean</item>
+    <item>Hamnblå</item>
+    <item>Midnatt</item>
+    <item>Vintergröna</item>
+    <item>Kobolt</item>
+    <item>Stenblå</item>
+    <item>Aubergine</item>
+    <item>Lavendel</item>
+    <item>Indigo</item>
+    <item>Iris</item>
+    <item>Fikon</item>
+    <item>Blåregn</item>
+    <item>Orkidé</item>
+    <item>Mullbär</item>
+    <item>Bordeaux</item>
+    <item>Varmrosa</item>
+    <item>Pion</item>
+    <item>Bär</item>
+  </string-array>
+  <string name="setup_done_title">Allt är klart</string>
+  <string name="setup_done_sub">Vattenkokaren är ansluten och redo att brygga.</string>
+  <string name="setup_done_btn">Börja brygga</string>
+  <string name="dur_s">%1$s s</string>
+  <string name="dur_ms">%1$s min %2$s s</string>
+  <string name="setup_notif_title">Aviseringar</string>
+  <string name="setup_notif_sub">Notiser när vattnet är klart och status</string>
+  <string name="setup_allow">Tillåt</string>
+  <string name="setup_allowed">Tillåten</string>
+  <string name="msg_unlock_c1">Koffein-hex! Upplåst: %1$s</string>
+  <string name="msg_unlock_c2">Klassisk CSS-smak. Upplåst: %1$s</string>
+  <string name="msg_unlock_c3">Ren industridesign. Upplåst: %1$s</string>
+</resources>

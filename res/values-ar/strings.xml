@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">تحضير</string>
+  <string name="tab_presets">الوصفات</string>
+  <string name="tab_history">السجل</string>
+  <string name="title_settings">الإعدادات</string>
+  <string name="dial_target">الهدف</string>
+  <string name="status_not_connected">غير متصل</string>
+  <string name="status_no_connection">لا يوجد اتصال</string>
+  <string name="status_ready">جاهز</string>
+  <string name="status_heating">يسخّن</string>
+  <string name="status_holding">يحافظ</string>
+  <string name="status_holding_left">ثبات · %1$s</string>
+  <string name="status_cooling">يبرد</string>
+  <string name="status_off_base">خارج القاعدة</string>
+  <string name="status_in_menu">في القائمة</string>
+  <string name="conn_connect">اتصال</string>
+  <string name="conn_disconnect">قطع</string>
+  <string name="conn_simulated">محاكاة</string>
+  <string name="conn_sim_active">غلاية محاكاة (الاتصال الحقيقي محظور)</string>
+  <string name="conn_ble_only_off">BLE فقط · غير متصل</string>
+  <string name="conn_ble_connected">متصل عبر BLE%1$s</string>
+  <string name="conn_ble_connecting">جارٍ الاتصال عبر BLE…</string>
+  <string name="conn_ble_fallback">متصل عبر احتياطي BLE%1$s</string>
+  <string name="conn_no_wifi">لا يوجد Wi-Fi · اتصل للوصول للغلاية</string>
+  <string name="conn_cant_reach">تعذّر الوصول إلى الغلاية</string>
+  <string name="conn_connected_to">متصل بـ %1$s</string>
+  <string name="no_wifi_msg">اتصل بشبكة Wi-Fi للوصول إلى الغلاية</string>
+  <string name="dial_searching">جارٍ البحث عن الغلاية…</string>
+  <string name="dial_tap_connect">انقر للاتصال</string>
+  <string name="dial_tap_find">انقر للبحث عن الغلاية</string>
+  <string name="water_temp">الماء %1$s</string>
+  <string name="water_temp_preview">الماء %1$s (معاينة)</string>
+  <string name="water_temp_sim">الماء %1$s (محاكاة)</string>
+  <string name="water_temp_sim_mult">الماء %1$s (محاكاة %2$s)</string>
+  <string name="btn_heat">تسخين</string>
+  <string name="btn_tap_to_stop">%1$s · انقر للإيقاف</string>
+  <string name="btn_stopping">جارٍ الإيقاف…</string>
+  <string name="btn_starting">جارٍ التشغيل…</string>
+  <string name="hdr_favourites">المفضلة</string>
+  <string name="btn_all_presets">كل الوصفات ›</string>
+  <string name="no_favourites">لا توجد مفضلة — أضف من الوصفات</string>
+  <string name="sched_add">إضافة جدول</string>
+  <string name="sched_sub">تسخين تلقائي في وقت محدد</string>
+  <string name="sched_saving">جارٍ الحفظ…</string>
+  <string name="sched_cancelling">جارٍ الإلغاء…</string>
+  <string name="sched_once">مرة واحدة</string>
+  <string name="sched_daily">يومياً</string>
+  <string name="btn_cancel">إلغاء</string>
+  <string name="btn_find_kettle">بحث عن الغلاية</string>
+  <string name="btn_searching">جارٍ البحث…</string>
+  <string name="btn_continue_offline">المتابعة بدون اتصال</string>
+  <string name="presets_sub">اختر حتى 4 مفضلات لتظهر في شاشة التحضير</string>
+  <string name="preset_edit">تعديل الإعداد</string>
+  <string name="preset_name">الاسم</string>
+  <string name="preset_temp">الحرارة</string>
+  <string name="preset_tap_adjust">انقر للتعديل</string>
+  <string name="preset_hold">مدة الثبات</string>
+  <string name="preset_hold_sub">تُطبّق عند اختيار هذا الإعداد</string>
+  <string name="preset_sched_this">جدولة هذه الحرارة</string>
+  <string name="btn_save">حفظ</string>
+  <string name="btn_delete">حذف</string>
+  <string name="btn_clear">مسح</string>
+  <string name="btn_close">إغلاق</string>
+  <string name="btn_view">عرض</string>
+  <string name="hist_empty_title">لا يوجد سجل تسخين بعد</string>
+  <string name="hist_empty_sub">ابدأ التسخين من شاشة التحضير لتسجيل الحرارة الابتدائية والهدف والمدة.</string>
+  <string name="hist_completed">مكتمل</string>
+  <string name="hist_cancelled">ملغى</string>
+  <string name="hist_start">البداية</string>
+  <string name="hist_target">الهدف</string>
+  <string name="hist_time_to_target">وقت الوصول</string>
+  <string name="hist_ran_for">المدة</string>
+  <string name="sched_sheet_title">جدولة التسخين</string>
+  <string name="sched_start_in">البدء بعد</string>
+  <string name="sched_start_at">البدء في</string>
+  <string name="sched_min">د</string>
+  <string name="sched_type_time">كتابة الوقت</string>
+  <string name="sched_starts_at">يبدأ</string>
+  <string name="sched_save">حفظ الجدول</string>
+  <string name="sec_connection">الاتصال</string>
+  <string name="sec_appearance">المظهر</string>
+  <string name="sec_preferences">التفضيلات</string>
+  <string name="sec_experimental">تجريبي</string>
+  <string name="set_theme">السمة</string>
+  <string name="theme_auto">تلقائي</string>
+  <string name="theme_light">فاتح</string>
+  <string name="theme_dark">داكن</string>
+  <string name="theme_designer">مصمم</string>
+  <string name="theme_sys_dark">النظام (داكن)</string>
+  <string name="theme_sys_light">النظام (فاتح)</string>
+  <string name="theme_tap_designer">انقر على مصمم للتخصيص</string>
+  <string name="set_amoled">أسود AMOLED</string>
+  <string name="set_amoled_sub">أسود خالص بدلاً من لون القهوة الداكن</string>
+  <string name="set_text_size">حجم الخط</string>
+  <string name="set_text_size_sub" formatted="false">انقر على % لإعادة الضبط إلى 100%</string>
+  <string name="set_mono">شريط حرارة أحادي</string>
+  <string name="set_mono_sub">استخدام اللون المميز بدلاً من التدرج</string>
+  <string name="set_kettle_colour">لون الغلاية</string>
+  <string name="set_kettle_colour_sub">اختر لون Fellow Stagg EKG</string>
+  <string name="set_gradient">تدرج الخلفية</string>
+  <string name="set_bubbles">الفقاعات</string>
+  <string name="set_wisps">البخار</string>
+  <string name="set_glow">توهّج الغلاية</string>
+  <string name="grad_solid">ثابت</string>
+  <string name="grad_linear">خطي</string>
+  <string name="grad_radial">شعاعي</string>
+  <string name="grad_diagonal">قطري</string>
+  <string name="grad_horizon">أفقي</string>
+  <string name="grad_ambient">محيطي</string>
+  <string name="bub_classic">كلاسيكي</string>
+  <string name="bub_microfoam">رغوة</string>
+  <string name="bub_vortex">دوامة</string>
+  <string name="bub_geyser">ينبوع</string>
+  <string name="bub_orbit">مدار</string>
+  <string name="bub_ripple">تموج</string>
+  <string name="wisp_classic">كلاسيكي</string>
+  <string name="wisp_plume">خيط</string>
+  <string name="wisp_billow">سحابة</string>
+  <string name="wisp_ribbon">شريط</string>
+  <string name="wisp_prism">موشور</string>
+  <string name="wisp_braid">ضفيرة</string>
+  <string name="glow_off">إيقاف</string>
+  <string name="glow_studio">استوديو</string>
+  <string name="glow_thermal">حراري</string>
+  <string name="glow_aura">هالة</string>
+  <string name="glow_pulse">نبض</string>
+  <string name="glow_stovetop">موقد</string>
+  <string name="set_units">وحدة الحرارة</string>
+  <string name="set_time_fmt">تنسيق الوقت</string>
+  <string name="set_hold_default">الافتراضي إذا لم يُحدد ثبات</string>
+  <string name="set_off">إيقاف</string>
+  <string name="set_ready_alert">تنبيه الجاهزية</string>
+  <string name="set_ready_alert_sub">إشعار عند وصول الماء للهدف</string>
+  <string name="set_persist_notif">إشعار دائم</string>
+  <string name="set_persist_notif_sub">يساعد في إبقاء الاتصال بالخلفية</string>
+  <string name="set_idle">مهلة خمول 15 دقيقة</string>
+  <string name="set_idle_sub">قطع الاتصال بعد 15 دقيقة بلا نشاط</string>
+  <string name="set_punny">عبارات جاهزية طريفة</string>
+  <string name="set_punny_sub">عرض عبارة قهوة عشوائية عند الجاهزية</string>
+  <string name="set_crash_log">آخر سجل أعطال</string>
+  <string name="set_crash_log_sub">انقر للعرض أو النسخ أو المسح</string>
+  <string name="btn_copy_log">نسخ السجل</string>
+  <string name="set_ble_fallback">احتياطي BLE</string>
+  <string name="set_ble_fallback_sub">استخدام البلوتوث عند انقطاع Wi-Fi (+1.2.26)</string>
+  <string name="set_ble_only">وضع BLE فقط</string>
+  <string name="set_ble_only_sub">تجاوز Wi-Fi والاتصال بالبلوتوث</string>
+  <string name="set_haptics">اهتزاز لمسي</string>
+  <string name="set_haptics_sub">اهتزاز خفيف على القرص والأزرار</string>
+  <string name="dbg_sim_conn">محاكاة اتصال الغلاية</string>
+  <string name="dbg_sim_conn_sub">يحظر الاتصال الحقيقي</string>
+  <string name="dbg_preview_boil">معاينة حركة الغليان</string>
+  <string name="dbg_preview_boil_sub">محاكاة الفقاعات والبخار والتوهج</string>
+  <string name="dbg_sim_boil">محاكاة غليان كامل</string>
+  <string name="dbg_sim_boil_sub">منحنى PID حقيقي (6د 49ث عند ×1)</string>
+  <string name="dbg_sim_speed">سرعة المحاكاة</string>
+  <string name="dbg_water_temp">حرارة الماء (تصحيح)</string>
+  <string name="dbg_lang">اللغة (تصحيح)</string>
+  <string name="dbg_lang_sys">النظام</string>
+  <string name="dbg_lock">قفل أدوات التصحيح</string>
+  <string name="des_matches_theme">يطابق سمة المصمم</string>
+  <string name="des_fellow_sub">أجسام مطفية ولمسات طبيعية بأسلوب Fellow</string>
+  <string name="des_body">الجسم</string>
+  <string name="des_handle">المقبض والغطاء</string>
+  <string name="des_apply_finish">تطبيق اللون</string>
+  <string name="des_hex_btn">مصمم Hex · اختيار لون حر</string>
+  <string name="des_hex_sub">اختر أي رمز hex للجسم واللمسة</string>
+  <string name="des_apply_hex">تطبيق لون Hex</string>
+  <string name="des_sheet_sub">مولّد ألوان السمة</string>
+  <string name="des_use_kettle">استخدام ألوان الغلاية</string>
+  <string name="des_apply">تطبيق</string>
+  <string name="des_apply_theme">تطبيق ألوان السمة</string>
+  <string name="des_seg_body">الجسم</string>
+  <string name="des_seg_accent">اللمسة</string>
+  <string name="hold_set">ضبط</string>
+  <string name="hold_default">افتراضي</string>
+  <string name="hold_min_val">%1$d د</string>
+  <string name="hold_badge_off"> · بلا ثبات</string>
+  <string name="hold_badge_min"> · ثبات %1$dد</string>
+  <string name="preset_hold_off">بلا ثبات</string>
+  <string name="preset_hold_min">ثبات %1$dد</string>
+  <string name="preset_boil">غليان</string>
+  <string name="preset_numbered">إعداد %1$d</string>
+  <string name="preset_favourite">مفضل</string>
+  <string name="preset_tap_edit">انقر للتعديل</string>
+  <string name="preset_name_hint">اسم اختياري (مثلاً: قهوة)</string>
+  <string name="preset_deleted">تم حذف الإعداد</string>
+  <string name="preset_reset_title">إعادة ضبط الإعدادات؟</string>
+  <string name="preset_reset_sub">يعيد 80 و85 و93 وغليان (100°C) ويحذف الباقي.</string>
+  <string name="btn_reset">إعادة ضبط</string>
+  <string name="presets_reset_done">تمت إعادة ضبط الإعدادات</string>
+  <string name="btn_add">+ إضافة</string>
+  <string name="btn_edit">تعديل</string>
+  <string name="btn_choose">اختيار</string>
+  <string name="btn_done">تم</string>
+  <string name="btn_keep">إبقاء</string>
+  <string name="hist_stopped">متوقف</string>
+  <string name="hist_lifted">رُفعت</string>
+  <string name="hist_deleted">تم حذف السجل</string>
+  <string name="chart_no_data">لا توجد بيانات منحنى لهذه المرة</string>
+  <string name="sched_warn">املأ الغلاية أولاً. فحوصات الأمان في التطبيق لا تشمل التسخين المجدول.</string>
+  <string name="sched_daily_at">يومياً الساعة ⁦%1$s⁩</string>
+  <string name="sched_tomorrow_at">غداً الساعة ⁦%1$s⁩</string>
+  <string name="sched_today_at">اليوم الساعة ⁦%1$s⁩</string>
+  <string name="sched_use_wheels">استخدام العجلات</string>
+  <string name="sched_sent_ble">تم إرسال الجدول عبر BLE</string>
+  <string name="sched_saved">تم حفظ الجدول</string>
+  <string name="sched_cancel_title">إلغاء الجدول؟</string>
+  <string name="sched_cancel_btn">إلغاء الجدول</string>
+  <string name="sched_cancelled_ble">تم إلغاء الجدول عبر BLE</string>
+  <string name="sched_cancelled">تم إلغاء الجدول</string>
+  <string name="temp_set_title">ضبط الحرارة</string>
+  <string name="temp_brew_title">حرارة التقطير</string>
+  <string name="temp_slide_hint">اسحب أو انقر − / + للضبط</string>
+  <string name="temp_step_c">خطوة 0.5 °C</string>
+  <string name="temp_step_f">خطوة 1 °F</string>
+  <string name="temp_save_preset">حفظ كإعداد</string>
+  <string name="des_fellow_palette_sub">لوحة ألوان مختارة للجسم واللمسة</string>
+  <string name="des_custom">مخصص</string>
+  <string name="des_hue">الدرجة</string>
+  <string name="des_sat">التشبع</string>
+  <string name="des_bri">السطوع</string>
+  <string name="des_hex_applied">تم تطبيق لون Hex</string>
+  <string name="des_kettle_palette">لوحة الغلاية</string>
+  <string name="des_apply_as_palette">تطبيق %1$s كلوحة للتطبيق</string>
+  <string name="des_theme_colours">ألوان السمة</string>
+  <string name="des_bg">الخلفية</string>
+  <string name="ip_hint">عنوان IP للغلاية</string>
+  <string name="err_connect_first">اتصل بالغلاية أولاً</string>
+  <string name="err_wait_ble">انتظر اتصال BLE أولاً</string>
+  <string name="err_ble_power">تشغيل الطاقة عبر BLE غير متاح في هذا الإصدار</string>
+  <string name="err_ble_target">تعيين الحرارة عبر BLE غير متاح في هذا الإصدار</string>
+  <string name="err_ble_stop">الإيقاف عبر BLE غير متاح في هذا الإصدار</string>
+  <string name="err_ble_not_conn">BLE غير متصل</string>
+  <string name="err_ble_hold">مدة الثبات عبر BLE غير مدعومة في هذا الإصدار</string>
+  <string name="err_ble_sched_unsup">الجدولة عبر BLE غير مدعومة في هذا الإصدار</string>
+  <string name="err_ble_sched_send">تعذّر إرسال الجدول عبر BLE</string>
+  <string name="err_ble_sched_cancel">تعذّر إلغاء الجدول عبر BLE</string>
+  <string name="msg_heating_ble">جارٍ التسخين عبر BLE</string>
+  <string name="msg_watching">تتم المراقبة حتى الإطفاء</string>
+  <string name="err_temp_range">أدخل حرارة بين %1$s</string>
+  <string name="msg_closest_temp">أقرب حرارة تقبلها الغلاية: %1$s</string>
+  <string name="err_max_favs">الحد الأقصى 4 مفضلات في التحضير. أزل واحدة أولاً.</string>
+  <string name="err_max_presets">الحد الأقصى 8 إعدادات. عدّل أو احذف واحداً.</string>
+  <string name="msg_units_changed">تم تغيير الوحدات</string>
+  <string name="msg_sim_active_toast">المحاكاة نشطة — عطّلها من الإعدادات للاتصال</string>
+  <string name="msg_scanning_ble">جارٍ البحث عن الغلاية عبر BLE…</string>
+  <string name="err_enter_ip">أدخل عنوان IP للغلاية مثل 192.168.1.50</string>
+  <string name="msg_connecting">جارٍ الاتصال…</string>
+  <string name="err_stop_before_change">أوقف التسخين قبل تغيير الغلاية</string>
+  <string name="msg_connected">متصل</string>
+  <string name="msg_scanning_kettle">جارٍ البحث عن الغلاية…</string>
+  <string name="msg_no_kettle">لم يتم العثور على غلاية</string>
+  <string name="msg_found_connecting">تم العثور على %1$s · جارٍ الاتصال…</string>
+  <string name="msg_found_many">تم العثور على %1$d غلايات</string>
+  <string name="msg_no_crash_log">لا يوجد سجل أعطال محفوظ</string>
+  <string name="msg_crash_cleared">تم مسح سجل الأعطال</string>
+  <string name="msg_crash_copied">تم نسخ سجل الأعطال</string>
+  <string name="msg_ble_only_on">وضع BLE فقط مفعل · انقر اتصال</string>
+  <string name="msg_ble_fallback_on">تم تفعيل احتياطي BLE</string>
+  <string name="msg_bt_denied">تم رفض إذن البلوتوث</string>
+  <string name="msg_fresh_pun">عبارة جديدة!</string>
+  <string name="msg_unlocked">تم فتح: %1$s</string>
+  <string name="msg_already_unlocked">%1$s مفتوح بالفعل!</string>
+  <string name="set_boil_lab">مختبر الغليان</string>
+  <string name="notif_water_ready">الماء جاهز</string>
+  <string name="notif_reached">وصل إلى ⁦%1$s⁩</string>
+  <string name="notif_heating_to">يسخّن إلى ⁦%1$s⁩</string>
+  <string name="notif_holding">يحافظ على ⁦%1$s⁩</string>
+  <string name="notif_cooling_to">يبرد إلى ⁦%1$s⁩</string>
+  <string name="notif_off_base">الغلاية خارج القاعدة</string>
+  <string name="notif_place_base">أعدها للقاعدة للمتابعة</string>
+  <string name="notif_cant_reach">تعذّر الوصول للغلاية</string>
+  <string name="notif_check_wifi">تحقق من اتصال Wi-Fi</string>
+  <string name="notif_ble_nearby">أبقِ الغلاية قريبة</string>
+  <string name="notif_disconnected">انقطع الاتصال</string>
+  <string name="notif_idle_body">بعد 15 دقيقة بلا نشاط.</string>
+  <string name="notif_hold_ended">انتهت مدة الثبات. الغلاية مطفأة.</string>
+  <string name="notif_wifi_lost">فُقد اتصال Wi-Fi.</string>
+  <string name="notif_connecting">جارٍ الاتصال بالغلاية…</string>
+  <string name="notif_stop">إيقاف</string>
+  <string name="notif_kettle_alert">تنبيه الغلاية</string>
+  <string name="set_language">اللغة</string>
+  <string name="setup_welcome_sub">تحكم دقيق لغلاية Fellow Stagg EKG</string>
+  <string name="setup_choose_lang">اختر لغتك</string>
+  <string name="setup_prefs_title">تفضيلاتك</string>
+  <string name="setup_prefs_sub">يمكنك تغييرها في أي وقت من الإعدادات</string>
+  <string name="setup_find_title">العثور على غلايتك</string>
+  <string name="setup_find_sub">تأكد من اتصال غلاية Stagg EKG Pro بنفس شبكة Wi-Fi المتصل بها هاتفك.</string>
+  <string name="setup_continue">متابعة</string>
+  <string name="setup_back">رجوع</string>
+  <string name="setup_skip">تخطي الآن</string>
+  <string name="setup_get_started">ابدأ الآن</string>
+  <string name="setup_manual_ip">أو أدخل عنوان IP يدوياً</string>
+  <string name="dbg_replay_setup">إعادة شاشة الترحيب</string>
+  <string-array name="ready_puns">
+    <item>جاهز للصب</item>
+    <item>الهدوء قبل الغليان</item>
+    <item>ينقصنا البن فقط</item>
+    <item>في خدمة كوبك</item>
+    <item>لا تكتفِ بالنظر، اضغط تسخين</item>
+    <item>بانتظار جرعة الكافيين</item>
+    <item>جاهز لأول رشفة</item>
+    <item>وقت القهوة المختصة</item>
+    <item>الماء على أتم الاستعداد</item>
+    <item>بانتظار إشارتك</item>
+    <item>صبّها واستمتع</item>
+    <item>مزاج القهوة يبدأ هنا</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>افتراضي (السمة)</item>
+    <item>سمسم + قيقب</item>
+    <item>شوكولاتة مالت + قيقب</item>
+    <item>رمادي حصوي + جوز</item>
+    <item>غابة + جوز</item>
+    <item>وردة الصحراء + قيقب</item>
+    <item>أسود مطفي</item>
+    <item>أسود مطفي + جوز</item>
+    <item>أبيض مطفي</item>
+    <item>أزرق حجري + جوز</item>
+    <item>أبيض مطفي + قيقب</item>
+    <item>أخضر دخاني + قيقب</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>أوبسيديان</item>
+    <item>جرافيت</item>
+    <item>أردواز</item>
+    <item>عاصفة</item>
+    <item>كوبالت</item>
+    <item>فيورد</item>
+    <item>أوكالبتوس</item>
+    <item>طحلب</item>
+    <item>أشنة</item>
+    <item>إسبريسو</item>
+    <item>كاكاو</item>
+    <item>عنابي داكن</item>
+    <item>برقوقي</item>
+    <item>تيراكوتا</item>
+    <item>سيينا</item>
+    <item>طين وردي</item>
+    <item>مغرة</item>
+    <item>شوفان</item>
+    <item>ضباب دافئ</item>
+    <item>طباشيري</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>بلوط مدخّن</item>
+    <item>دردار</item>
+    <item>كرز</item>
+    <item>ساج</item>
+    <item>خشب زيتون</item>
+    <item>نحاس مصقول</item>
+    <item>نحاس عتيق</item>
+    <item>فولاذ مصقول</item>
+    <item>معدني داكن</item>
+    <item>مثل الجسم</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>أسود مطفي</item>
+    <item>فحمي</item>
+    <item>جرافيت</item>
+    <item>قصديري</item>
+    <item>رمادي حصوي</item>
+    <item>فولاذ مصقول</item>
+    <item>حجري</item>
+    <item>ضبابي</item>
+    <item>طباشيري</item>
+    <item>أبيض مطفي</item>
+    <item>إسبريسو</item>
+    <item>جوز مدخّن</item>
+    <item>بني داكن</item>
+    <item>خشب طافٍ</item>
+    <item>رمادي دافئ</item>
+    <item>شوفان</item>
+    <item>كتان</item>
+    <item>طحلب</item>
+    <item>أشنة</item>
+    <item>ضباب مريمية</item>
+    <item>أردواز</item>
+    <item>عاصفة</item>
+    <item>جليدي</item>
+    <item>برقوق رمادي</item>
+    <item>موف</item>
+    <item>ضباب وردي</item>
+    <item>عنابي داكن</item>
+    <item>وردة الصحراء</item>
+    <item>قرمزي</item>
+    <item>تيراكوتا</item>
+    <item>ماهوجني</item>
+    <item>شوكولاتة مالت</item>
+    <item>مشمشي</item>
+    <item>نحاسي</item>
+    <item>سيينا محروق</item>
+    <item>طيني</item>
+    <item>جوز</item>
+    <item>تحميص داكن</item>
+    <item>قيقب</item>
+    <item>كريمي</item>
+    <item>نحاس أصفر</item>
+    <item>عسلي</item>
+    <item>مغرة</item>
+    <item>زيتوني داكن</item>
+    <item>فستقي</item>
+    <item>ليموني</item>
+    <item>ماتشا</item>
+    <item>غابة</item>
+    <item>نعناع</item>
+    <item>زمردي</item>
+    <item>أوكالبتوس</item>
+    <item>صنوبر عميق</item>
+    <item>زبد البحر</item>
+    <item>بحيرة</item>
+    <item>زنجاري</item>
+    <item>أعماق</item>
+    <item>سماوي</item>
+    <item>لازوردي</item>
+    <item>أزرق ميناء</item>
+    <item>منتصف الليل</item>
+    <item>عناقي</item>
+    <item>كوبالت</item>
+    <item>أزرق حجري</item>
+    <item>باذنجاني</item>
+    <item>لافندر</item>
+    <item>نيلي</item>
+    <item>سوسن</item>
+    <item>تيني</item>
+    <item>ويستيريا</item>
+    <item>أوركيد</item>
+    <item>توتي داكن</item>
+    <item>بوردو</item>
+    <item>وردي دافئ</item>
+    <item>فاوانيا</item>
+    <item>توتي</item>
+  </string-array>
+  <string name="setup_done_title">كل شيء جاهز</string>
+  <string name="setup_done_sub">تم توصيل الغلاية وهي جاهزة للتحضير.</string>
+  <string name="setup_done_btn">جاهز للتحضير</string>
+  <string name="dur_s">%1$sث</string>
+  <string name="dur_ms">%1$sد %2$sث</string>
+  <string name="setup_notif_title">الإشعارات</string>
+  <string name="setup_notif_sub">تنبيهات جاهزية الماء والحالة المباشرة</string>
+  <string name="setup_allow">سماح</string>
+  <string name="setup_allowed">مسموح</string>
+  <string name="msg_unlock_c1">لون بالقهوة! تم فتح: %1$s</string>
+  <string name="msg_unlock_c2">ذوق CSS كلاسيكي. تم فتح: %1$s</string>
+  <string name="msg_unlock_c3">تصميم صناعي خالص. تم فتح: %1$s</string>
+</resources>

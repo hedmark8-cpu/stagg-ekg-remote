@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">Keitä</string>
+  <string name="tab_presets">Esiaset.</string>
+  <string name="tab_history">Historia</string>
+  <string name="title_settings">Asetukset</string>
+  <string name="dial_target">TAVOITE</string>
+  <string name="status_not_connected">Ei yhteyttä</string>
+  <string name="status_no_connection">Ei yhteyttä</string>
+  <string name="status_ready">Valmis</string>
+  <string name="status_heating">Lämmittää</string>
+  <string name="status_holding">Pitää</string>
+  <string name="status_holding_left">Pito · %1$s</string>
+  <string name="status_cooling">Jäähtyy</string>
+  <string name="status_off_base">Pois alustalta</string>
+  <string name="status_in_menu">Valikossa</string>
+  <string name="conn_connect">Yhdistä</string>
+  <string name="conn_disconnect">Katkaise</string>
+  <string name="conn_simulated">Simuloitu</string>
+  <string name="conn_sim_active">Simuloitu kannu (oikea yhteys estetty)</string>
+  <string name="conn_ble_only_off">Vain BLE · Ei yhteyttä</string>
+  <string name="conn_ble_connected">Yhdistetty BLE%1$s</string>
+  <string name="conn_ble_connecting">Yhdistetään BLE…</string>
+  <string name="conn_ble_fallback">Yhdistetty BLE-varayht.%1$s</string>
+  <string name="conn_no_wifi">Ei Wi-Fiä · yhdistä löytääksesi kannun</string>
+  <string name="conn_cant_reach">Kannuun ei saada yhteyttä</string>
+  <string name="conn_connected_to">Yhdistetty: %1$s</string>
+  <string name="no_wifi_msg">Yhdistä Wi-Fiin tavoittaaksesi kannun</string>
+  <string name="dial_searching">Etsitään kannua…</string>
+  <string name="dial_tap_connect">Yhdistä napauttamalla</string>
+  <string name="dial_tap_find">Etsi napauttamalla</string>
+  <string name="water_temp">Vesi %1$s</string>
+  <string name="water_temp_preview">Vesi %1$s (Esikats.)</string>
+  <string name="water_temp_sim">Vesi %1$s (Sim)</string>
+  <string name="water_temp_sim_mult">Vesi %1$s (Sim %2$s)</string>
+  <string name="btn_heat">Lämmitä</string>
+  <string name="btn_tap_to_stop">%1$s · pysäytä napauttamalla</string>
+  <string name="btn_stopping">Pysäytetään…</string>
+  <string name="btn_starting">Käynnistetään…</string>
+  <string name="hdr_favourites">SUOSIKIT</string>
+  <string name="btn_all_presets">Kaikki ›</string>
+  <string name="no_favourites">Ei suosikkeja — lisää Esiaset.-välilehdeltä</string>
+  <string name="sched_add">Lisää ajastus</string>
+  <string name="sched_sub">Lämmitä automaattisesti haluttuun aikaan</string>
+  <string name="sched_saving">Tallennetaan…</string>
+  <string name="sched_cancelling">Perutaan…</string>
+  <string name="sched_once">Kerran</string>
+  <string name="sched_daily">Päivittäin</string>
+  <string name="btn_cancel">Peruuta</string>
+  <string name="btn_find_kettle">Etsi kannu</string>
+  <string name="btn_searching">Etsitään…</string>
+  <string name="btn_continue_offline">Jatka ilman yhteyttä</string>
+  <string name="presets_sub">Merkitse enintään 4 suosikkia Keitä-näkymään</string>
+  <string name="preset_edit">Muokkaa esiasetusta</string>
+  <string name="preset_name">Nimi</string>
+  <string name="preset_temp">Lämpötila</string>
+  <string name="preset_tap_adjust">Säädä napauttamalla</string>
+  <string name="preset_hold">Lämpimänäpito</string>
+  <string name="preset_hold_sub">Käytetään tätä esiasetusta valittaessa</string>
+  <string name="preset_sched_this">Ajasta tämä lämpötila</string>
+  <string name="btn_save">Tallenna</string>
+  <string name="btn_delete">Poista</string>
+  <string name="btn_clear">Tyhjennä</string>
+  <string name="btn_close">Sulje</string>
+  <string name="btn_view">Näytä</string>
+  <string name="hist_empty_title">Ei vielä historiaa</string>
+  <string name="hist_empty_sub">Aloita lämmitys Keitä-näkymästä tallentaaksesi lämpötilat ja keston.</string>
+  <string name="hist_completed">Valmis</string>
+  <string name="hist_cancelled">Peruttu</string>
+  <string name="hist_start">Alku</string>
+  <string name="hist_target">Tavoite</string>
+  <string name="hist_time_to_target">Aika</string>
+  <string name="hist_ran_for">Kesto</string>
+  <string name="sched_sheet_title">Ajasta lämmitys</string>
+  <string name="sched_start_in">Kuluttua</string>
+  <string name="sched_start_at">Kellonaika</string>
+  <string name="sched_min">min</string>
+  <string name="sched_type_time">Kirjoita aika</string>
+  <string name="sched_starts_at">Alkaa</string>
+  <string name="sched_save">Tallenna ajastus</string>
+  <string name="sec_connection">Yhteys</string>
+  <string name="sec_appearance">Ulkoasu</string>
+  <string name="sec_preferences">Yleiset</string>
+  <string name="sec_experimental">Kokeelliset</string>
+  <string name="set_theme">Teema</string>
+  <string name="theme_auto">Auto</string>
+  <string name="theme_light">Vaalea</string>
+  <string name="theme_dark">Tumma</string>
+  <string name="theme_designer">Designer</string>
+  <string name="theme_sys_dark">Järjestelmä (Tumma)</string>
+  <string name="theme_sys_light">Järjestelmä (Vaalea)</string>
+  <string name="theme_tap_designer">Muokkaa napauttamalla Designer</string>
+  <string name="set_amoled">AMOLED-musta</string>
+  <string name="set_amoled_sub">Täysmusta tumman kahvin sijaan</string>
+  <string name="set_text_size">Tekstin koko</string>
+  <string name="set_text_size_sub" formatted="false">Napauta % palauttaaksesi 100 %</string>
+  <string name="set_mono">Yksivärinen lämpöpalkki</string>
+  <string name="set_mono_sub">Korostusväri liukuvärin sijaan</string>
+  <string name="set_kettle_colour">Kannun väri</string>
+  <string name="set_kettle_colour_sub">Valitse Fellow Stagg EKG -viimeistely</string>
+  <string name="set_gradient">Taustaliukuväri</string>
+  <string name="set_bubbles">Kuplat</string>
+  <string name="set_wisps">Höyry</string>
+  <string name="set_glow">Kannun hehku</string>
+  <string name="grad_solid">Tasainen</string>
+  <string name="grad_linear">Lineaar.</string>
+  <string name="grad_radial">Säteitt.</string>
+  <string name="grad_diagonal">Vino</string>
+  <string name="grad_horizon">Horisont.</string>
+  <string name="grad_ambient">Tunnelma</string>
+  <string name="bub_classic">Klassinen</string>
+  <string name="bub_microfoam">Mikrovaahto</string>
+  <string name="bub_vortex">Pyörre</string>
+  <string name="bub_geyser">Geysir</string>
+  <string name="bub_orbit">Rata</string>
+  <string name="bub_ripple">Väre</string>
+  <string name="wisp_classic">Klassinen</string>
+  <string name="wisp_plume">Vana</string>
+  <string name="wisp_billow">Pilvi</string>
+  <string name="wisp_ribbon">Nauha</string>
+  <string name="wisp_prism">Prisma</string>
+  <string name="wisp_braid">Letti</string>
+  <string name="glow_off">Pois</string>
+  <string name="glow_studio">Studio</string>
+  <string name="glow_thermal">Lämpö</string>
+  <string name="glow_aura">Aura</string>
+  <string name="glow_pulse">Pulssi</string>
+  <string name="glow_stovetop">Liesi</string>
+  <string name="set_units">Lämpötilayksikkö</string>
+  <string name="set_time_fmt">Aikamuoto</string>
+  <string name="set_hold_default">Oletus, jos esiasetus ei määritä</string>
+  <string name="set_off">Pois</string>
+  <string name="set_ready_alert">Valmis-ilmoitus</string>
+  <string name="set_ready_alert_sub">Ilmoita, kun vesi saavuttaa tavoitteen</string>
+  <string name="set_persist_notif">Pysyvä ilmoitus</string>
+  <string name="set_persist_notif_sub">Auttaa pitämään yhteyden taustalla</string>
+  <string name="set_idle">15 min aikakatkaisu</string>
+  <string name="set_idle_sub">Katkaise 15 min käyttämättömyyden jälkeen</string>
+  <string name="set_punny">Hauskat valmiusviestit</string>
+  <string name="set_punny_sub">Näytä satunnainen kahvilausahdus valmiina</string>
+  <string name="set_crash_log">Viimeisin virheloki</string>
+  <string name="set_crash_log_sub">Napauta nähdäksesi, kopioidaksesi tai tyhjentääksesi</string>
+  <string name="btn_copy_log">Kopioi loki</string>
+  <string name="set_ble_fallback">BLE-varayhteys</string>
+  <string name="set_ble_fallback_sub">Käytä Bluetoothia, jos Wi-Fi katkeaa (1.2.26+)</string>
+  <string name="set_ble_only">Vain BLE -tila</string>
+  <string name="set_ble_only_sub">Ohita Wi-Fi ja yhdistä Bluetoothilla</string>
+  <string name="set_haptics">Kosketuspalaute</string>
+  <string name="set_haptics_sub">Hienovarainen värinä säätimessä ja painikkeissa</string>
+  <string name="dbg_sim_conn">Simuloi kannuyhteys</string>
+  <string name="dbg_sim_conn_sub">Estää oikean yhteyden</string>
+  <string name="dbg_preview_boil">Esikatsele kiehuntaa</string>
+  <string name="dbg_preview_boil_sub">Simuloi kuplat, höyry ja hehku näytöllä</string>
+  <string name="dbg_sim_boil">Simuloi täysi kiehunta</string>
+  <string name="dbg_sim_boil_sub">Oikea Stagg PID -käyrä (6m 49s @ 1×)</string>
+  <string name="dbg_sim_speed">Sim-nopeus</string>
+  <string name="dbg_water_temp">Debug-vedenlämpö</string>
+  <string name="dbg_lang">Kieli (Debug)</string>
+  <string name="dbg_lang_sys">Järjestelmä</string>
+  <string name="dbg_lock">Lukitse debug</string>
+  <string name="des_matches_theme">Seuraa Designer-teemaa</string>
+  <string name="des_fellow_sub">Fellow-henkiset mattarungot ja luonnonkorosteet</string>
+  <string name="des_body">RUNKO</string>
+  <string name="des_handle">KAHVA JA KANSI</string>
+  <string name="des_apply_finish">Käytä viimeistelyä</string>
+  <string name="des_hex_btn">Hex Designer · Oma hex-valitsin</string>
+  <string name="des_hex_sub">Valitse mikä tahansa hex-väri rungolle ja korosteelle</string>
+  <string name="des_apply_hex">Käytä hex-viimeistelyä</string>
+  <string name="des_sheet_sub">Teemavärien luonti</string>
+  <string name="des_use_kettle">Käytä kannun värejä</string>
+  <string name="des_apply">Käytä</string>
+  <string name="des_apply_theme">Käytä teemavärejä</string>
+  <string name="des_seg_body">Runko</string>
+  <string name="des_seg_accent">Koroste</string>
+  <string name="hold_set">Aseta</string>
+  <string name="hold_default">Oletus</string>
+  <string name="hold_min_val">%1$d min</string>
+  <string name="hold_badge_off"> · Ei pitoa</string>
+  <string name="hold_badge_min"> · Pito %1$dm</string>
+  <string name="preset_hold_off">Ei pitoa</string>
+  <string name="preset_hold_min">Pito %1$dm</string>
+  <string name="preset_boil">Kiehuva</string>
+  <string name="preset_numbered">Esiasetus %1$d</string>
+  <string name="preset_favourite">Suosikki</string>
+  <string name="preset_tap_edit">Muokkaa napauttamalla</string>
+  <string name="preset_name_hint">Valinnainen nimi (esim. Kahvi)</string>
+  <string name="preset_deleted">Esiasetus poistettu</string>
+  <string name="preset_reset_title">Nollataanko esiasetukset?</string>
+  <string name="preset_reset_sub">Palauttaa 80, 85, 93 ja Kiehuva (100°C) sekä poistaa muut.</string>
+  <string name="btn_reset">Nollaa</string>
+  <string name="presets_reset_done">Esiasetukset nollattu</string>
+  <string name="btn_add">+ Lisää</string>
+  <string name="btn_edit">Muokkaa</string>
+  <string name="btn_choose">Valitse</string>
+  <string name="btn_done">Valmis</string>
+  <string name="btn_keep">Säilytä</string>
+  <string name="hist_stopped">Pysäytetty</string>
+  <string name="hist_lifted">Nostettu</string>
+  <string name="hist_deleted">Merkintä poistettu</string>
+  <string name="chart_no_data">Ei käyrädataa tästä kerrasta</string>
+  <string name="sched_warn">Täytä kannu ensin. Sovelluksen turvatarkistukset eivät koske ajastusta.</string>
+  <string name="sched_daily_at">Päivittäin klo %1$s</string>
+  <string name="sched_tomorrow_at">Huomenna klo %1$s</string>
+  <string name="sched_today_at">Tänään klo %1$s</string>
+  <string name="sched_use_wheels">Käytä rullia</string>
+  <string name="sched_sent_ble">Ajastus lähetetty BLE:llä</string>
+  <string name="sched_saved">Ajastus tallennettu</string>
+  <string name="sched_cancel_title">Perutaanko ajastus?</string>
+  <string name="sched_cancel_btn">Peru ajastus</string>
+  <string name="sched_cancelled_ble">Ajastus peruttu BLE:llä</string>
+  <string name="sched_cancelled">Ajastus peruttu</string>
+  <string name="temp_set_title">Aseta lämpötila</string>
+  <string name="temp_brew_title">Uuttolämpötila</string>
+  <string name="temp_slide_hint">Liu’uta tai napauta − / +</string>
+  <string name="temp_step_c">0,5 °C askel</string>
+  <string name="temp_step_f">1 °F askel</string>
+  <string name="temp_save_preset">Tallenna</string>
+  <string name="des_fellow_palette_sub">Valikoitu runko- ja korostepaletti</string>
+  <string name="des_custom">Oma</string>
+  <string name="des_hue">Sävy</string>
+  <string name="des_sat">Kylläisyys</string>
+  <string name="des_bri">Kirkkaus</string>
+  <string name="des_hex_applied">Hex-viimeistely käytössä</string>
+  <string name="des_kettle_palette">Kannun paletti</string>
+  <string name="des_apply_as_palette">Käytä %1$s sovelluksen teemana</string>
+  <string name="des_theme_colours">Teemavärit</string>
+  <string name="des_bg">Tausta</string>
+  <string name="ip_hint">Kannun IP-osoite</string>
+  <string name="err_connect_first">Yhdistä ensin kannuun</string>
+  <string name="err_wait_ble">Odota ensin BLE-yhteyttä</string>
+  <string name="err_ble_power">BLE-virtakomento ei saatavilla tällä laiteohjelmistolla</string>
+  <string name="err_ble_target">BLE-tavoitelämpötila ei saatavilla tällä laiteohjelmistolla</string>
+  <string name="err_ble_stop">BLE-pysäytys ei saatavilla tällä laiteohjelmistolla</string>
+  <string name="err_ble_not_conn">BLE ei yhdistetty</string>
+  <string name="err_ble_hold">BLE-lämpimänäpito ei tuettu tällä laiteohjelmistolla</string>
+  <string name="err_ble_sched_unsup">BLE-ajastus ei tuettu tällä laiteohjelmistolla</string>
+  <string name="err_ble_sched_send">Ajastuksen lähetys BLE:llä epäonnistui</string>
+  <string name="err_ble_sched_cancel">Ajastuksen peruminen BLE:llä epäonnistui</string>
+  <string name="msg_heating_ble">Lämmittää BLE:llä</string>
+  <string name="msg_watching">Valvotaan sammumiseen asti</string>
+  <string name="err_temp_range">Anna lämpötila väliltä %1$s</string>
+  <string name="msg_closest_temp">Lähin kannun hyväksymä: %1$s</string>
+  <string name="err_max_favs">Enintään 4 suosikkia Keitä-näkymässä. Poista yksi ensin.</string>
+  <string name="err_max_presets">Enintään 8 esiasetusta. Muokkaa tai poista yksi.</string>
+  <string name="msg_units_changed">Yksiköt vaihdettu</string>
+  <string name="msg_sim_active_toast">Simulointi päällä — poista Asetuksista yhdistääksesi</string>
+  <string name="msg_scanning_ble">Etsitään kannua BLE:llä…</string>
+  <string name="err_enter_ip">Anna kannun IP-osoite, esim. 192.168.1.50</string>
+  <string name="msg_connecting">Yhdistetään…</string>
+  <string name="err_stop_before_change">Pysäytä lämmitys ennen kannun vaihtoa</string>
+  <string name="msg_connected">Yhdistetty</string>
+  <string name="msg_scanning_kettle">Etsitään kannua…</string>
+  <string name="msg_no_kettle">Kannua ei löytynyt</string>
+  <string name="msg_found_connecting">Löytyi %1$s · Yhdistetään…</string>
+  <string name="msg_found_many">Löytyi %1$d kannua</string>
+  <string name="msg_no_crash_log">Ei tallennettua virhelokia</string>
+  <string name="msg_crash_cleared">Virheloki tyhjennetty</string>
+  <string name="msg_crash_copied">Virheloki kopioitu</string>
+  <string name="msg_ble_only_on">Vain BLE -tila päällä · yhdistä napauttamalla</string>
+  <string name="msg_ble_fallback_on">BLE-varayhteys päällä</string>
+  <string name="msg_bt_denied">Bluetooth-lupa evätty</string>
+  <string name="msg_fresh_pun">Uusi kahvilausahdus!</string>
+  <string name="msg_unlocked">Avattu: %1$s</string>
+  <string name="msg_already_unlocked">%1$s on jo avattu!</string>
+  <string name="set_boil_lab">Kiehuntalabra</string>
+  <string name="notif_water_ready">Vesi on valmista</string>
+  <string name="notif_reached">%1$s saavutettu</string>
+  <string name="notif_heating_to">Lämmittää → %1$s</string>
+  <string name="notif_holding">Pitää %1$s</string>
+  <string name="notif_cooling_to">Jäähtyy → %1$s</string>
+  <string name="notif_off_base">Kannu pois alustalta</string>
+  <string name="notif_place_base">Aseta alustalle seurataksesi</string>
+  <string name="notif_cant_reach">Kannuun ei saada yhteyttä</string>
+  <string name="notif_check_wifi">Tarkista Wi-Fi-yhteys</string>
+  <string name="notif_ble_nearby">Pidä kannu lähellä</string>
+  <string name="notif_disconnected">Yhteys katkaistu</string>
+  <string name="notif_idle_body">15 minuutin käyttämättömyyden jälkeen.</string>
+  <string name="notif_hold_ended">Lämpimänäpito päättyi. Kannu on pois päältä.</string>
+  <string name="notif_wifi_lost">Wi-Fi-yhteys katkesi.</string>
+  <string name="notif_connecting">Yhdistetään kannuun…</string>
+  <string name="notif_stop">Pysäytä</string>
+  <string name="notif_kettle_alert">Kannuhälytys</string>
+  <string name="set_language">Kieli</string>
+  <string name="setup_welcome_sub">Tarkka hallinta Fellow Stagg EKG -kannullesi</string>
+  <string name="setup_choose_lang">Valitse kielesi</string>
+  <string name="setup_prefs_title">Asetuksesi</string>
+  <string name="setup_prefs_sub">Voit muuttaa näitä milloin tahansa Asetuksissa</string>
+  <string name="setup_find_title">Etsi kannusi</string>
+  <string name="setup_find_sub">Varmista, että Stagg EKG Pro on samassa Wi-Fi-verkossa puhelimesi kanssa.</string>
+  <string name="setup_continue">Jatka</string>
+  <string name="setup_back">Takaisin</string>
+  <string name="setup_skip">Ohita nyt</string>
+  <string name="setup_get_started">Aloita</string>
+  <string name="setup_manual_ip">Tai syötä IP-osoite käsin</string>
+  <string name="dbg_replay_setup">Näytä aloitusopas uudelleen</string>
+  <string-array name="ready_puns">
+    <item>Valmiina kaatoon</item>
+    <item>Tyyntä ennen kiehumista</item>
+    <item>Enää pavut puuttuvat</item>
+    <item>Kupillinen odottaa</item>
+    <item>Älä vain tuijota, paina Lämmitä</item>
+    <item>Kofeiiniannos valmiustilassa</item>
+    <item>Kahvihammasta kolottaa</item>
+    <item>Täydellä höyryllä (kohta)</item>
+    <item>Päivän ensimmäinen hörppy</item>
+    <item>Suodatinkahvin aika</item>
+    <item>Vesi valmiina palvelukseen</item>
+    <item>Keitetäänkö kahvit?</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>Oletus (Teema)</item>
+    <item>Seesami + Vaahtera</item>
+    <item>Mallassuklaa + Vaahtera</item>
+    <item>Kiviharmaa + Pähkinä</item>
+    <item>Metsä + Pähkinä</item>
+    <item>Aavikkoruusu + Vaahtera</item>
+    <item>Mattamusta</item>
+    <item>Mattamusta + Pähkinä</item>
+    <item>Mattavalkoinen</item>
+    <item>Kivisininen + Pähkinä</item>
+    <item>Mattavalkoinen + Vaahtera</item>
+    <item>Savunvihreä + Vaahtera</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>Obsidiaani</item>
+    <item>Grafiitti</item>
+    <item>Liuske</item>
+    <item>Myrsky</item>
+    <item>Koboltti</item>
+    <item>Vuono</item>
+    <item>Eukalyptus</item>
+    <item>Sammal</item>
+    <item>Jäkälä</item>
+    <item>Espresso</item>
+    <item>Kaakao</item>
+    <item>Häränveri</item>
+    <item>Luumu</item>
+    <item>Terrakotta</item>
+    <item>Siena</item>
+    <item>Roosa savi</item>
+    <item>Okra</item>
+    <item>Kaura</item>
+    <item>Lämmin sumu</item>
+    <item>Liitu</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>Savutammi</item>
+    <item>Saarni</item>
+    <item>Kirsikka</item>
+    <item>Tiikki</item>
+    <item>Oliivipuu</item>
+    <item>Harjattu messinki</item>
+    <item>Patinoitu kupari</item>
+    <item>Harjattu teräs</item>
+    <item>Asemetalli</item>
+    <item>Rungon väri</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>Mattamusta</item>
+    <item>Hiili</item>
+    <item>Grafiitti</item>
+    <item>Tina</item>
+    <item>Kiviharmaa</item>
+    <item>Harjattu teräs</item>
+    <item>Kivi</item>
+    <item>Sumu</item>
+    <item>Liitu</item>
+    <item>Mattavalkoinen</item>
+    <item>Espresso</item>
+    <item>Savupähkinä</item>
+    <item>Umbra</item>
+    <item>Ajopuu</item>
+    <item>Taupe</item>
+    <item>Kaura</item>
+    <item>Pellava</item>
+    <item>Sammal</item>
+    <item>Jäkälä</item>
+    <item>Salvia</item>
+    <item>Liuske</item>
+    <item>Myrsky</item>
+    <item>Jäätikkö</item>
+    <item>Tuhkaluumu</item>
+    <item>Malva</item>
+    <item>Roosa sumu</item>
+    <item>Häränveri</item>
+    <item>Aavikkoruusu</item>
+    <item>Karmiini</item>
+    <item>Terrakotta</item>
+    <item>Mahonki</item>
+    <item>Mallassuklaa</item>
+    <item>Aprikoosi</item>
+    <item>Kupari</item>
+    <item>Poltettu siena</item>
+    <item>Savi</item>
+    <item>Pähkinä</item>
+    <item>Tummapaahto</item>
+    <item>Vaahtera</item>
+    <item>Voikreemi</item>
+    <item>Messinki</item>
+    <item>Hunaja</item>
+    <item>Okra</item>
+    <item>Tumma oliivi</item>
+    <item>Pistaasi</item>
+    <item>Sitruuna</item>
+    <item>Matcha</item>
+    <item>Metsä</item>
+    <item>Minttu</item>
+    <item>Smaragdi</item>
+    <item>Eukalyptus</item>
+    <item>Syvä mänty</item>
+    <item>Merivaahto</item>
+    <item>Laguuni</item>
+    <item>Patina</item>
+    <item>Syvyys</item>
+    <item>Taivas</item>
+    <item>Taivaansininen</item>
+    <item>Satamansininen</item>
+    <item>Keskiyö</item>
+    <item>Talvio</item>
+    <item>Koboltti</item>
+    <item>Kivisininen</item>
+    <item>Munakoiso</item>
+    <item>Laventeli</item>
+    <item>Indigo</item>
+    <item>Iiris</item>
+    <item>Viikuna</item>
+    <item>Sinisade</item>
+    <item>Orkidea</item>
+    <item>Mulperi</item>
+    <item>Bordeaux</item>
+    <item>Lämmin roosa</item>
+    <item>Pioni</item>
+    <item>Marja</item>
+  </string-array>
+  <string name="setup_done_title">Kaikki valmista</string>
+  <string name="setup_done_sub">Vedenkeitin on yhdistetty ja valmis uuttoon.</string>
+  <string name="setup_done_btn">Aloita</string>
+  <string name="dur_s">%1$s s</string>
+  <string name="dur_ms">%1$s min %2$s s</string>
+  <string name="setup_notif_title">Ilmoitukset</string>
+  <string name="setup_notif_sub">Veden valmiushälytykset ja tila</string>
+  <string name="setup_allow">Salli</string>
+  <string name="setup_allowed">Sallittu</string>
+  <string name="msg_unlock_c1">Kofeiini-hex! Avattu: %1$s</string>
+  <string name="msg_unlock_c2">Klassinen CSS-maku. Avattu: %1$s</string>
+  <string name="msg_unlock_c3">Puhdasta teollista muotoilua. Avattu: %1$s</string>
+</resources>

@@ -23,7 +23,7 @@ public class BoilChart extends View {
   double disp(double c) { return celsius ? c : c * 1.8 + 32; }
 
   String fmtAxis(double c) {
-    return celsius ? String.format("%d\u00b0C", Math.round(c)) : String.format("%d\u00b0F", Math.round(c * 1.8 + 32));
+    return celsius ? String.format(java.util.Locale.US, "\u2066%d\u00b0C\u2069", Math.round(c)) : String.format(java.util.Locale.US, "\u2066%d\u00b0F\u2069", Math.round(c * 1.8 + 32));
   }
 
   String fmtSec(float s) {
@@ -45,7 +45,7 @@ public class BoilChart extends View {
       p.setColor(MainActivity.DIM);
       p.setTextSize(13 * dp);
       p.setTextAlign(Paint.Align.CENTER);
-      g.drawText("No curve data recorded for this run", getWidth() / 2f, getHeight() / 2f, p);
+      g.drawText(getContext().getString(R.string.chart_no_data), getWidth() / 2f, getHeight() / 2f, p);
       return;
     }
 

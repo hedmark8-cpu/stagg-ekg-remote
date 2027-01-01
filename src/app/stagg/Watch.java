@@ -7,6 +7,38 @@ import android.os.*;
 
 /** Shows the kettle while connected, and runs the safety checks while heating. */
 public class Watch extends Service {
+  @Override protected void attachBaseContext(Context base) {
+    android.content.SharedPreferences _wsp = base.getSharedPreferences("settings", 0);
+    String lang = _wsp.getString("appLang", _wsp.getString("debugLang", ""));
+    if (lang != null && lang.length() > 0) {
+      android.content.res.Configuration cfg = new android.content.res.Configuration(base.getResources().getConfiguration());
+      java.util.Locale _loc = java.util.Locale.forLanguageTag(lang); cfg.setLocale(_loc); cfg.setLayoutDirection(_loc);
+      super.attachBaseContext(base.createConfigurationContext(cfg));
+    } else { super.attachBaseContext(base); }
+  }
+
+  private String cachedLang;
+  private Context cachedLocCtx;
+  Context locCtx() {
+    android.content.SharedPreferences sp = getSharedPreferences("settings", 0);
+    String lang = sp.getString("appLang", sp.getString("debugLang", ""));
+    if (lang == null) lang = "";
+    if (cachedLocCtx != null && lang.equals(cachedLang)) return cachedLocCtx;
+    cachedLang = lang;
+    Context app = getApplicationContext();
+    if (lang.length() > 0) {
+      android.content.res.Configuration cfg = new android.content.res.Configuration(app.getResources().getConfiguration());
+      java.util.Locale loc = java.util.Locale.forLanguageTag(lang);
+      cfg.setLocale(loc); cfg.setLayoutDirection(loc);
+      cachedLocCtx = app.createConfigurationContext(cfg);
+    } else {
+      cachedLocCtx = app;
+    }
+    return cachedLocCtx;
+  }
+  String ts(int id) { return locCtx().getString(id); }
+  String ts(int id, Object... args) { return locCtx().getString(id, args); }
+
   static final Kettle k = new Kettle();
   static final Handler net;
   static volatile String alert, error;
@@ -45,7 +77,7 @@ public class Watch extends Service {
       connected = false;
       cancelIdle(Watch.this);
       alert = "Disconnected after 15 minutes with no activity.";
-      manager().notify(3, note("ended", 3, "Disconnected", "After 15 minutes with no activity.", false));
+      manager().notify(3, note("ended", 3, ts(R.string.notif_disconnected), ts(R.string.notif_idle_body), false));
     }
     if (!connected && !k.monitoring) { stopForeground(true); stopSelf(); return; }
     boolean preActive = k.active();
@@ -150,7 +182,7 @@ public class Watch extends Service {
     if (k.holdEnded) {
       k.holdEnded = false; connected = false;
       alert = "Disconnected because the hold ended. The kettle is off.";
-      manager().notify(3, note("ended", 3, "Disconnected", "The hold ended. The kettle is off.", false));
+      manager().notify(3, note("ended", 3, ts(R.string.notif_disconnected), ts(R.string.notif_hold_ended), false));
     }
     hold(k.monitoring);
     show();
@@ -166,14 +198,14 @@ public class Watch extends Service {
   String[] summaryParts() {
     if (error != null) {
       boolean bo = getSharedPreferences("settings", 0).getBoolean("bleOnly", false);
-      return new String[]{bo ? "Connecting via BLE" : "Can't reach kettle", bo ? "Keep kettle nearby" : "Check Wi-Fi connection"};
+      return new String[]{bo ? ts(R.string.conn_ble_connecting) : ts(R.string.notif_cant_reach), bo ? ts(R.string.notif_ble_nearby) : ts(R.string.notif_check_wifi)};
     }
-    if (Double.isNaN(k.temp)) return new String[]{"Kettle is off its base", "Place on base to monitor"};
-    String water = "Water " + MainActivity.fmt(k.temp);
-    if (k.cooling()) return new String[]{"Cooling to " + MainActivity.fmt(k.target), water};
-    if (k.heating()) return new String[]{"Heating to " + MainActivity.fmt(k.target), water};
-    if (k.active()) return new String[]{"Holding " + MainActivity.fmt(k.target), water};
-    return new String[]{"Connected", water};
+    if (Double.isNaN(k.temp)) return new String[]{ts(R.string.notif_off_base), ts(R.string.notif_place_base)};
+    String water = ts(R.string.water_temp, MainActivity.fmt(k.temp));
+    if (k.cooling()) return new String[]{ts(R.string.notif_cooling_to, MainActivity.fmt(k.target)), water};
+    if (k.heating()) return new String[]{ts(R.string.notif_heating_to, MainActivity.fmt(k.target)), water};
+    if (k.active()) return new String[]{ts(R.string.notif_holding, MainActivity.fmt(k.target)), water};
+    return new String[]{ts(R.string.msg_connected), water};
   }
 
   boolean statusNotifOn() { return getSharedPreferences("settings", 0).getBoolean("statusNotif", true); }
@@ -187,7 +219,7 @@ public class Watch extends Service {
 
   void warn(String m) {
     alert = m;
-    if (!m.equals(said)) manager().notify(2, note("alert", 4, "Kettle alert", m, false));
+    if (!m.equals(said)) manager().notify(2, note("alert", 4, ts(R.string.notif_kettle_alert), m, false));
     said = m;
   }
 
@@ -217,8 +249,8 @@ public class Watch extends Service {
         b.setUsesChronometer(false).setShowWhen(false);
       }
     }
-    if (ongoing && k.active()) b.addAction(0, "Stop", action("stop", 1));
-    if (ongoing) b.addAction(0, "Disconnect", action("off", 2));
+    if (ongoing && k.active()) b.addAction(0, ts(R.string.notif_stop), action("stop", 1));
+    if (ongoing) b.addAction(0, ts(R.string.conn_disconnect), action("off", 2));
     return b.build();
   }
 
@@ -234,7 +266,7 @@ public class Watch extends Service {
       public void finished(double startC, double targetC, int seconds, String outcome, java.util.ArrayList<float[]> curve) {
         History.add(Watch.this, startC, targetC, seconds, outcome, curve);
         if ("Completed".equals(outcome) && Watch.this.getSharedPreferences("settings", 0).getBoolean("notifyReady", true)) {
-          manager().notify(4, note("ready", 4, "Water is ready", "Reached " + MainActivity.fmt(targetC), false));
+          manager().notify(4, note("ready", 4, ts(R.string.notif_water_ready), ts(R.string.notif_reached, MainActivity.fmt(targetC)), false));
         }
       }
     };
@@ -258,7 +290,7 @@ public class Watch extends Service {
               cancelIdle(Watch.this);
               if (ble != null) { ble.disconnect(); ble = null; activeBle = null; }
               alert = "Disconnected because Wi-Fi was lost.";
-              manager().notify(3, note("ended", 3, "Disconnected", "Wi-Fi connection was lost.", false));
+              manager().notify(3, note("ended", 3, ts(R.string.notif_disconnected), ts(R.string.notif_wifi_lost), false));
               stopForeground(true);
               stopSelf();
             }}, 15000);
@@ -267,7 +299,7 @@ public class Watch extends Service {
           connected = false;
           cancelIdle(Watch.this);
           alert = "Disconnected because Wi-Fi was lost.";
-          manager().notify(3, note("ended", 3, "Disconnected", "Wi-Fi connection was lost.", false));
+          manager().notify(3, note("ended", 3, ts(R.string.notif_disconnected), ts(R.string.notif_wifi_lost), false));
           net.post(new Runnable() { public void run() {
             stopForeground(true);
             stopSelf();
@@ -280,12 +312,17 @@ public class Watch extends Service {
 
   @Override public int onStartCommand(Intent i, int flags, int id) {
     final String a = i == null ? null : i.getAction();
+    if ("lang".equals(a)) {
+      cachedLocCtx = null;
+      if (connected || k.monitoring) show();
+      return START_NOT_STICKY;
+    }
     if ("idle".equals(a)) {
       boolean idleOn = getSharedPreferences("settings", 0).getBoolean("idleTimeout", true);
       if (idleOn && connected && !k.monitoring && !k.active() && SystemClock.elapsedRealtime() - used >= IDLE) {
         connected = false;
         alert = "Disconnected after 15 minutes with no activity.";
-        manager().notify(3, note("ended", 3, "Disconnected", "After 15 minutes with no activity.", false));
+        manager().notify(3, note("ended", 3, ts(R.string.notif_disconnected), ts(R.string.notif_idle_body), false));
         cancelIdle(this);
         stopForeground(true);
         stopSelf();
@@ -297,7 +334,7 @@ public class Watch extends Service {
     }
     if (!"notif".equals(a)) manager().cancel(3);
     if (statusNotifOn()) {
-      try { startForeground(1, note("watch", 2, "Connected", "Connecting to kettle\u2026", true)); }
+      try { startForeground(1, note("watch", 2, ts(R.string.msg_connected), ts(R.string.notif_connecting), true)); }
       catch (IllegalStateException ignored) {}
     } else { stopForeground(true); manager().cancel(1); }
     net.removeCallbacks(poll);

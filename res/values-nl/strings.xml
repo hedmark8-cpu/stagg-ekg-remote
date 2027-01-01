@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">Zetten</string>
+  <string name="tab_presets">Presets</string>
+  <string name="tab_history">Historie</string>
+  <string name="title_settings">Instellingen</string>
+  <string name="dial_target">DOEL</string>
+  <string name="status_not_connected">Niet verbonden</string>
+  <string name="status_no_connection">Geen verbinding</string>
+  <string name="status_ready">Klaar</string>
+  <string name="status_heating">Verwarmt</string>
+  <string name="status_holding">Houdt warm</string>
+  <string name="status_holding_left">Warm · %1$s</string>
+  <string name="status_cooling">Koelt af</string>
+  <string name="status_off_base">Van voet</string>
+  <string name="status_in_menu">In menu</string>
+  <string name="conn_connect">Verbind</string>
+  <string name="conn_disconnect">Verbreek</string>
+  <string name="conn_simulated">Gesimuleerd</string>
+  <string name="conn_sim_active">Gesimuleerde ketel (echte verbinding geblokkeerd)</string>
+  <string name="conn_ble_only_off">Alleen BLE · Niet verbonden</string>
+  <string name="conn_ble_connected">Verbonden via BLE%1$s</string>
+  <string name="conn_ble_connecting">Verbinden via BLE…</string>
+  <string name="conn_ble_fallback">Verbonden via BLE-nood%1$s</string>
+  <string name="conn_no_wifi">Geen wifi · verbind voor de ketel</string>
+  <string name="conn_cant_reach">Ketel niet bereikbaar</string>
+  <string name="conn_connected_to">Verbonden met %1$s</string>
+  <string name="no_wifi_msg">Verbind met wifi om de ketel te bereiken</string>
+  <string name="dial_searching">Ketel zoeken…</string>
+  <string name="dial_tap_connect">Tik om te verbinden</string>
+  <string name="dial_tap_find">Tik om te zoeken</string>
+  <string name="water_temp">Water %1$s</string>
+  <string name="water_temp_preview">Water %1$s (Voorb.)</string>
+  <string name="water_temp_sim">Water %1$s (Sim)</string>
+  <string name="water_temp_sim_mult">Water %1$s (Sim %2$s)</string>
+  <string name="btn_heat">Verwarm</string>
+  <string name="btn_tap_to_stop">%1$s · tik om te stoppen</string>
+  <string name="btn_stopping">Stoppen…</string>
+  <string name="btn_starting">Starten…</string>
+  <string name="hdr_favourites">FAVORIETEN</string>
+  <string name="btn_all_presets">Alle presets ›</string>
+  <string name="no_favourites">Nog geen favorieten — voeg toe bij Presets</string>
+  <string name="sched_add">Schema toevoegen</string>
+  <string name="sched_sub">Automatisch verwarmen op vaste tijd</string>
+  <string name="sched_saving">Opslaan…</string>
+  <string name="sched_cancelling">Annuleren…</string>
+  <string name="sched_once">Eenmalig</string>
+  <string name="sched_daily">Dagelijks</string>
+  <string name="btn_cancel">Annuleer</string>
+  <string name="btn_find_kettle">Ketel zoeken</string>
+  <string name="btn_searching">Zoeken…</string>
+  <string name="btn_continue_offline">Doorgaan zonder verbinding</string>
+  <string name="presets_sub">Kies tot 4 favorieten voor het Zetten-scherm</string>
+  <string name="preset_edit">Preset bewerken</string>
+  <string name="preset_name">Naam</string>
+  <string name="preset_temp">Temperatuur</string>
+  <string name="preset_tap_adjust">Tik om aan te passen</string>
+  <string name="preset_hold">Warmhoudtijd</string>
+  <string name="preset_hold_sub">Toegepast bij kiezen van deze preset</string>
+  <string name="preset_sched_this">Deze temperatuur plannen</string>
+  <string name="btn_save">Opslaan</string>
+  <string name="btn_delete">Verwijder</string>
+  <string name="btn_clear">Wis</string>
+  <string name="btn_close">Sluit</string>
+  <string name="btn_view">Bekijk</string>
+  <string name="hist_empty_title">Nog geen historie</string>
+  <string name="hist_empty_sub">Start een sessie vanaf Zetten om start-, doeltemperatuur en duur bij te houden.</string>
+  <string name="hist_completed">Voltooid</string>
+  <string name="hist_cancelled">Geannuleerd</string>
+  <string name="hist_start">Start</string>
+  <string name="hist_target">Doel</string>
+  <string name="hist_time_to_target">Tijd tot doel</string>
+  <string name="hist_ran_for">Duur</string>
+  <string name="sched_sheet_title">Verwarmen plannen</string>
+  <string name="sched_start_in">Start over</string>
+  <string name="sched_start_at">Start om</string>
+  <string name="sched_min">min</string>
+  <string name="sched_type_time">Tijd typen</string>
+  <string name="sched_starts_at">Start</string>
+  <string name="sched_save">Schema opslaan</string>
+  <string name="sec_connection">Verbinding</string>
+  <string name="sec_appearance">Uiterlijk</string>
+  <string name="sec_preferences">Voorkeuren</string>
+  <string name="sec_experimental">Experimenteel</string>
+  <string name="set_theme">Thema</string>
+  <string name="theme_auto">Auto</string>
+  <string name="theme_light">Licht</string>
+  <string name="theme_dark">Donker</string>
+  <string name="theme_designer">Designer</string>
+  <string name="theme_sys_dark">Systeem (Donker)</string>
+  <string name="theme_sys_light">Systeem (Licht)</string>
+  <string name="theme_tap_designer">Tik op Designer om aan te passen</string>
+  <string name="set_amoled">AMOLED-zwart</string>
+  <string name="set_amoled_sub">Echt zwart in plaats van donkere koffie</string>
+  <string name="set_text_size">Tekstgrootte</string>
+  <string name="set_text_size_sub" formatted="false">Tik op % voor 100%</string>
+  <string name="set_mono">Monochrome temperatuurbalk</string>
+  <string name="set_mono_sub">Gebruik accentkleur zonder verloop</string>
+  <string name="set_kettle_colour">Ketelkleur</string>
+  <string name="set_kettle_colour_sub">Kies een Fellow Stagg EKG afwerking</string>
+  <string name="set_gradient">Achtergrondverloop</string>
+  <string name="set_bubbles">Bellen</string>
+  <string name="set_wisps">Stoom</string>
+  <string name="set_glow">Ketelgloed</string>
+  <string name="grad_solid">Effen</string>
+  <string name="grad_linear">Lineair</string>
+  <string name="grad_radial">Radiaal</string>
+  <string name="grad_diagonal">Diagonaal</string>
+  <string name="grad_horizon">Horizon</string>
+  <string name="grad_ambient">Ambient</string>
+  <string name="bub_classic">Klassiek</string>
+  <string name="bub_microfoam">Microschuim</string>
+  <string name="bub_vortex">Wervel</string>
+  <string name="bub_geyser">Geiser</string>
+  <string name="bub_orbit">Baan</string>
+  <string name="bub_ripple">Rimpling</string>
+  <string name="wisp_classic">Klassiek</string>
+  <string name="wisp_plume">Pluim</string>
+  <string name="wisp_billow">Wolk</string>
+  <string name="wisp_ribbon">Lint</string>
+  <string name="wisp_prism">Prisma</string>
+  <string name="wisp_braid">Vlecht</string>
+  <string name="glow_off">Uit</string>
+  <string name="glow_studio">Studio</string>
+  <string name="glow_thermal">Thermisch</string>
+  <string name="glow_aura">Aura</string>
+  <string name="glow_pulse">Puls</string>
+  <string name="glow_stovetop">Fornuis</string>
+  <string name="set_units">Eenheden</string>
+  <string name="set_time_fmt">Tijdformaat</string>
+  <string name="set_hold_default">Standaard als preset niets instelt</string>
+  <string name="set_off">Uit</string>
+  <string name="set_ready_alert">Klaar-melding</string>
+  <string name="set_ready_alert_sub">Melden zodra doeltemperatuur bereikt is</string>
+  <string name="set_persist_notif">Vaste melding</string>
+  <string name="set_persist_notif_sub">Houdt verbinding stabiel op achtergrond</string>
+  <string name="set_idle">15-min time-out</string>
+  <string name="set_idle_sub">Verbreek na 15 min zonder activiteit</string>
+  <string name="set_punny">Leuke klaar-teksten</string>
+  <string name="set_punny_sub">Toon een koffiespreuk als hij klaar is</string>
+  <string name="set_crash_log">Laatste foutlog</string>
+  <string name="set_crash_log_sub">Tik om te bekijken, kopiëren of wissen</string>
+  <string name="btn_copy_log">Kopieer log</string>
+  <string name="set_ble_fallback">BLE-noodverbinding</string>
+  <string name="set_ble_fallback_sub">Gebruik Bluetooth als wifi wegvalt (1.2.26+)</string>
+  <string name="set_ble_only">Alleen BLE</string>
+  <string name="set_ble_only_sub">Sla wifi over en verbind via Bluetooth</string>
+  <string name="set_haptics">Haptische feedback</string>
+  <string name="set_haptics_sub">Subtiele trilling bij draaiknop &amp; knoppen</string>
+  <string name="dbg_sim_conn">Verbinding simuleren</string>
+  <string name="dbg_sim_conn_sub">Blokkeert echte verbinding</string>
+  <string name="dbg_preview_boil">Kookanimatie testen</string>
+  <string name="dbg_preview_boil_sub">Simuleer bellen, stoom en gloed op wijzerplaat</string>
+  <string name="dbg_sim_boil">Volledige kook simuleren</string>
+  <string name="dbg_sim_boil_sub">Echte Stagg PID-curve (6m 49s op 1×)</string>
+  <string name="dbg_sim_speed">Sim-snelheid</string>
+  <string name="dbg_water_temp">Debug watertemp.</string>
+  <string name="dbg_lang">Taal (Debug)</string>
+  <string name="dbg_lang_sys">Systeem</string>
+  <string name="dbg_lock">Debug vergrendelen</string>
+  <string name="des_matches_theme">Volgt Designer-thema</string>
+  <string name="des_fellow_sub">Matte Fellow-kleuren &amp; natuurlijke accenten</string>
+  <string name="des_body">ROMP</string>
+  <string name="des_handle">HANDVAT &amp; DEKSEL</string>
+  <string name="des_apply_finish">Afwerking toepassen</string>
+  <string name="des_hex_btn">Hex Designer · Eigen hex-kiezer</string>
+  <string name="des_hex_sub">Kies elke hex-kleur voor romp &amp; accent</string>
+  <string name="des_apply_hex">Hex-afwerking toepassen</string>
+  <string name="des_sheet_sub">Themakleuren-generator</string>
+  <string name="des_use_kettle">Ketelkleuren gebruiken</string>
+  <string name="des_apply">Toepassen</string>
+  <string name="des_apply_theme">Themakleuren toepassen</string>
+  <string name="des_seg_body">Romp</string>
+  <string name="des_seg_accent">Accent</string>
+  <string name="hold_set">Stel in</string>
+  <string name="hold_default">Standaard</string>
+  <string name="hold_min_val">%1$d min</string>
+  <string name="hold_badge_off"> · Warm uit</string>
+  <string name="hold_badge_min"> · Warm %1$dm</string>
+  <string name="preset_hold_off">Warm uit</string>
+  <string name="preset_hold_min">Warm %1$dm</string>
+  <string name="preset_boil">Koken</string>
+  <string name="preset_numbered">Preset %1$d</string>
+  <string name="preset_favourite">Favoriet</string>
+  <string name="preset_tap_edit">Tik om te bewerken</string>
+  <string name="preset_name_hint">Optionele naam (bijv. Koffie)</string>
+  <string name="preset_deleted">Preset verwijderd</string>
+  <string name="preset_reset_title">Presets resetten?</string>
+  <string name="preset_reset_sub">Herstelt 80, 85, 93 en Koken (100°C) en verwijdert alle andere.</string>
+  <string name="btn_reset">Reset</string>
+  <string name="presets_reset_done">Presets gereset</string>
+  <string name="btn_add">+ Nieuw</string>
+  <string name="btn_edit">Bewerk</string>
+  <string name="btn_choose">Kies</string>
+  <string name="btn_done">Klaar</string>
+  <string name="btn_keep">Behoud</string>
+  <string name="hist_stopped">Gestopt</string>
+  <string name="hist_lifted">Opgetild</string>
+  <string name="hist_deleted">Item verwijderd</string>
+  <string name="chart_no_data">Geen curve opgeslagen voor deze sessie</string>
+  <string name="sched_warn">Vul de ketel eerst. App-beveiliging geldt niet bij gepland verwarmen.</string>
+  <string name="sched_daily_at">Dagelijks om %1$s</string>
+  <string name="sched_tomorrow_at">Morgen om %1$s</string>
+  <string name="sched_today_at">Vandaag om %1$s</string>
+  <string name="sched_use_wheels">Gebruik wielen</string>
+  <string name="sched_sent_ble">Schema verzonden via BLE</string>
+  <string name="sched_saved">Schema opgeslagen</string>
+  <string name="sched_cancel_title">Schema annuleren?</string>
+  <string name="sched_cancel_btn">Annuleren</string>
+  <string name="sched_cancelled_ble">Schema geannuleerd via BLE</string>
+  <string name="sched_cancelled">Schema geannuleerd</string>
+  <string name="temp_set_title">Temperatuur instellen</string>
+  <string name="temp_brew_title">Zettemperatuur</string>
+  <string name="temp_slide_hint">Schuif of tik op − / +</string>
+  <string name="temp_step_c">Stap van 0,5 °C</string>
+  <string name="temp_step_f">Stap van 1 °F</string>
+  <string name="temp_save_preset">Als preset</string>
+  <string name="des_fellow_palette_sub">Geselecteerd romp- &amp; accentpalet</string>
+  <string name="des_custom">Eigen</string>
+  <string name="des_hue">Tint</string>
+  <string name="des_sat">Verzadiging</string>
+  <string name="des_bri">Helderheid</string>
+  <string name="des_hex_applied">Hex-afwerking toegepast</string>
+  <string name="des_kettle_palette">Ketelpalet</string>
+  <string name="des_apply_as_palette">Gebruik %1$s als app-palet</string>
+  <string name="des_theme_colours">Themakleuren</string>
+  <string name="des_bg">Achtergrond</string>
+  <string name="ip_hint">IP-adres van de ketel</string>
+  <string name="err_connect_first">Verbind eerst met de ketel</string>
+  <string name="err_wait_ble">Wacht eerst op BLE-verbinding</string>
+  <string name="err_ble_power">BLE-aan/uit niet beschikbaar op deze firmware</string>
+  <string name="err_ble_target">BLE-temperatuur niet beschikbaar op deze firmware</string>
+  <string name="err_ble_stop">BLE-stoppen niet beschikbaar op deze firmware</string>
+  <string name="err_ble_not_conn">BLE niet verbonden</string>
+  <string name="err_ble_hold">Warmhouden via BLE niet ondersteund op deze firmware</string>
+  <string name="err_ble_sched_unsup">Plannen via BLE niet ondersteund op deze firmware</string>
+  <string name="err_ble_sched_send">Kon schema niet verzenden via BLE</string>
+  <string name="err_ble_sched_cancel">Kon schema niet annuleren via BLE</string>
+  <string name="msg_heating_ble">Verwarmt via BLE</string>
+  <string name="msg_watching">Bewaakt tot uitschakelen</string>
+  <string name="err_temp_range">Voer een temperatuur in tussen %1$s</string>
+  <string name="msg_closest_temp">Dichtstbijzijnde geaccepteerde waarde: %1$s</string>
+  <string name="err_max_favs">Max. 4 favorieten op Zetten. Verwijder er eerst een.</string>
+  <string name="err_max_presets">Maximaal 8 presets. Bewerk of verwijder er een.</string>
+  <string name="msg_units_changed">Eenheden gewijzigd</string>
+  <string name="msg_sim_active_toast">Simulatie actief — schakel uit in Instellingen om te verbinden</string>
+  <string name="msg_scanning_ble">Ketel zoeken via BLE…</string>
+  <string name="err_enter_ip">Voer ketel-IP in, bijv. 192.168.1.50</string>
+  <string name="msg_connecting">Verbinden…</string>
+  <string name="err_stop_before_change">Stop verwarmen voor ketelwissel</string>
+  <string name="msg_connected">Verbonden</string>
+  <string name="msg_scanning_kettle">Ketel zoeken…</string>
+  <string name="msg_no_kettle">Geen ketel gevonden</string>
+  <string name="msg_found_connecting">%1$s gevonden · Verbinden…</string>
+  <string name="msg_found_many">%1$d ketels gevonden</string>
+  <string name="msg_no_crash_log">Geen foutlog opgeslagen</string>
+  <string name="msg_crash_cleared">Foutlog gewist</string>
+  <string name="msg_crash_copied">Foutlog gekopieerd</string>
+  <string name="msg_ble_only_on">Alleen BLE actief · tik op Verbind</string>
+  <string name="msg_ble_fallback_on">BLE-noodverbinding actief</string>
+  <string name="msg_bt_denied">Bluetooth-toestemming geweigerd</string>
+  <string name="msg_fresh_pun">Nieuwe spreuk!</string>
+  <string name="msg_unlocked">Ontgrendeld: %1$s</string>
+  <string name="msg_already_unlocked">%1$s al ontgrendeld!</string>
+  <string name="set_boil_lab">Kooklab</string>
+  <string name="notif_water_ready">Water is klaar</string>
+  <string name="notif_reached">%1$s bereikt</string>
+  <string name="notif_heating_to">Verwarmt tot %1$s</string>
+  <string name="notif_holding">Houdt %1$s warm</string>
+  <string name="notif_cooling_to">Koelt af tot %1$s</string>
+  <string name="notif_off_base">Ketel is van de voet</string>
+  <string name="notif_place_base">Zet op de voet om te volgen</string>
+  <string name="notif_cant_reach">Ketel niet bereikbaar</string>
+  <string name="notif_check_wifi">Controleer wifi-verbinding</string>
+  <string name="notif_ble_nearby">Houd de ketel in de buurt</string>
+  <string name="notif_disconnected">Verbroken</string>
+  <string name="notif_idle_body">Na 15 minuten zonder activiteit.</string>
+  <string name="notif_hold_ended">Warmhouden klaar. De ketel is uit.</string>
+  <string name="notif_wifi_lost">Wifi-verbinding verbroken.</string>
+  <string name="notif_connecting">Verbinden met ketel…</string>
+  <string name="notif_stop">Stop</string>
+  <string name="notif_kettle_alert">Ketelmelding</string>
+  <string name="set_language">Taal</string>
+  <string name="setup_welcome_sub">Nauwkeurige bediening voor je Fellow Stagg EKG-ketel</string>
+  <string name="setup_choose_lang">Kies je taal</string>
+  <string name="setup_prefs_title">Jouw voorkeuren</string>
+  <string name="setup_prefs_sub">Je kunt dit altijd aanpassen in Instellingen</string>
+  <string name="setup_find_title">Zoek je ketel</string>
+  <string name="setup_find_sub">Zorg dat je Stagg EKG Pro op hetzelfde wifi-netwerk zit als je telefoon.</string>
+  <string name="setup_continue">Doorgaan</string>
+  <string name="setup_back">Terug</string>
+  <string name="setup_skip">Nu overslaan</string>
+  <string name="setup_get_started">Aan de slag</string>
+  <string name="setup_manual_ip">Of voer het IP-adres handmatig in</string>
+  <string name="dbg_replay_setup">Welkomstscherm opnieuw tonen</string>
+  <string-array name="ready_puns">
+    <item>Klaar om te schenken</item>
+    <item>Stilte voor het koken</item>
+    <item>Alleen nog bonen nodig</item>
+    <item>Tot dienst van je mok</item>
+    <item>Kijk niet alleen, tik Verwarm</item>
+    <item>Wachtend op je cafeïne</item>
+    <item>Klaar voor de eerste slok</item>
+    <item>Geduldig op temperatuur</item>
+    <item>Op volle stoom (bijna)</item>
+    <item>Tijd voor filterkoffie</item>
+    <item>Klaar voor actie</item>
+    <item>Water staat paraat</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>Standaard (Thema)</item>
+    <item>Sesam + Esdoorn</item>
+    <item>Moutchocolade + Esdoorn</item>
+    <item>Kiezelgrijs + Walnoot</item>
+    <item>Bosgroen + Walnoot</item>
+    <item>Woestijnroos + Esdoorn</item>
+    <item>Matzwart</item>
+    <item>Matzwart + Walnoot</item>
+    <item>Matwit</item>
+    <item>Steenblauw + Walnoot</item>
+    <item>Matwit + Esdoorn</item>
+    <item>Rookgroen + Esdoorn</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>Obsidiaan</item>
+    <item>Grafiet</item>
+    <item>Leisteen</item>
+    <item>Storm</item>
+    <item>Kobalt</item>
+    <item>Fjord</item>
+    <item>Eucalyptus</item>
+    <item>Mos</item>
+    <item>Korstmos</item>
+    <item>Espresso</item>
+    <item>Cacao</item>
+    <item>Ossenbloed</item>
+    <item>Pruim</item>
+    <item>Terracotta</item>
+    <item>Sienna</item>
+    <item>Roze klei</item>
+    <item>Oker</item>
+    <item>Haver</item>
+    <item>Warme mist</item>
+    <item>Krijt</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>Gerookt eiken</item>
+    <item>Essen</item>
+    <item>Kers</item>
+    <item>Teak</item>
+    <item>Olijfhout</item>
+    <item>Geborsteld messing</item>
+    <item>Verouderd koper</item>
+    <item>Geborsteld staal</item>
+    <item>Gunmetal</item>
+    <item>Als romp</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>Matzwart</item>
+    <item>Houtskool</item>
+    <item>Grafiet</item>
+    <item>Tin</item>
+    <item>Kiezelgrijs</item>
+    <item>Geborsteld staal</item>
+    <item>Steen</item>
+    <item>Mist</item>
+    <item>Krijt</item>
+    <item>Matwit</item>
+    <item>Espresso</item>
+    <item>Gerookt walnoot</item>
+    <item>Omber</item>
+    <item>Drijfhout</item>
+    <item>Taupe</item>
+    <item>Haver</item>
+    <item>Linnen</item>
+    <item>Mos</item>
+    <item>Korstmos</item>
+    <item>Saliemist</item>
+    <item>Leisteen</item>
+    <item>Storm</item>
+    <item>Gletsjer</item>
+    <item>Pruimas</item>
+    <item>Mauve</item>
+    <item>Roze mist</item>
+    <item>Ossenbloed</item>
+    <item>Woestijnroos</item>
+    <item>Karmozijn</item>
+    <item>Terracotta</item>
+    <item>Mahonie</item>
+    <item>Moutchocolade</item>
+    <item>Abrikoos</item>
+    <item>Koper</item>
+    <item>Gebrande sienna</item>
+    <item>Klei</item>
+    <item>Walnoot</item>
+    <item>Donkere branding</item>
+    <item>Esdoorn</item>
+    <item>Botercrème</item>
+    <item>Messing</item>
+    <item>Honing</item>
+    <item>Oker</item>
+    <item>Donkerolijf</item>
+    <item>Pistache</item>
+    <item>Citroen</item>
+    <item>Matcha</item>
+    <item>Bosgroen</item>
+    <item>Munt</item>
+    <item>Smaragd</item>
+    <item>Eucalyptus</item>
+    <item>Diepden</item>
+    <item>Zeeschuim</item>
+    <item>Lagune</item>
+    <item>Kopergroen</item>
+    <item>Diepzee</item>
+    <item>Hemel</item>
+    <item>Ceruleum</item>
+    <item>Havenblauw</item>
+    <item>Middernacht</item>
+    <item>Maagdenpalm</item>
+    <item>Kobalt</item>
+    <item>Steenblauw</item>
+    <item>Aubergine</item>
+    <item>Lavendel</item>
+    <item>Indigo</item>
+    <item>Iris</item>
+    <item>Vijg</item>
+    <item>Blauwe regen</item>
+    <item>Orchidee</item>
+    <item>Moerbei</item>
+    <item>Bordeaux</item>
+    <item>Warmroze</item>
+    <item>Pioen</item>
+    <item>Bes</item>
+  </string-array>
+  <string name="setup_done_title">Helemaal klaar</string>
+  <string name="setup_done_sub">Je waterkoker is verbonden en klaar om te zetten.</string>
+  <string name="setup_done_btn">Aan de slag</string>
+  <string name="dur_s">%1$s s</string>
+  <string name="dur_ms">%1$s min %2$s s</string>
+  <string name="setup_notif_title">Meldingen</string>
+  <string name="setup_notif_sub">Meldingen bij doeltemperatuur en live status</string>
+  <string name="setup_allow">Toestaan</string>
+  <string name="setup_allowed">Toegestaan</string>
+  <string name="msg_unlock_c1">Hex met cafeïne! Ontgrendeld: %1$s</string>
+  <string name="msg_unlock_c2">Klassieke CSS-smaak. Ontgrendeld: %1$s</string>
+  <string name="msg_unlock_c3">Puur industrieel design. Ontgrendeld: %1$s</string>
+</resources>

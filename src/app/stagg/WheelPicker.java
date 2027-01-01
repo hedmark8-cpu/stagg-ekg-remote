@@ -98,6 +98,7 @@ public class WheelPicker extends View {
     int ni = norm(Math.round(offset));
     if (ni != index) {
       index = ni;
+      Dial.haptic(getContext(), this, Dial.hapticMode);
       if (listener != null) listener.selected(index);
     }
   }

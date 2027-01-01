@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tab_prepare">抽出</string>
+  <string name="tab_presets">プリセット</string>
+  <string name="tab_history">履歴</string>
+  <string name="title_settings">設定</string>
+  <string name="dial_target">目標</string>
+  <string name="status_not_connected">未接続</string>
+  <string name="status_no_connection">接続なし</string>
+  <string name="status_ready">準備完了</string>
+  <string name="status_heating">加熱中</string>
+  <string name="status_holding">保温中</string>
+  <string name="status_holding_left">保温中 · %1$s</string>
+  <string name="status_cooling">冷却中</string>
+  <string name="status_off_base">ベース外</string>
+  <string name="status_in_menu">メニュー中</string>
+  <string name="conn_connect">接続</string>
+  <string name="conn_disconnect">切断</string>
+  <string name="conn_simulated">シミュレート</string>
+  <string name="conn_sim_active">シミュレート中（実接続ブロック）</string>
+  <string name="conn_ble_only_off">BLEのみ · 未接続</string>
+  <string name="conn_ble_connected">BLE接続済み%1$s</string>
+  <string name="conn_ble_connecting">BLE接続中…</string>
+  <string name="conn_ble_fallback">BLEフォールバック接続%1$s</string>
+  <string name="conn_no_wifi">Wi-Fi未接続 · 接続してケトルを探す</string>
+  <string name="conn_cant_reach">ケトルに接続できません</string>
+  <string name="conn_connected_to">%1$s に接続済み</string>
+  <string name="no_wifi_msg">ケトルに接続するにはWi-Fiをオンにしてください</string>
+  <string name="dial_searching">ケトルを検索中…</string>
+  <string name="dial_tap_connect">タップして接続</string>
+  <string name="dial_tap_find">タップして検索</string>
+  <string name="water_temp">水温 %1$s</string>
+  <string name="water_temp_preview">水温 %1$s（プレビュー）</string>
+  <string name="water_temp_sim">水温 %1$s（シム）</string>
+  <string name="water_temp_sim_mult">水温 %1$s（シム %2$s）</string>
+  <string name="btn_heat">加熱</string>
+  <string name="btn_tap_to_stop">%1$s · タップで停止</string>
+  <string name="btn_stopping">停止中…</string>
+  <string name="btn_starting">開始中…</string>
+  <string name="hdr_favourites">お気に入り</string>
+  <string name="btn_all_presets">すべて ›</string>
+  <string name="no_favourites">お気に入り未登録 — プリセットから追加</string>
+  <string name="sched_add">スケジュールを追加</string>
+  <string name="sched_sub">指定時刻に自動で加熱</string>
+  <string name="sched_saving">保存中…</string>
+  <string name="sched_cancelling">キャンセル中…</string>
+  <string name="sched_once">1回のみ</string>
+  <string name="sched_daily">毎日</string>
+  <string name="btn_cancel">キャンセル</string>
+  <string name="btn_find_kettle">ケトルを探す</string>
+  <string name="btn_searching">検索中…</string>
+  <string name="btn_continue_offline">未接続のまま続ける</string>
+  <string name="presets_sub">抽出画面に表示するお気に入りを最大4件まで登録</string>
+  <string name="preset_edit">プリセット編集</string>
+  <string name="preset_name">名前</string>
+  <string name="preset_temp">温度</string>
+  <string name="preset_tap_adjust">タップして調整</string>
+  <string name="preset_hold">保温時間</string>
+  <string name="preset_hold_sub">このプリセット選択時に適用</string>
+  <string name="preset_sched_this">この温度で予約</string>
+  <string name="btn_save">保存</string>
+  <string name="btn_delete">削除</string>
+  <string name="btn_clear">クリア</string>
+  <string name="btn_close">閉じる</string>
+  <string name="btn_view">表示</string>
+  <string name="hist_empty_title">加熱履歴がありません</string>
+  <string name="hist_empty_sub">抽出画面から加熱すると、開始温度・目標温度・所要時間が記録されます。</string>
+  <string name="hist_completed">完了</string>
+  <string name="hist_cancelled">キャンセル</string>
+  <string name="hist_start">開始</string>
+  <string name="hist_target">目標</string>
+  <string name="hist_time_to_target">到達時間</string>
+  <string name="hist_ran_for">稼働時間</string>
+  <string name="sched_sheet_title">加熱スケジュール</string>
+  <string name="sched_start_in">タイマー</string>
+  <string name="sched_start_at">時刻指定</string>
+  <string name="sched_min">分</string>
+  <string name="sched_type_time">時刻を直接入力</string>
+  <string name="sched_starts_at">開始時刻</string>
+  <string name="sched_save">スケジュールを保存</string>
+  <string name="sec_connection">接続</string>
+  <string name="sec_appearance">外観</string>
+  <string name="sec_preferences">環境設定</string>
+  <string name="sec_experimental">実験的機能</string>
+  <string name="set_theme">テーマ</string>
+  <string name="theme_auto">自動</string>
+  <string name="theme_light">ライト</string>
+  <string name="theme_dark">ダーク</string>
+  <string name="theme_designer">デザイナー</string>
+  <string name="theme_sys_dark">システム（ダーク）</string>
+  <string name="theme_sys_light">システム（ライト）</string>
+  <string name="theme_tap_designer">デザイナーをタップして調整</string>
+  <string name="set_amoled">AMOLEDブラック</string>
+  <string name="set_amoled_sub">ダークコーヒーの代わりに純黒を使用</string>
+  <string name="set_text_size">文字サイズ</string>
+  <string name="set_text_size_sub" formatted="false">%をタップして100%に戻す</string>
+  <string name="set_mono">モノクロ温度バー</string>
+  <string name="set_mono_sub">グラデーションの代わりにアクセント色を使用</string>
+  <string name="set_kettle_colour">ケトルカラー</string>
+  <string name="set_kettle_colour_sub">Fellow Stagg EKGのカラーを選択</string>
+  <string name="set_gradient">背景グラデーション</string>
+  <string name="set_bubbles">気泡</string>
+  <string name="set_wisps">湯気</string>
+  <string name="set_glow">ケトルグロー</string>
+  <string name="grad_solid">単色</string>
+  <string name="grad_linear">リニア</string>
+  <string name="grad_radial">放射</string>
+  <string name="grad_diagonal">斜め</string>
+  <string name="grad_horizon">地平</string>
+  <string name="grad_ambient">アンビエント</string>
+  <string name="bub_classic">クラシック</string>
+  <string name="bub_microfoam">微細泡</string>
+  <string name="bub_vortex">渦</string>
+  <string name="bub_geyser">間欠泉</string>
+  <string name="bub_orbit">軌道</string>
+  <string name="bub_ripple">波紋</string>
+  <string name="wisp_classic">クラシック</string>
+  <string name="wisp_plume">立ち上り</string>
+  <string name="wisp_billow">うねり</string>
+  <string name="wisp_ribbon">リボン</string>
+  <string name="wisp_prism">プリズム</string>
+  <string name="wisp_braid">編み</string>
+  <string name="glow_off">オフ</string>
+  <string name="glow_studio">スタジオ</string>
+  <string name="glow_thermal">サーマル</string>
+  <string name="glow_aura">オーラ</string>
+  <string name="glow_pulse">パルス</string>
+  <string name="glow_stovetop">コンロ</string>
+  <string name="set_units">温度単位</string>
+  <string name="set_time_fmt">時刻形式</string>
+  <string name="set_hold_default">プリセット未指定時のデフォルト</string>
+  <string name="set_off">オフ</string>
+  <string name="set_ready_alert">沸騰アラート</string>
+  <string name="set_ready_alert_sub">目標温度に達したら通知</string>
+  <string name="set_persist_notif">常駐通知</string>
+  <string name="set_persist_notif_sub">バックグラウンド接続を安定化</string>
+  <string name="set_idle">15分自動切断</string>
+  <string name="set_idle_sub">15分間操作がないと切断</string>
+  <string name="set_punny">楽しい完了メッセージ</string>
+  <string name="set_punny_sub">準備完了時にコーヒーダジャレを表示</string>
+  <string name="set_crash_log">最新のクラッシュログ</string>
+  <string name="set_crash_log_sub">タップして表示・コピー・消去</string>
+  <string name="btn_copy_log">ログをコピー</string>
+  <string name="set_ble_fallback">BLEフォールバック</string>
+  <string name="set_ble_fallback_sub">Wi-Fi切断時にBluetoothを使用（1.2.26+）</string>
+  <string name="set_ble_only">BLE専用モード</string>
+  <string name="set_ble_only_sub">Wi-Fiを使わずBluetoothで接続</string>
+  <string name="set_haptics">触覚フィードバック</string>
+  <string name="set_haptics_sub">ダイヤルやボタンで繊細な振動</string>
+  <string name="dbg_sim_conn">ケトル接続をシミュレート</string>
+  <string name="dbg_sim_conn_sub">実際の接続をブロック</string>
+  <string name="dbg_preview_boil">沸騰アニメーション確認</string>
+  <string name="dbg_preview_boil_sub">ダイヤルで加熱演出を確認（気泡・湯気・グロー）</string>
+  <string name="dbg_sim_boil">フル沸騰シミュレート</string>
+  <string name="dbg_sim_boil_sub">実機PID曲線（1×で6分49秒）</string>
+  <string name="dbg_sim_speed">シム速度</string>
+  <string name="dbg_water_temp">デバッグ水温</string>
+  <string name="dbg_lang">言語（デバッグ）</string>
+  <string name="dbg_lang_sys">システム</string>
+  <string name="dbg_lock">デバッグをロック</string>
+  <string name="des_matches_theme">デザイナーテーマに連動</string>
+  <string name="des_fellow_sub">Fellow風のマットボディ＆ナチュラルアクセント</string>
+  <string name="des_body">ボディ</string>
+  <string name="des_handle">ハンドル＆フタつまみ</string>
+  <string name="des_apply_finish">カラーを適用</string>
+  <string name="des_hex_btn">Hexデザイナー · 自由カラー選択</string>
+  <string name="des_hex_sub">ボディとアクセントを16進カラーで指定</string>
+  <string name="des_apply_hex">Hexカラーを適用</string>
+  <string name="des_sheet_sub">テーマパレット生成</string>
+  <string name="des_use_kettle">現在のケトル色を使う</string>
+  <string name="des_apply">適用</string>
+  <string name="des_apply_theme">テーマカラーを適用</string>
+  <string name="des_seg_body">ボディ</string>
+  <string name="des_seg_accent">アクセント</string>
+  <string name="hold_set">設定</string>
+  <string name="hold_default">デフォルト</string>
+  <string name="hold_min_val">%1$d分</string>
+  <string name="hold_badge_off"> · 保温オフ</string>
+  <string name="hold_badge_min"> · 保温 %1$d分</string>
+  <string name="preset_hold_off">保温オフ</string>
+  <string name="preset_hold_min">保温 %1$d分</string>
+  <string name="preset_boil">沸騰</string>
+  <string name="preset_numbered">プリセット %1$d</string>
+  <string name="preset_favourite">お気に入り</string>
+  <string name="preset_tap_edit">タップして編集</string>
+  <string name="preset_name_hint">ラベル（例：コーヒー）</string>
+  <string name="preset_deleted">プリセットを削除しました</string>
+  <string name="preset_reset_title">プリセットを初期化？</string>
+  <string name="preset_reset_sub">80・85・93・沸騰（100°C）に戻し、他のプリセットを削除します。</string>
+  <string name="btn_reset">初期化</string>
+  <string name="presets_reset_done">プリセットを初期化しました</string>
+  <string name="btn_add">+ 追加</string>
+  <string name="btn_edit">編集</string>
+  <string name="btn_choose">選択</string>
+  <string name="btn_done">完了</string>
+  <string name="btn_keep">維持</string>
+  <string name="hist_stopped">停止</string>
+  <string name="hist_lifted">持ち上げ</string>
+  <string name="hist_deleted">履歴を削除しました</string>
+  <string name="chart_no_data">この回の温度曲線データはありません</string>
+  <string name="sched_warn">必ず水を入れてください。予約加熱中はアプリの安全監視が動作しません。</string>
+  <string name="sched_daily_at">毎日 %1$s</string>
+  <string name="sched_tomorrow_at">明日 %1$s</string>
+  <string name="sched_today_at">今日 %1$s</string>
+  <string name="sched_use_wheels">ホイールで選ぶ</string>
+  <string name="sched_sent_ble">BLEでスケジュールを送信しました</string>
+  <string name="sched_saved">スケジュールを保存しました</string>
+  <string name="sched_cancel_title">スケジュールを解除？</string>
+  <string name="sched_cancel_btn">解除する</string>
+  <string name="sched_cancelled_ble">BLEでスケジュールを解除しました</string>
+  <string name="sched_cancelled">スケジュールを解除しました</string>
+  <string name="temp_set_title">温度を設定</string>
+  <string name="temp_brew_title">抽出温度</string>
+  <string name="temp_slide_hint">スライドまたは − / + で調整</string>
+  <string name="temp_step_c">0.5 °C 刻み</string>
+  <string name="temp_step_f">1 °F 刻み</string>
+  <string name="temp_save_preset">プリセット保存</string>
+  <string name="des_fellow_palette_sub">厳選ボディ＆アクセントパレット</string>
+  <string name="des_custom">カスタム</string>
+  <string name="des_hue">色相</string>
+  <string name="des_sat">彩度</string>
+  <string name="des_bri">明度</string>
+  <string name="des_hex_applied">Hexカラーを適用しました</string>
+  <string name="des_kettle_palette">ケトルパレット</string>
+  <string name="des_apply_as_palette">%1$s をアプリ配色に適用</string>
+  <string name="des_theme_colours">テーマカラー</string>
+  <string name="des_bg">背景</string>
+  <string name="ip_hint">ケトルのIPアドレス</string>
+  <string name="err_connect_first">先にケトルへ接続してください</string>
+  <string name="err_wait_ble">先にBLE接続を待ってください</string>
+  <string name="err_ble_power">このファームウェアではBLE電源操作に非対応です</string>
+  <string name="err_ble_target">このファームウェアではBLE温度設定に非対応です</string>
+  <string name="err_ble_stop">このファームウェアではBLE停止操作に非対応です</string>
+  <string name="err_ble_not_conn">BLE未接続</string>
+  <string name="err_ble_hold">このファームウェアではBLE保温設定に非対応です</string>
+  <string name="err_ble_sched_unsup">このファームウェアではBLE予約に非対応です</string>
+  <string name="err_ble_sched_send">BLEでスケジュールを送信できませんでした</string>
+  <string name="err_ble_sched_cancel">BLEでスケジュールを解除できませんでした</string>
+  <string name="msg_heating_ble">BLEで加熱中</string>
+  <string name="msg_watching">電源オフまで監視中</string>
+  <string name="err_temp_range">%1$s の範囲で入力してください</string>
+  <string name="msg_closest_temp">ケトル設定可能温度：%1$s</string>
+  <string name="err_max_favs">抽出画面のお気に入りは最大4件です。先に1件外してください。</string>
+  <string name="err_max_presets">プリセットは最大8件です。編集または削除してください。</string>
+  <string name="msg_units_changed">単位を変更しました</string>
+  <string name="msg_sim_active_toast">シミュレート中 — 接続するには設定でオフにしてください</string>
+  <string name="msg_scanning_ble">BLEでケトルを検索中…</string>
+  <string name="err_enter_ip">IPアドレスを入力してください（例：192.168.1.50）</string>
+  <string name="msg_connecting">接続中…</string>
+  <string name="err_stop_before_change">ケトルを切り替える前に加熱を止めてください</string>
+  <string name="msg_connected">接続済み</string>
+  <string name="msg_scanning_kettle">ケトルを検索中…</string>
+  <string name="msg_no_kettle">ケトルが見つかりません</string>
+  <string name="msg_found_connecting">%1$s を発見 · 接続中…</string>
+  <string name="msg_found_many">%1$d台のケトルを発見</string>
+  <string name="msg_no_crash_log">クラッシュログはありません</string>
+  <string name="msg_crash_cleared">クラッシュログを消去しました</string>
+  <string name="msg_crash_copied">クラッシュログをコピーしました</string>
+  <string name="msg_ble_only_on">BLE専用モード有効 · 接続をタップして検索</string>
+  <string name="msg_ble_fallback_on">BLEフォールバック有効</string>
+  <string name="msg_bt_denied">Bluetooth権限が拒否されました</string>
+  <string name="msg_fresh_pun">新しいひとこと！</string>
+  <string name="msg_unlocked">解放：%1$s</string>
+  <string name="msg_already_unlocked">%1$s は解放済みです！</string>
+  <string name="set_boil_lab">沸騰ラボ</string>
+  <string name="notif_water_ready">お湯が沸きました</string>
+  <string name="notif_reached">%1$s に到達</string>
+  <string name="notif_heating_to">%1$s まで加熱中</string>
+  <string name="notif_holding">%1$s で保温中</string>
+  <string name="notif_cooling_to">%1$s まで冷却中</string>
+  <string name="notif_off_base">ケトルがベースから外れています</string>
+  <string name="notif_place_base">監視するにはベースに戻してください</string>
+  <string name="notif_cant_reach">ケトルに接続できません</string>
+  <string name="notif_check_wifi">Wi-Fi接続を確認してください</string>
+  <string name="notif_ble_nearby">ケトルの近くでお待ちください</string>
+  <string name="notif_disconnected">切断されました</string>
+  <string name="notif_idle_body">15分間操作がなかったため切断しました。</string>
+  <string name="notif_hold_ended">保温が終了し、ケトルの電源が切れました。</string>
+  <string name="notif_wifi_lost">Wi-Fi接続が切れました。</string>
+  <string name="notif_connecting">ケトルに接続中…</string>
+  <string name="notif_stop">停止</string>
+  <string name="notif_kettle_alert">ケトルアラート</string>
+  <string name="set_language">言語</string>
+  <string name="setup_welcome_sub">Fellow Stagg EKG ケトルを精密にコントロール</string>
+  <string name="setup_choose_lang">言語を選択してください</string>
+  <string name="setup_prefs_title">基本設定</string>
+  <string name="setup_prefs_sub">設定画面からいつでも変更できます</string>
+  <string name="setup_find_title">ケトルを探す</string>
+  <string name="setup_find_sub">Stagg EKG Pro とスマートフォンが同じ Wi-Fi に接続されていることを確認してください。</string>
+  <string name="setup_continue">次へ</string>
+  <string name="setup_back">戻る</string>
+  <string name="setup_skip">今はスキップ</string>
+  <string name="setup_get_started">はじめる</string>
+  <string name="setup_manual_ip">または IP アドレスを手動入力</string>
+  <string name="dbg_replay_setup">初回セットアップを再表示</string>
+  <string-array name="ready_puns">
+    <item>いつでも注げます</item>
+    <item>あとは豆だけ</item>
+    <item>ハンドドリップ日和</item>
+    <item>お湯、待機中</item>
+    <item>一杯の準備は万端</item>
+    <item>沸かす合図を待っています</item>
+    <item>静かなる湯沸かし</item>
+    <item>香り立つ瞬間まであと少し</item>
+    <item>加熱ボタンが呼んでいます</item>
+    <item>カフェイン補給スタンバイ</item>
+    <item>じっくり待つタイプです</item>
+    <item>さあ、淹れましょう</item>
+  </string-array>
+  <string-array name="kettle_color_names">
+    <item>デフォルト（テーマ）</item>
+    <item>セサミ + メープル</item>
+    <item>モルトチョコ + メープル</item>
+    <item>ペブルグレー + ウォールナット</item>
+    <item>ウッドランド + ウォールナット</item>
+    <item>デザートローズ + メープル</item>
+    <item>マットブラック</item>
+    <item>マットブラック + ウォールナット</item>
+    <item>マットホワイト</item>
+    <item>ストーンブルー + ウォールナット</item>
+    <item>マットホワイト + メープル</item>
+    <item>スモークグリーン + メープル</item>
+  </string-array>
+  <string-array name="custom_body_names">
+    <item>オブシディアン</item>
+    <item>グラファイト</item>
+    <item>スレート</item>
+    <item>ストーム</item>
+    <item>コバルト</item>
+    <item>フィヨルド</item>
+    <item>ユーカリ</item>
+    <item>モス</item>
+    <item>ライケン</item>
+    <item>エスプレッソ</item>
+    <item>カカオ</item>
+    <item>オックスブラッド</item>
+    <item>プラム</item>
+    <item>テラコッタ</item>
+    <item>シエナ</item>
+    <item>ブラッシュクレイ</item>
+    <item>オーカー</item>
+    <item>オート</item>
+    <item>ウォームフォグ</item>
+    <item>チョーク</item>
+  </string-array>
+  <string-array name="custom_accent_names">
+    <item>スモークオーク</item>
+    <item>アッシュ</item>
+    <item>チェリー</item>
+    <item>チーク</item>
+    <item>オリーブウッド</item>
+    <item>ブラッシュドブラス</item>
+    <item>エイジドカッパー</item>
+    <item>ブラッシュドスチール</item>
+    <item>ガンメタル</item>
+    <item>ボディと同色</item>
+  </string-array>
+  <string-array name="hsv_color_names">
+    <item>マットブラック</item>
+    <item>チャコール</item>
+    <item>グラファイト</item>
+    <item>ピューター</item>
+    <item>ペブルグレー</item>
+    <item>ブラッシュドスチール</item>
+    <item>ストーン</item>
+    <item>フォグ</item>
+    <item>チョーク</item>
+    <item>マットホワイト</item>
+    <item>エスプレッソ</item>
+    <item>スモークウォールナット</item>
+    <item>アンバー</item>
+    <item>ドリフトウッド</item>
+    <item>トープ</item>
+    <item>オート</item>
+    <item>リネン</item>
+    <item>モス</item>
+    <item>ライケン</item>
+    <item>セージミスト</item>
+    <item>スレート</item>
+    <item>ストーム</item>
+    <item>グレイシャー</item>
+    <item>プラムアッシュ</item>
+    <item>モーブ</item>
+    <item>ブラッシュフォグ</item>
+    <item>オックスブラッド</item>
+    <item>デザートローズ</item>
+    <item>クリムゾン</item>
+    <item>テラコッタ</item>
+    <item>マホガニー</item>
+    <item>モルトチョコ</item>
+    <item>アプリコット</item>
+    <item>カッパー</item>
+    <item>バーントシエナ</item>
+    <item>クレイ</item>
+    <item>ウォールナット</item>
+    <item>ダークロースト</item>
+    <item>メープル</item>
+    <item>バタークリーム</item>
+    <item>ブラス</item>
+    <item>ハニー</item>
+    <item>オーカー</item>
+    <item>ダークオリーブ</item>
+    <item>ピスタチオ</item>
+    <item>シトロン</item>
+    <item>抹茶</item>
+    <item>ウッドランド</item>
+    <item>ミント</item>
+    <item>エメラルド</item>
+    <item>ユーカリ</item>
+    <item>ディープパイン</item>
+    <item>シーフォーム</item>
+    <item>ラグーン</item>
+    <item>緑青</item>
+    <item>アビス</item>
+    <item>スカイ</item>
+    <item>セルリアン</item>
+    <item>ハーバーブルー</item>
+    <item>ミッドナイト</item>
+    <item>ペリウィンクル</item>
+    <item>コバルト</item>
+    <item>ストーンブルー</item>
+    <item>オーベルジーヌ</item>
+    <item>ラベンダー</item>
+    <item>インディゴ</item>
+    <item>アイリス</item>
+    <item>フィグ</item>
+    <item>ウィステリア</item>
+    <item>オーキッド</item>
+    <item>マルベリー</item>
+    <item>ボルドー</item>
+    <item>ウォームピンク</item>
+    <item>ピオニー</item>
+    <item>ベリー</item>
+  </string-array>
+  <string name="setup_done_title">準備完了</string>
+  <string name="setup_done_sub">ケトルが接続され、抽出の準備が整いました。</string>
+  <string name="setup_done_btn">始める</string>
+  <string name="dur_s">%1$s秒</string>
+  <string name="dur_ms">%1$s分%2$s秒</string>
+  <string name="setup_notif_title">通知</string>
+  <string name="setup_notif_sub">沸騰完了アラートと接続状況</string>
+  <string name="setup_allow">許可</string>
+  <string name="setup_allowed">許可済み</string>
+  <string name="msg_unlock_c1">カフェインHEX！解放：%1$s</string>
+  <string name="msg_unlock_c2">王道のCSSセンス。解放：%1$s</string>
+  <string name="msg_unlock_c3">純粋な工業デザイン。解放：%1$s</string>
+</resources>

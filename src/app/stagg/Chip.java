@@ -27,13 +27,14 @@ public class Chip extends View {
     super(c);
     this.name = name; this.temp = temp; this.holdTag = holdTag == null ? "" : holdTag;
     dp = getResources().getDisplayMetrics().density;
+    int radPx = Math.round(16 * dp);
     GradientDrawable d = new GradientDrawable();
     d.setColor(bg);
-    d.setCornerRadius(16 * dp);
+    d.setCornerRadius(radPx);
     d.setStroke(Math.max(1, Math.round(dp)), MainActivity.LINE);
     GradientDrawable mask = new GradientDrawable();
     mask.setColor(0xffffffff);
-    mask.setCornerRadius(16 * dp);
+    mask.setCornerRadius(radPx);
     boolean lightBg = (0.299 * ((MainActivity.BG >> 16) & 255) + 0.587 * ((MainActivity.BG >> 8) & 255) + 0.114 * (MainActivity.BG & 255)) > 140;
     int rip = (MainActivity.WOOD & 0x00ffffff) | (lightBg ? 0x32000000 : 0x38000000);
     setBackground(new RippleDrawable(ColorStateList.valueOf(rip), d, mask));
@@ -42,8 +43,10 @@ public class Chip extends View {
     p.setColor(MainActivity.FG);
   }
 
+  boolean isRtl() { return getLayoutDirection() == LAYOUT_DIRECTION_RTL; }
   boolean inPlayZone(float x) {
-    return playListener != null && x >= getWidth() - 48 * dp;
+    if (playListener == null) return false;
+    return isRtl() ? (x <= 48 * dp) : (x >= getWidth() - 48 * dp);
   }
 
   @Override public boolean onTouchEvent(MotionEvent e) {
@@ -64,6 +67,7 @@ public class Chip extends View {
         setPressed(false);
         if (fire && playListener != null) {
           playSoundEffect(android.view.SoundEffectConstants.CLICK);
+          Dial.haptic(getContext(), this, Dial.hapticMode);
           playListener.onPlay();
         }
         return true;
@@ -77,58 +81,71 @@ public class Chip extends View {
   }
 
   @Override protected void onDraw(Canvas c) {
+    boolean rtl = isRtl();
     boolean named = name.length() > 0;
     boolean hasPlay = playListener != null;
-    float padL = 14 * dp;
-    float padR = hasPlay ? 48 * dp : 12 * dp;
-    float room = Math.max(10 * dp, getWidth() - padL - padR);
+    float padStart = 14 * dp;
+    float padEnd = hasPlay ? 48 * dp : 12 * dp;
+    float clipL = rtl ? padEnd : padStart;
+    float clipR = rtl ? (getWidth() - padStart) : (getWidth() - padEnd);
+    float room = Math.max(10 * dp, clipR - clipL);
 
-    // Draw title left-aligned
     p.setColor(MainActivity.FG);
     p.setTextSize((named ? 15f : 16f) * dp * MainActivity.textScale);
     p.setTypeface(named ? App.FONT_MED : App.FONT_BOLD);
+    p.setTextAlign(rtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
     String top = named ? name : temp;
-    float wide = p.measureText(top), x = padL, loop = 0;
+    float wide = p.measureText(top);
+    float anchorX = rtl ? clipR : clipL;
+    float x = anchorX, loop = 0;
     if (wide > room) {
       loop = wide + 32 * dp;
       long scroll = (long) (loop / (35 * dp) * 1000) + 1;
       long t = (SystemClock.uptimeMillis() - start) % (scroll + 2000);
-      x = padL - loop * Math.max(0, t - 2000) / scroll;
+      float off = loop * Math.max(0, t - 2000) / scroll;
+      x = rtl ? (anchorX + off) : (anchorX - off);
       postInvalidateDelayed(16);
     }
     c.save();
-    c.clipRect(padL, 0, getWidth() - padR, getHeight());
+    c.clipRect(clipL, 0, clipR, getHeight());
     float topY = getHeight() * (named ? 0.44f : (holdTag.length() > 0 ? 0.45f : 0.60f));
     c.drawText(top, x, topY, p);
-    if (loop > 0) c.drawText(top, x + loop, topY, p);
+    if (loop > 0) c.drawText(top, rtl ? (x - loop) : (x + loop), topY, p);
     c.restore();
 
-    // Draw subtitle left-aligned
     if (named) {
       boolean hasHold = holdTag.length() > 0;
       c.save();
-      c.clipRect(padL, 0, getWidth() - padR, getHeight());
+      c.clipRect(clipL, 0, clipR, getHeight());
       p.setColor(MainActivity.DIM);
       p.setTypeface(App.FONT_BOLD);
       p.setTextSize(12.5f * dp * MainActivity.textScale);
-      float tw = p.measureText(temp);
-      c.drawText(temp, padL, getHeight() * 0.77f, p);
-      if (hasHold) {
-        p.setTypeface(App.FONT_REG);
-        p.setTextSize(11.5f * dp * MainActivity.textScale);
-        c.drawText(" \u00b7 " + holdTag, padL + tw, getHeight() * 0.77f, p);
+      if (rtl) {
+        String sub = hasHold ? (holdTag + " \u00b7 \u2066" + temp + "\u2069") : ("\u2066" + temp + "\u2069");
+        c.drawText(sub, clipR, getHeight() * 0.77f, p);
+      } else {
+        float tw = p.measureText(temp);
+        c.drawText(temp, clipL, getHeight() * 0.77f, p);
+        if (hasHold) {
+          p.setTypeface(App.FONT_REG);
+          p.setTextSize(11.5f * dp * MainActivity.textScale);
+          c.drawText(" \u00b7 " + holdTag, clipL + tw, getHeight() * 0.77f, p);
+        }
       }
       c.restore();
     } else if (holdTag.length() > 0) {
+      c.save();
+      c.clipRect(clipL, 0, clipR, getHeight());
       p.setColor(MainActivity.DIM);
       p.setTypeface(App.FONT_REG);
       p.setTextSize(11.5f * dp * MainActivity.textScale);
-      c.drawText(holdTag, padL, getHeight() * 0.78f, p);
+      c.drawText(holdTag, anchorX, getHeight() * 0.78f, p);
+      c.restore();
     }
+    p.setTextAlign(Paint.Align.LEFT);
 
-    // Draw subtle circular Play button on the right
     if (hasPlay) {
-      float cx = getWidth() - 24 * dp;
+      float cx = rtl ? (24 * dp) : (getWidth() - 24 * dp);
       float cy = getHeight() / 2f;
       float rad = 14.5f * dp;
       p.setStyle(Paint.Style.FILL);
