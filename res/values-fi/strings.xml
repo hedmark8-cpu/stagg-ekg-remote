@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">Simuloi kannuyhteys</string>
   <string name="dbg_sim_conn_sub">Estää oikean yhteyden</string>
   <string name="dbg_preview_boil">Esikatsele kiehuntaa</string>
-  <string name="dbg_preview_boil_sub">Simuloi kuplat, höyry ja hehku näytöllä</string>
+  <string name="dbg_preview_boil_sub">Simuloi kuplat ja höyry näytöllä</string>
   <string name="dbg_sim_boil">Simuloi täysi kiehunta</string>
   <string name="dbg_sim_boil_sub">Oikea Stagg PID -käyrä (6m 49s @ 1×)</string>
   <string name="dbg_sim_speed">Sim-nopeus</string>

@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">Simulér forbindelse</string>
   <string name="dbg_sim_conn_sub">Blokerer ægte forbindelse</string>
   <string name="dbg_preview_boil">Forhåndsvis kogning</string>
-  <string name="dbg_preview_boil_sub">Simulér bobler, damp og glød på skiven</string>
+  <string name="dbg_preview_boil_sub">Simulér bobler og damp på skiven</string>
   <string name="dbg_sim_boil">Simulér fuld kogning</string>
   <string name="dbg_sim_boil_sub">Ægte Stagg PID-kurve (6m 49s ved 1×)</string>
   <string name="dbg_sim_speed">Sim-fart</string>

@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">케틀 연결 시뮬레이션</string>
   <string name="dbg_sim_conn_sub">실제 연결 차단</string>
   <string name="dbg_preview_boil">끓임 애니메이션 미리보기</string>
-  <string name="dbg_preview_boil_sub">다이얼에서 가열 효과 확인 (기포·증기·글로우)</string>
+  <string name="dbg_preview_boil_sub">다이얼에서 가열 효과 확인 (기포·증기)</string>
   <string name="dbg_sim_boil">전체 끓임 시뮬레이션</string>
   <string name="dbg_sim_boil_sub">실제 Stagg PID 곡선 (1× 기준 6분 49초)</string>
   <string name="dbg_sim_speed">시뮬 속도</string>

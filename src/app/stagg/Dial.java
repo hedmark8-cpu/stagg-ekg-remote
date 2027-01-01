@@ -20,7 +20,9 @@ public class Dial extends View {
   static int hapticMode = 0;     // 0 crisp, 3 off
   double temp = Double.NaN;
   float phase, smoothF = 0.75f;
-  long lastFrameMs;
+  long lastFrameNs;
+  final Path boilCavity = new Path();
+  final RectF boilOval = new RectF();
   String big = "--", small = "";
   boolean smallAccent;
   final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
@@ -521,8 +523,25 @@ public class Dial extends View {
     p.setTypeface(smallAccent ? App.FONT_BOLD : App.FONT_REG);
     g.drawText(small, m, s * 0.78f, p);
     p.setTypeface(App.FONT_REG);
-    if (mode > 0) postInvalidateOnAnimation();
-    else lastFrameMs = 0L;
+    if (mode > 0 && isShown()) postInvalidateOnAnimation();
+    else lastFrameNs = 0L;
+  }
+
+  @Override protected void onWindowVisibilityChanged(int visibility) {
+    super.onWindowVisibilityChanged(visibility);
+    if (visibility != VISIBLE) lastFrameNs = 0L;
+    else if (mode > 0 && isShown()) postInvalidateOnAnimation();
+  }
+
+  @Override protected void onVisibilityChanged(View changedView, int visibility) {
+    super.onVisibilityChanged(changedView, visibility);
+    if (visibility != VISIBLE) lastFrameNs = 0L;
+    else if (mode > 0 && isShown()) postInvalidateOnAnimation();
+  }
+
+  @Override protected void onDetachedFromWindow() {
+    super.onDetachedFromWindow();
+    lastFrameNs = 0L;
   }
 
   static void haptic(Context ctx, View v, int mode) {
@@ -599,51 +618,63 @@ public class Dial extends View {
   }
 
   void boil(Canvas g, float left, float top, float u, int kLayer, int activeBody) {
-    long now = SystemClock.uptimeMillis();
-    boolean resumed = (lastFrameMs == 0L || now - lastFrameMs > 250L);
-    float dt = resumed ? 0.016f : Math.min(0.05f, Math.max(0f, (now - lastFrameMs) / 1000f));
-    lastFrameMs = now;
+    long nowNs = System.nanoTime();
+    boolean resumed = (lastFrameNs == 0L || (nowNs - lastFrameNs) > 100_000_000L);
+    float dt;
+    if (resumed) {
+      dt = 0f;
+      lastFrameNs = nowNs;
+    } else {
+      long deltaNs = nowNs - lastFrameNs;
+      if (deltaNs < 2_000_000L) {
+        dt = 0f;
+      } else {
+        dt = Math.min(0.05f, deltaNs / 1_000_000_000f);
+        lastFrameNs = nowNs;
+      }
+    }
     float targetF = Double.isNaN(temp) ? 0.75f : (float) Math.max(0.0, Math.min(1.0, (temp - 20.0) / 80.0));
     if (resumed) smoothF = targetF;
-    else smoothF += (targetF - smoothF) * Math.min(1f, dt * 3.0f);
+    else if (dt > 0f) smoothF += (targetF - smoothF) * Math.min(1f, dt * 3.0f);
     float f = smoothF;
     float cycle = mode == 1 ? (3600f - 2700f * f) : (4000f - 1400f * f);
-    int count;
+    float fCount;
     float rScale;
     if (bubbleStyle == 1) { // Microfoam
-      count = mode == 1 ? Math.round(4f + 24f * f) : Math.round(4f + 8f * f);
+      fCount = mode == 1 ? (4f + 24f * f) : (4f + 8f * f);
       rScale = mode == 1 ? (0.30f + 0.24f * f) : (0.28f + 0.14f * f);
     } else if (bubbleStyle == 2) { // Vortex
-      count = mode == 1 ? Math.round(4f + 18f * f) : Math.round(4f + 8f * f);
+      fCount = mode == 1 ? (4f + 18f * f) : (4f + 8f * f);
       rScale = mode == 1 ? (0.44f + 0.38f * f) : (0.42f + 0.22f * f);
     } else if (bubbleStyle == 3) { // Geyser
-      count = mode == 1 ? Math.round(4f + 20f * f) : Math.round(4f + 8f * f);
+      fCount = mode == 1 ? (4f + 20f * f) : (4f + 8f * f);
       rScale = mode == 1 ? (0.44f + 0.38f * f) : (0.40f + 0.22f * f);
     } else if (bubbleStyle == 4) { // Orbit
-      count = mode == 1 ? Math.round(4f + 16f * f) : Math.round(4f + 8f * f);
+      fCount = mode == 1 ? (4f + 16f * f) : (4f + 8f * f);
       rScale = mode == 1 ? (0.48f + 0.34f * f) : (0.46f + 0.20f * f);
     } else if (bubbleStyle == 5) { // Ripple
-      count = mode == 1 ? Math.round(6f + 18f * f) : Math.round(6f + 8f * f);
+      fCount = mode == 1 ? (6f + 18f * f) : (6f + 8f * f);
       rScale = mode == 1 ? (0.42f + 0.32f * f) : (0.38f + 0.20f * f);
     } else { // 0 Classic
-      count = mode == 1 ? Math.round(1f + 13f * f) : Math.round(2f + 5f * f);
+      fCount = mode == 1 ? (1f + 13f * f) : (2f + 5f * f);
       rScale = mode == 1 ? (0.58f + 0.42f * f) : (0.54f + 0.24f * f);
     }
+    int count = (int) Math.ceil(fCount);
     float wobble = mode == 1 ? (0.004f + 0.012f * f) : (0.004f + 0.006f * f);
-    phase += dt / (cycle / 1000f);
+    if (dt > 0f) phase += dt / (cycle / 1000f);
     float t = phase;
     float w = 62.5f * u, x0 = left + 22.75f * u, y0 = top + 31.25f * u;
 
     // Strictly clip bubbles inside kettle's inner tapered body cavity (all the way down to bottom floor)
     if (count > 0) {
-      Path cavity = new Path();
-      cavity.moveTo(left + 46.2f * u, top + 40.5f * u);
-      cavity.lineTo(left + 64.2f * u, top + 40.5f * u);
-      cavity.lineTo(left + 64.4f * u, top + 69.5f * u);
-      cavity.lineTo(left + 41.8f * u, top + 69.5f * u);
-      cavity.close();
+      boilCavity.rewind();
+      boilCavity.moveTo(left + 46.2f * u, top + 40.5f * u);
+      boilCavity.lineTo(left + 64.2f * u, top + 40.5f * u);
+      boilCavity.lineTo(left + 64.4f * u, top + 69.5f * u);
+      boilCavity.lineTo(left + 41.8f * u, top + 69.5f * u);
+      boilCavity.close();
       g.save();
-      g.clipPath(cavity);
+      g.clipPath(boilCavity);
       int bgRef = MainActivity.BG;
       int gm = MainActivity.designerGradient;
       int effBg = gm == 2 ? mix(bgRef, MainActivity.WOOD, 0.22f)
@@ -666,8 +697,9 @@ public class Dial extends View {
         p.setAlpha(255);
         p.setXfermode(punchOut);
       }
-      RectF ov = new RectF();
+      RectF ov = boilOval;
       for (int i = 0; i < count; i++) {
+        float spawnScale = (i == count - 1) ? Math.max(0.01f, Math.min(1f, fCount - (count - 1))) : 1f;
         float h1 = (float) (Math.sin(i * 12.9898 + 4.1414) * 43758.5453); h1 -= (float) Math.floor(h1);
         float h2 = (float) (Math.sin(i * 78.2330 + 1.2345) * 24634.6345); h2 -= (float) Math.floor(h2);
         float h3 = (float) (Math.sin(i * 39.4250 + 7.8910) * 19532.1953); h3 -= (float) Math.floor(h3);
@@ -709,7 +741,7 @@ public class Dial extends View {
           float sAng = (float) Math.sin(ang);
           x = cxLoop + rxLoop * (float) Math.cos(ang);
           by = cyLoop + ryLoop * sAng;
-          r = u * rScale * (0.72f + 0.48f * (0.5f - 0.5f * sAng));
+          r = u * rScale * (0.72f + 0.48f * (0.5f - 0.5f * sAng)) * spawnScale;
           float crest = Math.max(0f, -sAng - 0.72f) / 0.28f; // 0..1 near top of loop
           p.setStyle(Paint.Style.FILL);
           p.setAlpha(255);
@@ -743,6 +775,7 @@ public class Dial extends View {
           x = left + bx * u + w * wobble * (float) Math.sin(prog * wFreq + i * 2.1f);
         }
 
+        r *= spawnScale;
         if (surfStage < 0.86f) {
           p.setStyle(Paint.Style.FILL);
           p.setAlpha(255);

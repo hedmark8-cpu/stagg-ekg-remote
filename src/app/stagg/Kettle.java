@@ -445,7 +445,7 @@ public class Kettle {
             lastSampleSec = runSec;
             runCurve.add(new float[]{runSec, (float) temp});
           }
-          if (!runLogged && (state.equalsIgnoreCase("S_Hold") || temp >= runTarget - 0.5)) {
+          if (!runLogged && (state.equalsIgnoreCase("S_Hold") || temp >= runTarget)) {
             finishRun(now, "Completed");
           }
         } else {
@@ -493,12 +493,12 @@ public class Kettle {
       if (quick != null && sec - quick[0] >= 1.8 && (temp - quick[1]) / (sec - quick[0]) > 3) { why = "Heating too fast, likely almost empty"; empty = true; }
       else if (heating() && sec > 90 && temp - startTemp < 2 && temp < target - 1) why = "Water isn't warming";
       else if (heating() && sec > 900) why = "Heating took over 15 minutes";
-      else if (heating() && sec > 20 && temp >= boilC - 4 && temp < target - 0.5 && old != null && Math.abs(temp - old[1]) < 0.3) {
+      else if (heating() && sec > 20 && temp >= boilC - 4 && temp < target && old != null && Math.abs(temp - old[1]) < 0.3) {
         if (!runLogged) finishRun(now, "Completed");
         // Water plateaued at boiling below target: let kettle firmware manage hold/shutoff
         began = now; startTemp = temp; hist.clear();
       }
-      else if (active() && (state.equalsIgnoreCase("S_Hold") || temp >= target - 0.5)) {
+      else if (active() && (state.equalsIgnoreCase("S_Hold") || temp >= target)) {
         if (!runLogged) finishRun(now, "Completed");
         // At temperature: keep watching while the kettle holds
         began = now; startTemp = temp; hist.clear();

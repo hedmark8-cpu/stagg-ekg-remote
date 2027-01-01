@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">Simula connessione</string>
   <string name="dbg_sim_conn_sub">Blocca la connessione reale</string>
   <string name="dbg_preview_boil">Anteprima bollitura</string>
-  <string name="dbg_preview_boil_sub">Simula bolle, vapore e alone sulla ghiera</string>
+  <string name="dbg_preview_boil_sub">Simula bolle e vapore sulla ghiera</string>
   <string name="dbg_sim_boil">Simula bollitura completa</string>
   <string name="dbg_sim_boil_sub">Curva PID Stagg reale (6m 49s a 1×)</string>
   <string name="dbg_sim_speed">Velocità sim.</string>

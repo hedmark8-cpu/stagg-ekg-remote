@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">Simulera anslutning</string>
   <string name="dbg_sim_conn_sub">Blockerar riktig anslutning</string>
   <string name="dbg_preview_boil">Förhandsgranska kok</string>
-  <string name="dbg_preview_boil_sub">Simulera bubblor, ånga och glöd på urtavlan</string>
+  <string name="dbg_preview_boil_sub">Simulera bubblor och ånga på urtavlan</string>
   <string name="dbg_sim_boil">Simulera fullt kok</string>
   <string name="dbg_sim_boil_sub">Verklig Stagg PID-kurva (6m 49s vid 1×)</string>
   <string name="dbg_sim_speed">Sim-hastighet</string>

@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">Simulate Kettle Connection</string>
   <string name="dbg_sim_conn_sub">Blocks real connection</string>
   <string name="dbg_preview_boil">Preview Boil Animation</string>
-  <string name="dbg_preview_boil_sub">Simulate heating on dial (bubbles, wisps &amp; glow)</string>
+  <string name="dbg_preview_boil_sub">Simulate heating on dial (bubbles &amp; wisps)</string>
   <string name="dbg_sim_boil">Simulate Full Boil</string>
   <string name="dbg_sim_boil_sub">Real Stagg PID curve (6m 49s at 1\u00d7)</string>
   <string name="dbg_sim_speed">Sim Speed</string>

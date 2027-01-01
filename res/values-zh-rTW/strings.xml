@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">模擬手沖壺連線</string>
   <string name="dbg_sim_conn_sub">阻擋真實連線</string>
   <string name="dbg_preview_boil">預覽沸騰動畫</string>
-  <string name="dbg_preview_boil_sub">於轉盤模擬加熱視覺（氣泡、蒸氣、光暈）</string>
+  <string name="dbg_preview_boil_sub">於轉盤模擬加熱視覺（氣泡與蒸氣）</string>
   <string name="dbg_sim_boil">模擬完整沸騰</string>
   <string name="dbg_sim_boil_sub">真實 Stagg PID 曲線（1× 約 6 分 49 秒）</string>
   <string name="dbg_sim_speed">模擬倍速</string>

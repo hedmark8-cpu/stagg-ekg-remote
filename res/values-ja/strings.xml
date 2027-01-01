@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">ケトル接続をシミュレート</string>
   <string name="dbg_sim_conn_sub">実際の接続をブロック</string>
   <string name="dbg_preview_boil">沸騰アニメーション確認</string>
-  <string name="dbg_preview_boil_sub">ダイヤルで加熱演出を確認（気泡・湯気・グロー）</string>
+  <string name="dbg_preview_boil_sub">ダイヤルで加熱演出を確認（気泡・湯気）</string>
   <string name="dbg_sim_boil">フル沸騰シミュレート</string>
   <string name="dbg_sim_boil_sub">実機PID曲線（1×で6分49秒）</string>
   <string name="dbg_sim_speed">シム速度</string>

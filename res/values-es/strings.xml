@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">Simular conexión</string>
   <string name="dbg_sim_conn_sub">Bloquea la conexión real</string>
   <string name="dbg_preview_boil">Vista previa de hervor</string>
-  <string name="dbg_preview_boil_sub">Simula burbujas, vapor y brillo en el dial</string>
+  <string name="dbg_preview_boil_sub">Simula burbujas y vapor en el dial</string>
   <string name="dbg_sim_boil">Simular hervor completo</string>
   <string name="dbg_sim_boil_sub">Curva PID Stagg real (6m 49s a 1×)</string>
   <string name="dbg_sim_speed">Velocidad sim.</string>

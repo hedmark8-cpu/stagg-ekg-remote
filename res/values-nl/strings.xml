@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">Verbinding simuleren</string>
   <string name="dbg_sim_conn_sub">Blokkeert echte verbinding</string>
   <string name="dbg_preview_boil">Kookanimatie testen</string>
-  <string name="dbg_preview_boil_sub">Simuleer bellen, stoom en gloed op wijzerplaat</string>
+  <string name="dbg_preview_boil_sub">Simuleer bellen en stoom op wijzerplaat</string>
   <string name="dbg_sim_boil">Volledige kook simuleren</string>
   <string name="dbg_sim_boil_sub">Echte Stagg PID-curve (6m 49s op 1×)</string>
   <string name="dbg_sim_speed">Sim-snelheid</string>

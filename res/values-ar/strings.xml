@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">محاكاة اتصال الغلاية</string>
   <string name="dbg_sim_conn_sub">يحظر الاتصال الحقيقي</string>
   <string name="dbg_preview_boil">معاينة حركة الغليان</string>
-  <string name="dbg_preview_boil_sub">محاكاة الفقاعات والبخار والتوهج</string>
+  <string name="dbg_preview_boil_sub">محاكاة الفقاعات والبخار</string>
   <string name="dbg_sim_boil">محاكاة غليان كامل</string>
   <string name="dbg_sim_boil_sub">منحنى PID حقيقي (6د 49ث عند ×1)</string>
   <string name="dbg_sim_speed">سرعة المحاكاة</string>

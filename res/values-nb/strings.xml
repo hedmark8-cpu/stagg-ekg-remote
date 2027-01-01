@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">Simuler tilkobling</string>
   <string name="dbg_sim_conn_sub">Blokkerer ekte tilkobling</string>
   <string name="dbg_preview_boil">Forhåndsvis koking</string>
-  <string name="dbg_preview_boil_sub">Simuler bobler, damp og glød på skiven</string>
+  <string name="dbg_preview_boil_sub">Simuler bobler og damp på skiven</string>
   <string name="dbg_sim_boil">Simuler full koking</string>
   <string name="dbg_sim_boil_sub">Ekte Stagg PID-kurve (6m 49s ved 1×)</string>
   <string name="dbg_sim_speed">Sim-fart</string>

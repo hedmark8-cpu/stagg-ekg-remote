@@ -119,7 +119,7 @@ public class MainActivity extends Activity {
     return u * 409.0;
   }
   final Runnable simBoilTick = new Runnable() { public void run() {
-    if (!debugSimBoil || !optK()) return;
+    if (!debugSimBoil || !optK() || !visible) return;
     long now = android.os.SystemClock.uptimeMillis();
     if (!draggingDebugTemp) {
       double dt = debugSimLastMs == 0L ? 0.1 : Math.min(0.25, Math.max(0.0, (now - debugSimLastMs) / 1000.0));
@@ -130,7 +130,12 @@ public class MainActivity extends Activity {
       debugWaterTemp = Math.round(tC * 2.0) / 2.0;
       if (debugTempVal != null) debugTempVal.setText(fmt(debugWaterTemp));
       if (debugTempBar != null) debugTempBar.setProgress(Math.max(0, Math.min(80, (int) Math.round(debugWaterTemp - 20.0))));
-      render();
+      if (dial != null && dial.mode == 1) {
+        dial.temp = debugWaterTemp;
+        dial.small = tr(R.string.water_temp_sim_mult, fmt(debugWaterTemp), fmtSimMult(debugSimMult));
+      } else {
+        render();
+      }
     }
     debugSimLastMs = now;
     ui.postDelayed(this, 100);
@@ -1277,7 +1282,13 @@ public class MainActivity extends Activity {
     styleSeg(themeBtns, tIdx);
     if (themeHint != null) themeHint.setText("auto".equals(tm) ? (systemDark() ? tr(R.string.theme_sys_dark) : tr(R.string.theme_sys_light)) : "designer".equals(tm) ? tr(R.string.theme_tap_designer) : "");
     styleSwitch(amoledTrack, amoledThumb, amoledOn());
-    if (amoledRow != null) amoledRow.setAlpha(("light".equals(tm) || "designer".equals(tm)) ? 0.45f : 1f);
+    boolean amoledInactive = "light".equals(tm) || "designer".equals(tm) || ("auto".equals(tm) && !systemDark());
+    if (amoledRow != null) {
+      amoledRow.setAlpha(amoledInactive ? 0.45f : 1f);
+      boolean amoledCanTap = !amoledInactive || !optG();
+      amoledRow.setClickable(amoledCanTap);
+      amoledRow.setEnabled(amoledCanTap);
+    }
     if (monoTrack != null) styleSwitch(monoTrack, monoThumb, monoTemp);
     if (bleTrack != null) styleSwitch(bleTrack, bleThumb, bleFallback);
     if (bleOnlyTrack != null) styleSwitch(bleOnlyTrack, bleOnlyThumb, bleOnly);
@@ -2606,7 +2617,7 @@ public class MainActivity extends Activity {
       if (now - lt3 > 3000) tc3 = 0;
       lt3 = now;
       tc3++; tapPulse(v, tc3);
-      if (tc3 == 10) {
+      if (tc3 == 7) {
         tc3 = 0;
         boolean was = optD();
         getSharedPreferences("settings", 0).edit().putBoolean("opt_d", true).apply();
@@ -3184,8 +3195,9 @@ public class MainActivity extends Activity {
       }
       @Override public void draw(android.graphics.Canvas c) {
         android.graphics.Rect b = getBounds();
-        float w = b.width(), h = b.height();
-        if (w <= 0 || h <= 0) return;
+        float w = b.width();
+        float h = Math.max(b.height(), getResources().getDisplayMetrics().heightPixels);
+        if (w <= 0 || b.height() <= 0) return;
         p.setShader(null);
         if (gradMode == 1) { // Linear: calm top-down skylight wash easing into baseBg by mid-screen
           p.setShader(new android.graphics.LinearGradient(0, 0, 0, h,
@@ -3537,20 +3549,7 @@ public class MainActivity extends Activity {
     atLp.setMargins(0, dp(4), 0, 0);
     themeCard.addView(applyThemeBtn, atLp);
 
-    pvBar.setClickable(true);
-    pvBar.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-      long now = android.os.SystemClock.uptimeMillis();
-      if (now - lt6 > 3000) tc6 = 0;
-      lt6 = now; tc6++; tapPulse(v, tc6);
-      if (tc6 == 10) {
-        tc6 = 0;
-        boolean wasGrad = optJ();
-        getSharedPreferences("settings", 0).edit().putBoolean("opt_j", true).apply();
-        String msg = wasGrad ? tr(R.string.msg_already_unlocked, tr(R.string.set_gradient)) : tr(R.string.msg_unlocked, tr(R.string.set_gradient));
-        if (!wasGrad) { d.dismiss(); getPreferences(0).edit().putBoolean("reopenSettings", true).putString("pendingNote", msg).apply(); fastRecreate(); }
-        else setNote(msg);
-      }
-    }});
+
     syncThemePickers.run();
 
     showSheet(d);
@@ -3775,7 +3774,7 @@ public class MainActivity extends Activity {
       if (now - lt2 > 3000) tc2 = 0;
       lt2 = now;
       tc2++; tapPulse(v, tc2);
-      if (tc2 == 10) {
+      if (tc2 == 7) {
         tc2 = 0;
         boolean was = optC();
         getSharedPreferences("settings", 0).edit().putBoolean("opt_c", true).apply();
@@ -4649,7 +4648,7 @@ public class MainActivity extends Activity {
       if (now - lt0 > 3000) tc0 = 0;
       lt0 = now;
       tc0++;
-      if (tc0 == 20) {
+      if (tc0 == 7) {
         tc0 = 0;
         boolean wasUnlocked = optA();
         getSharedPreferences("settings", 0).edit().putBoolean("opt_a", true).putBoolean("funReady", true).apply();
@@ -4907,15 +4906,15 @@ addPressSpring(pBtn);
       if (now - lt1 > 3000) tc1 = 0;
       lt1 = now;
       tc1++; tapPulse(v, tc1);
-      if (tc1 == 7 && bleFallback && bleOnly && hapticsEnabled) {
-        boolean wasBub = optG();
-        getSharedPreferences("settings", 0).edit().putBoolean("opt_g", true).apply();
-        String msg = wasBub ? tr(R.string.msg_already_unlocked, tr(R.string.set_bubbles)) : tr(R.string.msg_unlocked, tr(R.string.set_bubbles));
-        if (!wasBub) { getPreferences(0).edit().putBoolean("reopenSettings", true).putString("pendingNote", msg).apply(); fastRecreate(); return; }
-        setNote(msg);
-      }
-      if (tc1 == 20) {
+      if (tc1 == 7) {
         tc1 = 0;
+        if (bleFallback && bleOnly && hapticsEnabled && !optI()) {
+          getSharedPreferences("settings", 0).edit().putBoolean("opt_i", true).apply();
+          String msg = tr(R.string.msg_unlocked, tr(R.string.set_glow));
+          getPreferences(0).edit().putBoolean("reopenSettings", true).putString("pendingNote", msg).apply();
+          fastRecreate();
+          return;
+        }
         boolean wasUnlocked = optB();
         getSharedPreferences("settings", 0).edit().putBoolean("opt_b", true).apply();
         setNote(wasUnlocked ? tr(R.string.msg_already_unlocked, tr(R.string.set_kettle_colour)) : tr(R.string.msg_unlocked, tr(R.string.set_kettle_colour)));
@@ -5034,27 +5033,26 @@ addPressSpring(pBtn);
     amoledTrack.addView(amoledThumb, new FrameLayout.LayoutParams(dp(26), dp(22), Gravity.START | Gravity.CENTER_VERTICAL));
     amoledRow.addView(amoledTrack, new LinearLayout.LayoutParams(dp(54), dp(28)));
     amoledRow.setClickable(true); amoledRow.setBackground(rippleRounded(new android.graphics.drawable.ColorDrawable(0x00000000), 10));
-    amoledRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hapticTick(v);
+    amoledRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
       String tm = themeMode();
-      boolean inLight = "light".equals(tm) || ("auto".equals(tm) && !systemDark());
-      if (inLight) {
+      boolean amoledInactive = "light".equals(tm) || "designer".equals(tm) || ("auto".equals(tm) && !systemDark());
+      if (amoledInactive) {
+        if (optG()) return;
+        hapticTick(v);
         long now = android.os.SystemClock.uptimeMillis();
         if (now - lt5 > 3000) tc5 = 0;
         lt5 = now;
         tc5++; tapPulse(v, tc5);
         if (tc5 == 7) {
           tc5 = 0;
-          boolean wasGlow = optI();
-          getSharedPreferences("settings", 0).edit().putBoolean("opt_i", true).apply();
-          String msg = wasGlow ? tr(R.string.msg_already_unlocked, tr(R.string.set_glow)) : tr(R.string.msg_unlocked, tr(R.string.set_glow));
-          if (!wasGlow) { getPreferences(0).edit().putBoolean("reopenSettings", true).putString("pendingNote", msg).apply(); fastRecreate(); return; }
-          setNote(msg);
+          getSharedPreferences("settings", 0).edit().putBoolean("opt_g", true).apply();
+          String msg = tr(R.string.msg_unlocked, tr(R.string.set_bubbles));
+          getPreferences(0).edit().putBoolean("reopenSettings", true).putString("pendingNote", msg).apply();
+          fastRecreate();
         }
-        boolean nextAm = !amoledOn();
-        getPreferences(0).edit().putBoolean("amoled", nextAm).apply();
-        if (amoledTrack != null) styleSwitch(amoledTrack, amoledThumb, nextAm);
         return;
       }
+      hapticTick(v);
       setAmoled(!amoledOn());
     }});
     aCard.addView(amoledRow, new LinearLayout.LayoutParams(-1, -2));
@@ -5159,12 +5157,34 @@ addPressSpring(pBtn);
     monoThumb = new View(this);
     monoTrack.addView(monoThumb, new FrameLayout.LayoutParams(dp(26), dp(22), Gravity.START | Gravity.CENTER_VERTICAL));
     monoRow.addView(monoTrack, new LinearLayout.LayoutParams(dp(54), dp(28)));
-    monoRow.setClickable(true); monoRow.setBackground(rippleRounded(new android.graphics.drawable.ColorDrawable(0x00000000), 10));
-    monoRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hapticTick(v);
+    final Runnable toggleMono = new Runnable() { public void run() {
       monoTemp = !monoTemp;
       getSharedPreferences("settings", 0).edit().putBoolean("monoTemp", monoTemp).apply();
       styleSwitch(monoTrack, monoThumb, monoTemp);
       if (dial != null) dial.invalidate();
+    }};
+    monoTrack.setClickable(true);
+    monoTrack.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+      hapticTick(v);
+      toggleMono.run();
+    }});
+    monoRow.setClickable(true); monoRow.setBackground(rippleRounded(new android.graphics.drawable.ColorDrawable(0x00000000), 10));
+    monoRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+      if (optJ()) {
+        hapticTick(v);
+        toggleMono.run();
+        return;
+      }
+      long now = android.os.SystemClock.uptimeMillis();
+      if (now - lt6 > 3000) tc6 = 0;
+      lt6 = now; tc6++; tapPulse(v, tc6);
+      if (tc6 == 7) {
+        tc6 = 0;
+        getSharedPreferences("settings", 0).edit().putBoolean("opt_j", true).apply();
+        String msg = tr(R.string.msg_unlocked, tr(R.string.set_gradient));
+        getPreferences(0).edit().putBoolean("reopenSettings", true).putString("pendingNote", msg).apply();
+        fastRecreate();
+      }
     }});
     aCard.addView(monoRow, new LinearLayout.LayoutParams(-1, -2));
 
@@ -5310,7 +5330,7 @@ addPressSpring(pBtn);
     langLbl.setGravity(Gravity.START);
     langRow.addView(langLbl, new LinearLayout.LayoutParams(0, -2, 1));
     TextView langVal = new TextView(this);
-    langVal.setText(currentLangLabel() + "  " + chev()); langVal.setTextSize(13.5f); langVal.setTextColor(DIM); langVal.setTypeface(App.FONT_BOLD);
+    langVal.setText(currentLangLabel() + "  " + chev()); langVal.setTextSize(13.5f); langVal.setTextColor(WOOD); langVal.setTypeface(App.FONT_BOLD);
     langRow.addView(langVal, -2, -2);
     langRow.setClickable(true);
     langRow.setBackground(rippleRounded(new android.graphics.drawable.ColorDrawable(0x00000000), 10));
@@ -5906,11 +5926,17 @@ addPressSpring(pBtn);
       }
       cm.registerNetworkCallback(new android.net.NetworkRequest.Builder().addTransportType(android.net.NetworkCapabilities.TRANSPORT_WIFI).build(), uiWifiCb);
     } catch (Exception ignored) {}
+    if (debugSimBoil && optK()) {
+      debugSimLastMs = android.os.SystemClock.uptimeMillis();
+      ui.removeCallbacks(simBoilTick);
+      ui.postDelayed(simBoilTick, 100);
+    }
     if (Watch.connected) { watch(); if (k.legacy) exec(new Job() { public String run() throws Exception { k.readHold(); return null; } }); } }
   @Override protected void onPause() {
     super.onPause();
     Watch.onBleUpdate = null;
     visible = false;
+    ui.removeCallbacks(simBoilTick);
     if (uiWifiCb != null) {
       try { ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(uiWifiCb); } catch (Exception ignored) {}
     }

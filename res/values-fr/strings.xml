@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">Simuler la connexion</string>
   <string name="dbg_sim_conn_sub">Bloque la connexion r\u00e9elle</string>
   <string name="dbg_preview_boil">Aper\u00e7u de l\u2019\u00e9bullition</string>
-  <string name="dbg_preview_boil_sub">Simule la chauffe sur le cadran (bulles, vapeur, halo)</string>
+  <string name="dbg_preview_boil_sub">Simule la chauffe sur le cadran (bulles et vapeur)</string>
   <string name="dbg_sim_boil">Simuler une \u00e9bullition compl\u00e8te</string>
   <string name="dbg_sim_boil_sub">Courbe PID Stagg r\u00e9elle (6m 49s \u00e0 1\u00d7)</string>
   <string name="dbg_sim_speed">Vitesse de sim.</string>

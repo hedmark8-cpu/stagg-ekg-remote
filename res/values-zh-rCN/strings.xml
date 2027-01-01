@@ -150,7 +150,7 @@
   <string name="dbg_sim_conn">模拟手冲壶连接</string>
   <string name="dbg_sim_conn_sub">屏蔽真实连接</string>
   <string name="dbg_preview_boil">预览沸腾动画</string>
-  <string name="dbg_preview_boil_sub">在表盘模拟加热效果（气泡、蒸汽、光晕）</string>
+  <string name="dbg_preview_boil_sub">在表盘模拟加热效果（气泡与蒸汽）</string>
   <string name="dbg_sim_boil">模拟完整沸腾</string>
   <string name="dbg_sim_boil_sub">真实 Stagg PID 曲线（1× 约 6 分 49 秒）</string>
   <string name="dbg_sim_speed">模拟倍速</string>
