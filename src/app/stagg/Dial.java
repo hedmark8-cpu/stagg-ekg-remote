@@ -75,6 +75,47 @@ public class Dial extends View {
     0,
     0
   };
+  static final int CUSTOM_IDX = 12;
+  static int customBody = 0xFF4E5D47;
+  static int customHandle = 0xFFB89B62;
+  static final String[] CUSTOM_BODY_NAMES = {
+    "Obsidian", "Graphite", "Slate", "Storm",
+    "Eucalyptus", "Moss", "Lichen", "Espresso",
+    "Cacao", "Terracotta", "Sienna", "Blush Clay",
+    "Ochre", "Oat", "Warm Fog", "Chalk"
+  };
+  static final int[] CUSTOM_BODY_COLORS = {
+    0xFF1C1E21, 0xFF4C4F54, 0xFF6E7880, 0xFF3B4C56,
+    0xFF6B7E71, 0xFF4E5D47, 0xFF9BA189, 0xFF3D2A24,
+    0xFF5E453B, 0xFFA9614A, 0xFF8C503C, 0xFFC8A5A0,
+    0xFFB5915B, 0xFFDDD3C2, 0xFFC4BEB6, 0xFFE8E5DF
+  };
+  static final String[] CUSTOM_ACCENT_NAMES = {
+    "Smoked Oak", "Ash", "Cherry", "Teak", "Olivewood",
+    "Brushed Brass", "Aged Copper", "Brushed Steel", "Gunmetal", "Match Body"
+  };
+  static final int[] CUSTOM_ACCENT_COLORS = {
+    0xFF4E3B31, 0xFFC9B99F, 0xFF8C4E3A, 0xFF9B6F47, 0xFFA68C62,
+    0xFFB89B62, 0xFFA66B4F, 0xFF9AA0A6, 0xFF505358, 0
+  };
+
+  static int lum(int c) {
+    return (int) (0.299 * ((c >> 16) & 255) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255));
+  }
+
+  static int outlineFor(int bodyCol, int bgCol) {
+    int bl = lum(bodyCol);
+    if (lum(bgCol) < 128) {
+      if (bl < 85) {
+        int r = Math.min(255, ((bodyCol >> 16) & 255) + 52);
+        int g = Math.min(255, ((bodyCol >> 8) & 255) + 52);
+        int b = Math.min(255, (bodyCol & 255) + 52);
+        return 0xFF000000 | (r << 16) | (g << 8) | b;
+      }
+      return 0;
+    }
+    return bl > 200 ? 0x44000000 : 0;
+  }
   double last;
 
   Dial(Context c) {
@@ -123,24 +164,26 @@ public class Dial extends View {
     float u = s * 0.36f / 62.5f, left = m - 54 * u, top = s * 0.31f - 54 * u;
     int kl = (int) left, kt = (int) top, kr = (int) (left + 108 * u), kb = (int) (top + 108 * u);
     int cIdx = MainActivity.kettleColorIdx;
-    if (cIdx > 0 && cIdx < KETTLE_BODY.length && kettleBody != null && kettleAccent != null) {
-      int bgLum = (int) (0.299 * ((MainActivity.BG >> 16) & 255) + 0.587 * ((MainActivity.BG >> 8) & 255) + 0.114 * (MainActivity.BG & 255));
-      int outline = 0;
-      if (bgLum < 128) {
+    boolean isCustom = (cIdx == CUSTOM_IDX);
+    if ((isCustom || (cIdx > 0 && cIdx < KETTLE_BODY.length)) && kettleBody != null && kettleAccent != null) {
+      int bCol = isCustom ? customBody : KETTLE_BODY[cIdx];
+      int hCol = isCustom ? (customHandle == 0 ? customBody : customHandle) : KETTLE_HANDLE[cIdx];
+      int outline;
+      if (isCustom) {
+        outline = outlineFor(bCol, MainActivity.BG);
+      } else if (lum(MainActivity.BG) < 128) {
         outline = KETTLE_OUTLINE[cIdx];
       } else {
-        int bCol = KETTLE_BODY[cIdx];
-        int bLum = (int) (0.299 * ((bCol >> 16) & 255) + 0.587 * ((bCol >> 8) & 255) + 0.114 * (bCol & 255));
-        if (bLum > 200) outline = 0x44000000;
+        outline = lum(bCol) > 200 ? 0x44000000 : 0;
       }
       if (outline != 0 && kettleOutline != null) {
         kettleOutline.setBounds(kl, kt, kr, kb);
         kettleOutline.setColorFilter(outline, PorterDuff.Mode.SRC_IN); kettleOutline.draw(g);
       }
       kettleBody.setBounds(kl, kt, kr, kb);
-      kettleBody.setColorFilter(KETTLE_BODY[cIdx], PorterDuff.Mode.SRC_IN); kettleBody.draw(g);
+      kettleBody.setColorFilter(bCol, PorterDuff.Mode.SRC_IN); kettleBody.draw(g);
       kettleAccent.setBounds(kl, kt, kr, kb);
-      kettleAccent.setColorFilter(KETTLE_HANDLE[cIdx], PorterDuff.Mode.SRC_IN); kettleAccent.draw(g);
+      kettleAccent.setColorFilter(hCol, PorterDuff.Mode.SRC_IN); kettleAccent.draw(g);
     } else {
       kettle.setBounds(kl, kt, kr, kb);
       kettle.setColorFilter(MainActivity.WOOD, PorterDuff.Mode.SRC_IN); kettle.draw(g);

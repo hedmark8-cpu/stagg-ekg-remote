@@ -58,10 +58,10 @@ public class MainActivity extends Activity {
   android.net.ConnectivityManager.NetworkCallback uiWifiCb;
   boolean wifiWarnActive;
   static final String NO_WIFI_MSG = "Connect to Wi-Fi to reach the kettle";
-  int eggTaps, colorEggTaps;
-  long lastEggTap, lastColorEggTap;
-  LinearLayout kettleColorRow;
-  View kettleColorDiv;
+  int eggTaps, colorEggTaps, customEggTaps;
+  long lastEggTap, lastColorEggTap, lastCustomEggTap;
+  LinearLayout kettleColorRow, crashLogRow;
+  View kettleColorDiv, crashLogDiv;
   TextView kettleColorVal;
   String readyPun = "Ready";
   static final String[] READY_PUNS = {
@@ -320,6 +320,7 @@ public class MainActivity extends Activity {
   }
     boolean eggUnlocked() { return getSharedPreferences("settings", 0).getBoolean("eggUnlocked", false); }
   boolean kettleColorUnlocked() { return getSharedPreferences("settings", 0).getBoolean("kettleColorUnlocked", false); }
+  boolean customKettleUnlocked() { return kettleColorUnlocked() && getSharedPreferences("settings", 0).getBoolean("customKettleUnlocked", false); }
   boolean funReadyOn() { return eggUnlocked() && getSharedPreferences("settings", 0).getBoolean("funReady", false); }
   void pickReadyPun() {
     readyPun = READY_PUNS[new java.util.Random().nextInt(READY_PUNS.length)];
@@ -509,7 +510,7 @@ public class MainActivity extends Activity {
       String fw = "";
       if (on && Watch.activeBle != null && Watch.activeBle.firmware != null && Watch.activeBle.firmware.length() > 0) fw = Watch.activeBle.firmware;
       else if (on && k.firmware != null && k.firmware.length() > 0) fw = k.firmware;
-      verLbl.setText(fw.length() > 0 ? ("v0.4.18 \u00b7 FW " + fw) : "v0.4.18");
+      verLbl.setText(fw.length() > 0 ? ("v0.4.22 \u00b7 FW " + fw) : "v0.4.22");
     }
     styleSeg(unitBtns, k.celsius ? 0 : 1);
     styleSeg(fmtBtns, is24h() ? 1 : 0);
@@ -536,9 +537,18 @@ public class MainActivity extends Activity {
       kettleColorRow.setVisibility(cUnlocked ? View.VISIBLE : View.GONE);
       if (kettleColorDiv != null) kettleColorDiv.setVisibility(cUnlocked ? View.VISIBLE : View.GONE);
       if (kettleColorVal != null) {
-        int ci = Math.max(0, Math.min(Dial.KETTLE_COLOR_NAMES.length - 1, kettleColorIdx));
-        kettleColorVal.setText(Dial.KETTLE_COLOR_NAMES[ci]);
+        if (kettleColorIdx == Dial.CUSTOM_IDX && customKettleUnlocked()) {
+          kettleColorVal.setText("Custom");
+        } else {
+          int ci = Math.max(0, Math.min(Dial.KETTLE_COLOR_NAMES.length - 1, kettleColorIdx));
+          kettleColorVal.setText(Dial.KETTLE_COLOR_NAMES[ci]);
+        }
       }
+    }
+    if (crashLogRow != null) {
+      boolean hasCrash = getSharedPreferences("crash", 0).getString("report", null) != null;
+      crashLogRow.setVisibility(hasCrash ? View.VISIBLE : View.GONE);
+      if (crashLogDiv != null) crashLogDiv.setVisibility(hasCrash ? View.VISIBLE : View.GONE);
     }
     boolean hot = on && k.active();
     heatLabel.setText(busy != null ? busy : !hot ? "Heat" : (k.cooling() ? "Cooling" : k.heating() ? "Heating" : "Holding") + " \u00b7 tap to stop");
@@ -1583,8 +1593,299 @@ public class MainActivity extends Activity {
       list.addView(row, rl);
     }
 
+    if (customKettleUnlocked()) {
+      boolean sel = (kettleColorIdx == Dial.CUSTOM_IDX);
+      LinearLayout row = new LinearLayout(this);
+      row.setOrientation(0); row.setGravity(Gravity.CENTER_VERTICAL);
+      row.setPadding(dp(12), dp(10), dp(12), dp(10));
+      GradientDrawable rbg = new GradientDrawable();
+      rbg.setCornerRadius(dp(12));
+      rbg.setColor(sel ? KEY : 0x00000000);
+      row.setClickable(true);
+      row.setBackground(rippleRounded(rbg, 12));
+
+      FrameLayout swatch = new FrameLayout(this);
+      int bCol = Dial.customBody;
+      int hCol = Dial.customHandle == 0 ? Dial.customBody : Dial.customHandle;
+      int outCol = Dial.outlineFor(bCol, BG);
+      if (outCol != 0 && koId != 0) {
+        ImageView ov = new ImageView(this);
+        ov.setImageDrawable(getResources().getDrawable(koId, null).mutate());
+        ov.setColorFilter(outCol, android.graphics.PorterDuff.Mode.SRC_IN);
+        swatch.addView(ov, new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.CENTER));
+      }
+      if (kbId != 0) {
+        ImageView bv = new ImageView(this);
+        bv.setImageDrawable(getResources().getDrawable(kbId, null).mutate());
+        bv.setColorFilter(bCol, android.graphics.PorterDuff.Mode.SRC_IN);
+        swatch.addView(bv, new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.CENTER));
+      }
+      if (kaId != 0) {
+        ImageView hv = new ImageView(this);
+        hv.setImageDrawable(getResources().getDrawable(kaId, null).mutate());
+        hv.setColorFilter(hCol, android.graphics.PorterDuff.Mode.SRC_IN);
+        swatch.addView(hv, new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.CENTER));
+      }
+      LinearLayout.LayoutParams swLp = new LinearLayout.LayoutParams(dp(44), dp(44));
+      swLp.setMargins(0, 0, dp(12), 0);
+      row.addView(swatch, swLp);
+
+      LinearLayout col = new LinearLayout(this); col.setOrientation(1);
+      TextView nm = new TextView(this);
+      nm.setText("Fellow Designer"); nm.setTextSize(15);
+      nm.setTextColor(sel ? WOOD : FG);
+      nm.setTypeface(sel ? App.FONT_BOLD : App.FONT_REG);
+      col.addView(nm, -2, -2);
+      TextView sb = new TextView(this);
+      sb.setText("Curated body & accent palette"); sb.setTextSize(12); sb.setTextColor(DIM);
+      col.addView(sb, -2, -2);
+      row.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
+
+      TextView editTxt = new TextView(this);
+      editTxt.setText(sel ? "Edit" : "Choose");
+      editTxt.setTextSize(13); editTxt.setTextColor(WOOD); editTxt.setTypeface(App.FONT_BOLD);
+      row.addView(editTxt, -2, -2);
+
+      row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+        d.dismiss();
+        showCustomKettleColorPicker();
+      }});
+      LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
+      rl.setMargins(0, dp(4), 0, dp(2));
+      list.addView(row, rl);
+    }
+
     int maxH = Math.round(getResources().getDisplayMetrics().heightPixels * 0.58f);
     box.addView(sv, new LinearLayout.LayoutParams(-1, maxH));
+    showSheet(d);
+  }
+
+  void showCustomKettleColorPicker() {
+    final int[] selBody = { Dial.customBody };
+    final int[] selHandle = { Dial.customHandle };
+
+    LinearLayout box = new LinearLayout(this);
+    box.setOrientation(1);
+    box.setPadding(dp(20), dp(12), dp(20), dp(18));
+
+    TextView title = new TextView(this);
+    title.setText("Fellow Designer");
+    title.setTextSize(19); title.setTextColor(FG); title.setTypeface(App.FONT_BOLD);
+    box.addView(title, -1, -2);
+
+    TextView sub = new TextView(this);
+    sub.setText("Fellow-inspired matte bodies & natural accents");
+    sub.setTextSize(12); sub.setTextColor(DIM);
+    LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, -2);
+    slp.setMargins(0, dp(2), 0, dp(10));
+    box.addView(sub, slp);
+
+    final int kbId = getResources().getIdentifier("kettle_body", "drawable", getPackageName());
+    final int kaId = getResources().getIdentifier("kettle_accent", "drawable", getPackageName());
+    final int koId = getResources().getIdentifier("kettle_outline", "drawable", getPackageName());
+
+    final FrameLayout preview = new FrameLayout(this);
+    GradientDrawable pvBg = new GradientDrawable();
+    pvBg.setColor(BG); pvBg.setCornerRadius(dp(16)); pvBg.setStroke(dp(1), LINE);
+    preview.setBackground(pvBg);
+    final ImageView pvOut = new ImageView(this);
+    final ImageView pvBody = new ImageView(this);
+    final ImageView pvAcc = new ImageView(this);
+    if (koId != 0) preview.addView(pvOut, new FrameLayout.LayoutParams(dp(96), dp(96), Gravity.CENTER));
+    if (kbId != 0) preview.addView(pvBody, new FrameLayout.LayoutParams(dp(96), dp(96), Gravity.CENTER));
+    if (kaId != 0) preview.addView(pvAcc, new FrameLayout.LayoutParams(dp(96), dp(96), Gravity.CENTER));
+    LinearLayout.LayoutParams pvLp = new LinearLayout.LayoutParams(-1, dp(110));
+    pvLp.setMargins(0, 0, 0, dp(10));
+    box.addView(preview, pvLp);
+
+    final TextView pickedLbl = new TextView(this);
+    pickedLbl.setTextSize(12); pickedLbl.setTextColor(DIM); pickedLbl.setGravity(Gravity.CENTER);
+    LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-1, -2);
+    plp.setMargins(0, 0, 0, dp(10));
+    box.addView(pickedLbl, plp);
+
+    final View[] bodyViews = new View[Dial.CUSTOM_BODY_COLORS.length];
+    final View[] accViews = new View[Dial.CUSTOM_ACCENT_COLORS.length];
+
+    final Runnable syncPreview = new Runnable() { public void run() {
+      int bCol = selBody[0];
+      int hCol = selHandle[0] == 0 ? bCol : selHandle[0];
+      int outCol = Dial.outlineFor(bCol, BG);
+      if (koId != 0) {
+        if (outCol != 0) {
+          pvOut.setVisibility(View.VISIBLE);
+          pvOut.setImageDrawable(getResources().getDrawable(koId, null).mutate());
+          pvOut.setColorFilter(outCol, android.graphics.PorterDuff.Mode.SRC_IN);
+        } else pvOut.setVisibility(View.GONE);
+      }
+      if (kbId != 0) {
+        pvBody.setImageDrawable(getResources().getDrawable(kbId, null).mutate());
+        pvBody.setColorFilter(bCol, android.graphics.PorterDuff.Mode.SRC_IN);
+      }
+      if (kaId != 0) {
+        pvAcc.setImageDrawable(getResources().getDrawable(kaId, null).mutate());
+        pvAcc.setColorFilter(hCol, android.graphics.PorterDuff.Mode.SRC_IN);
+      }
+      String bName = "Custom", aName = "Custom";
+      for (int i = 0; i < Dial.CUSTOM_BODY_COLORS.length; i++) {
+        boolean sel = Dial.CUSTOM_BODY_COLORS[i] == bCol;
+        if (sel) bName = Dial.CUSTOM_BODY_NAMES[i];
+        GradientDrawable g = (GradientDrawable) bodyViews[i].getBackground();
+        g.setStroke(dp(sel ? 3 : 1), sel ? WOOD : LINE);
+      }
+      for (int i = 0; i < Dial.CUSTOM_ACCENT_COLORS.length; i++) {
+        boolean sel = Dial.CUSTOM_ACCENT_COLORS[i] == selHandle[0];
+        if (sel) aName = Dial.CUSTOM_ACCENT_NAMES[i];
+        GradientDrawable g = (GradientDrawable) accViews[i].getBackground();
+        g.setStroke(dp(sel ? 3 : 1), sel ? WOOD : LINE);
+        if (Dial.CUSTOM_ACCENT_COLORS[i] == 0) g.setColor(bCol);
+      }
+      pickedLbl.setText(selHandle[0] == 0 ? bName : (bName + " + " + aName));
+    }};
+
+    ScrollView sv = new ScrollView(this);
+    LinearLayout inner = new LinearLayout(this); inner.setOrientation(1);
+    sv.addView(inner, new FrameLayout.LayoutParams(-1, -2));
+
+    TextView bHdr = new TextView(this);
+    bHdr.setText("Body"); bHdr.setTextSize(13); bHdr.setTextColor(FG); bHdr.setTypeface(App.FONT_BOLD);
+    LinearLayout.LayoutParams bhLp = new LinearLayout.LayoutParams(-1, -2);
+    bhLp.setMargins(0, dp(2), 0, dp(6));
+    inner.addView(bHdr, bhLp);
+
+    for (int r = 0; r < 4; r++) {
+      LinearLayout row = new LinearLayout(this); row.setOrientation(0);
+      for (int c = 0; c < 4; c++) {
+        final int idx = r * 4 + c;
+        View sw = new View(this);
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(Dial.CUSTOM_BODY_COLORS[idx]);
+        g.setStroke(dp(1), LINE);
+        sw.setBackground(g);
+        sw.setContentDescription(Dial.CUSTOM_BODY_NAMES[idx]);
+        sw.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+          selBody[0] = Dial.CUSTOM_BODY_COLORS[idx];
+          syncPreview.run();
+        }});
+        bodyViews[idx] = sw;
+        LinearLayout.LayoutParams swLp = new LinearLayout.LayoutParams(0, dp(42), 1);
+        swLp.setMargins(dp(5), dp(4), dp(5), dp(4));
+        row.addView(sw, swLp);
+      }
+      inner.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    TextView aHdr = new TextView(this);
+    aHdr.setText("Handle & lid pull"); aHdr.setTextSize(13); aHdr.setTextColor(FG); aHdr.setTypeface(App.FONT_BOLD);
+    LinearLayout.LayoutParams ahLp = new LinearLayout.LayoutParams(-1, -2);
+    ahLp.setMargins(0, dp(12), 0, dp(6));
+    inner.addView(aHdr, ahLp);
+
+    for (int r = 0; r < 2; r++) {
+      LinearLayout row = new LinearLayout(this); row.setOrientation(0);
+      for (int c = 0; c < 5; c++) {
+        final int idx = r * 5 + c;
+        View sw = new View(this);
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        int col = Dial.CUSTOM_ACCENT_COLORS[idx];
+        g.setColor(col == 0 ? selBody[0] : col);
+        g.setStroke(dp(1), LINE);
+        sw.setBackground(g);
+        sw.setContentDescription(Dial.CUSTOM_ACCENT_NAMES[idx]);
+        sw.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+          selHandle[0] = Dial.CUSTOM_ACCENT_COLORS[idx];
+          syncPreview.run();
+        }});
+        accViews[idx] = sw;
+        LinearLayout.LayoutParams swLp = new LinearLayout.LayoutParams(0, dp(38), 1);
+        swLp.setMargins(dp(4), dp(4), dp(4), dp(4));
+        row.addView(sw, swLp);
+      }
+      inner.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    syncPreview.run();
+    int maxH = Math.round(getResources().getDisplayMetrics().heightPixels * 0.40f);
+    box.addView(sv, new LinearLayout.LayoutParams(-1, maxH));
+
+    final Dialog d = bottomSheet(box);
+    TextView saveBtn = new TextView(this);
+    saveBtn.setText("Apply finish");
+    saveBtn.setTextSize(15); saveBtn.setTextColor(BTN_FG); saveBtn.setTypeface(App.FONT_BOLD);
+    saveBtn.setGravity(Gravity.CENTER);
+    GradientDrawable sbBg = new GradientDrawable(); sbBg.setColor(WOOD); sbBg.setCornerRadius(dp(16));
+    saveBtn.setClickable(true); saveBtn.setBackground(rippleRounded(sbBg, 16));
+    saveBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+      Dial.customBody = selBody[0];
+      Dial.customHandle = selHandle[0];
+      kettleColorIdx = Dial.CUSTOM_IDX;
+      getSharedPreferences("settings", 0).edit()
+        .putInt("customKettleBody", selBody[0])
+        .putInt("customKettleHandle", selHandle[0])
+        .putInt("kettleColorIdx", Dial.CUSTOM_IDX)
+        .apply();
+      if (dial != null) dial.invalidate();
+      render();
+      d.dismiss();
+    }});
+    LinearLayout.LayoutParams btnLp = new LinearLayout.LayoutParams(-1, dp(50));
+    btnLp.setMargins(0, dp(12), 0, 0);
+    box.addView(saveBtn, btnLp);
+
+    showSheet(d);
+  }
+
+  void showCrashLogSheet() {
+    final String rep = getSharedPreferences("crash", 0).getString("report", null);
+    if (rep == null) { setNote("No crash log saved"); return; }
+    LinearLayout box = new LinearLayout(this);
+    box.setOrientation(1);
+    box.setPadding(dp(20), dp(14), dp(20), dp(20));
+    TextView title = new TextView(this);
+    title.setText("Last crash log"); title.setTextSize(19); title.setTextColor(FG); title.setTypeface(App.FONT_BOLD);
+    box.addView(title, -1, -2);
+    ScrollView sv = new ScrollView(this);
+    TextView tv = new TextView(this);
+    tv.setText(rep); tv.setTextSize(11); tv.setTextColor(DIM); tv.setTextIsSelectable(true);
+    tv.setPadding(0, dp(10), 0, dp(10));
+    sv.addView(tv, new FrameLayout.LayoutParams(-1, -2));
+    int maxH = Math.round(getResources().getDisplayMetrics().heightPixels * 0.45f);
+    box.addView(sv, new LinearLayout.LayoutParams(-1, maxH));
+    final Dialog d = bottomSheet(box);
+    LinearLayout actions = new LinearLayout(this); actions.setOrientation(0);
+    TextView clr = new TextView(this);
+    clr.setText("Clear"); clr.setTextSize(15); clr.setTextColor(CANC_FG); clr.setTypeface(App.FONT_BOLD);
+    clr.setGravity(Gravity.CENTER);
+    GradientDrawable cBg = new GradientDrawable(); cBg.setColor(CANC_BG); cBg.setCornerRadius(dp(14));
+    clr.setClickable(true); clr.setBackground(rippleRounded(cBg, 14));
+    clr.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+      getSharedPreferences("crash", 0).edit().clear().apply();
+      render();
+      d.dismiss();
+      setNote("Crash log cleared");
+    }});
+    LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(0, dp(48), 1);
+    cLp.setMargins(0, 0, dp(6), 0);
+    actions.addView(clr, cLp);
+    TextView copy = new TextView(this);
+    copy.setText("Copy log"); copy.setTextSize(15); copy.setTextColor(BTN_FG); copy.setTypeface(App.FONT_BOLD);
+    copy.setGravity(Gravity.CENTER);
+    GradientDrawable cpBg = new GradientDrawable(); cpBg.setColor(WOOD); cpBg.setCornerRadius(dp(14));
+    copy.setClickable(true); copy.setBackground(rippleRounded(cpBg, 14));
+    copy.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+      android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+      if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("Stagg EKG Remote crash log", rep));
+      setNote("Crash log copied");
+      d.dismiss();
+    }});
+    LinearLayout.LayoutParams cpLp = new LinearLayout.LayoutParams(0, dp(48), 2);
+    cpLp.setMargins(dp(6), 0, 0, 0);
+    actions.addView(copy, cpLp);
+    LinearLayout.LayoutParams aLp = new LinearLayout.LayoutParams(-1, -2);
+    aLp.setMargins(0, dp(10), 0, 0);
+    box.addView(actions, aLp);
     showSheet(d);
   }
 
@@ -1711,6 +2012,39 @@ public class MainActivity extends Activity {
     final TextView readout = text(box, fmt(val[0]), 46, FG);
     readout.setTypeface(App.FONT_BOLD);
     readout.setPadding(0, dp(8), 0, dp(2));
+    final TextView sheetNote = new TextView(this);
+    sheetNote.setTextSize(13); sheetNote.setTextColor(FG); sheetNote.setGravity(Gravity.CENTER);
+    sheetNote.setPadding(dp(16), dp(10), dp(16), dp(10));
+    GradientDrawable snBg = new GradientDrawable();
+    snBg.setColor(CARD); snBg.setCornerRadius(dp(18)); snBg.setStroke(dp(1), LINE);
+    sheetNote.setBackground(snBg);
+    sheetNote.setElevation(dp(6));
+    sheetNote.setVisibility(View.GONE);
+    sheetNote.setAlpha(0f);
+
+    readout.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+      if (!kettleColorUnlocked() || monoTemp) { customEggTaps = 0; return; }
+      long now = android.os.SystemClock.uptimeMillis();
+      if (now - lastCustomEggTap > 3000) customEggTaps = 0;
+      lastCustomEggTap = now;
+      customEggTaps++;
+      if (customEggTaps == 20) {
+        customEggTaps = 0;
+        boolean was = customKettleUnlocked();
+        getSharedPreferences("settings", 0).edit().putBoolean("customKettleUnlocked", true).apply();
+        String msg = was ? "Fellow Designer already unlocked!" : "Easter egg unlocked: Fellow Designer";
+        sheetNote.setText(msg);
+        sheetNote.setVisibility(View.VISIBLE);
+        sheetNote.animate().cancel();
+        sheetNote.animate().alpha(1f).setDuration(180).start();
+        ui.postDelayed(new Runnable() { public void run() {
+          sheetNote.animate().alpha(0f).setDuration(250).withEndAction(new Runnable() { public void run() {
+            sheetNote.setVisibility(View.GONE);
+          }}).start();
+        }}, 3200);
+        render();
+      }
+    }});
 
     final TextView hint = text(box, "Slide or tap − / + to adjust", 12, DIM);
     hint.setPadding(0, 0, 0, dp(10));
@@ -1820,6 +2154,10 @@ public class MainActivity extends Activity {
         d.dismiss(); store(pl); edit(pl.size() - 1);
       }});
     }
+        LinearLayout.LayoutParams snLp = new LinearLayout.LayoutParams(-2, -2);
+    snLp.gravity = Gravity.CENTER_HORIZONTAL;
+    snLp.setMargins(0, dp(10), 0, 0);
+    box.addView(sheetNote, snLp);
     showSheet(d);
   }
 
@@ -2469,9 +2807,16 @@ public class MainActivity extends Activity {
     super.onCreate(s);
     pickReadyPun();
     monoTemp = getSharedPreferences("settings", 0).getBoolean("monoTemp", false);
-    kettleColorIdx = kettleColorUnlocked()
-      ? Math.max(0, Math.min(Dial.KETTLE_COLOR_NAMES.length - 1, getSharedPreferences("settings", 0).getInt("kettleColorIdx", 0)))
-      : 0;
+    SharedPreferences _sp = getSharedPreferences("settings", 0);
+    Dial.customBody = _sp.getInt("customKettleBody", 0xFF4E5D47);
+    Dial.customHandle = _sp.getInt("customKettleHandle", 0xFFB89B62);
+    if (kettleColorUnlocked()) {
+      int _ci = _sp.getInt("kettleColorIdx", 0);
+      if (_ci == Dial.CUSTOM_IDX && customKettleUnlocked()) kettleColorIdx = Dial.CUSTOM_IDX;
+      else kettleColorIdx = Math.max(0, Math.min(Dial.KETTLE_COLOR_NAMES.length - 1, _ci));
+    } else {
+      kettleColorIdx = 0;
+    }
     bleFallback = getSharedPreferences("settings", 0).getBoolean("bleFallback", false);
     bleOnly = getSharedPreferences("settings", 0).getBoolean("bleOnly", false);
     applyTheme();
@@ -2487,8 +2832,7 @@ public class MainActivity extends Activity {
         setTaskDescription(new android.app.ActivityManager.TaskDescription("Stagg EKG Remote", bmp, BG));
       }
     } catch (Exception ignored) {}
-    String report = getSharedPreferences("crash", 0).getString("report", null);
-    if (report != null) { crashScreen(report, s); return; }
+    // Crash reports are saved silently and surfaced inside Settings only if present.
     safe = getIntent().getBooleanExtra("safe", false);
     getIntent().removeExtra("safe");
     if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
@@ -2747,7 +3091,7 @@ public class MainActivity extends Activity {
     stTitle.setText("Settings"); stTitle.setTextSize(22); stTitle.setTextColor(FG); stTitle.setTypeface(App.FONT_BOLD);
     stTop.addView(stTitle, new LinearLayout.LayoutParams(0, -2, 1));
     verLbl = new TextView(this);
-    verLbl.setText("v0.4.18"); verLbl.setTextSize(12); verLbl.setTextColor(DIM);
+    verLbl.setText("v0.4.22"); verLbl.setTextSize(12); verLbl.setTextColor(DIM);
     verLbl.setPadding(dp(8), dp(6), dp(2), dp(6));
     verLbl.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
       long now = android.os.SystemClock.uptimeMillis();
@@ -3200,6 +3544,29 @@ public class MainActivity extends Activity {
       setNote(bleOnly ? "BLE only mode enabled \u00b7 tap Connect to scan" : "BLE only mode disabled");
     }});
     expCard.addView(bleOnlyRow, new LinearLayout.LayoutParams(-1, -2));
+
+    crashLogDiv = new View(this); crashLogDiv.setBackgroundColor(LINE);
+    LinearLayout.LayoutParams cldLp = new LinearLayout.LayoutParams(-1, dp(1));
+    cldLp.setMargins(0, dp(12), 0, dp(12));
+    expCard.addView(crashLogDiv, cldLp);
+
+    crashLogRow = new LinearLayout(this);
+    crashLogRow.setOrientation(0); crashLogRow.setGravity(Gravity.CENTER_VERTICAL);
+    LinearLayout clCol = new LinearLayout(this); clCol.setOrientation(1);
+    TextView clLbl = new TextView(this);
+    clLbl.setText("Last crash log"); clLbl.setTextSize(15); clLbl.setTextColor(FG);
+    clCol.addView(clLbl, -2, -2);
+    TextView clSub = new TextView(this);
+    clSub.setText("Tap to view, copy, or clear"); clSub.setTextSize(12); clSub.setTextColor(DIM);
+    clCol.addView(clSub, -2, -2);
+    crashLogRow.addView(clCol, new LinearLayout.LayoutParams(0, -2, 1));
+    TextView clAct = new TextView(this);
+    clAct.setText("View"); clAct.setTextSize(13); clAct.setTextColor(WOOD); clAct.setTypeface(App.FONT_BOLD);
+    crashLogRow.addView(clAct, -2, -2);
+    crashLogRow.setClickable(true);
+    crashLogRow.setBackground(rippleRounded(new android.graphics.drawable.ColorDrawable(0x00000000), 10));
+    crashLogRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showCrashLogSheet(); }});
+    expCard.addView(crashLogRow, new LinearLayout.LayoutParams(-1, -2));
 
 
 

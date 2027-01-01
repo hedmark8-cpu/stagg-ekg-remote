@@ -21,7 +21,7 @@ public class App extends Application {
     final Thread.UncaughtExceptionHandler system = Thread.getDefaultUncaughtExceptionHandler();
     Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
       public void uncaughtException(Thread t, Throwable e) {
-        String report = "Version 0.4.18, Android " + Build.VERSION.RELEASE + ", " + Build.MODEL + ", thread " + t.getName() + "\n\n" + Log.getStackTraceString(e);
+        String report = "Version 0.4.22, Android " + Build.VERSION.RELEASE + ", " + Build.MODEL + ", thread " + t.getName() + "\n\n" + Log.getStackTraceString(e);
         getSharedPreferences("crash", 0).edit().putString("report", report).commit();
         system.uncaughtException(t, e);
       }
