@@ -27,7 +27,7 @@ public class Chip extends View {
     super(c);
     this.name = name; this.temp = temp; this.holdTag = holdTag == null ? "" : holdTag;
     dp = getResources().getDisplayMetrics().density;
-    int radPx = Math.round(16 * dp);
+    int radPx = Math.round(16 * dp * MainActivity.uiScale);
     GradientDrawable d = new GradientDrawable();
     d.setColor(bg);
     d.setCornerRadius(radPx);
@@ -46,7 +46,8 @@ public class Chip extends View {
   boolean isRtl() { return getLayoutDirection() == LAYOUT_DIRECTION_RTL; }
   boolean inPlayZone(float x) {
     if (playListener == null) return false;
-    return isRtl() ? (x <= 48 * dp) : (x >= getWidth() - 48 * dp);
+    float pz = 48f * dp * MainActivity.uiScale;
+    return isRtl() ? (x <= pz) : (x >= getWidth() - pz);
   }
 
   @Override public boolean onTouchEvent(MotionEvent e) {
@@ -84,14 +85,15 @@ public class Chip extends View {
     boolean rtl = isRtl();
     boolean named = name.length() > 0;
     boolean hasPlay = playListener != null;
-    float padStart = 14 * dp;
-    float padEnd = hasPlay ? 48 * dp : 12 * dp;
+    float sc = MainActivity.uiScale;
+    float padStart = 14f * dp * sc;
+    float padEnd = (hasPlay ? 48f : 12f) * dp * sc;
     float clipL = rtl ? padEnd : padStart;
     float clipR = rtl ? (getWidth() - padStart) : (getWidth() - padEnd);
-    float room = Math.max(10 * dp, clipR - clipL);
+    float room = Math.max(10f * dp * sc, clipR - clipL);
 
     p.setColor(MainActivity.FG);
-    p.setTextSize((named ? 15f : 16f) * dp * MainActivity.textScale);
+    p.setTextSize((named ? 15f : 16f) * dp * MainActivity.textScale * sc);
     p.setTypeface(named ? App.FONT_MED : App.FONT_BOLD);
     p.setTextAlign(rtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
     String top = named ? name : temp;
@@ -119,7 +121,7 @@ public class Chip extends View {
       c.clipRect(clipL, 0, clipR, getHeight());
       p.setColor(MainActivity.DIM);
       p.setTypeface(App.FONT_BOLD);
-      p.setTextSize(12.5f * dp * MainActivity.textScale);
+      p.setTextSize(12.5f * dp * MainActivity.textScale * sc);
       if (rtl) {
         String sub = hasHold ? (holdTag + " \u00b7 \u2066" + temp + "\u2069") : ("\u2066" + temp + "\u2069");
         c.drawText(sub, clipR, getHeight() * 0.77f, p);
@@ -128,7 +130,7 @@ public class Chip extends View {
         c.drawText(temp, clipL, getHeight() * 0.77f, p);
         if (hasHold) {
           p.setTypeface(App.FONT_REG);
-          p.setTextSize(11.5f * dp * MainActivity.textScale);
+          p.setTextSize(11.5f * dp * MainActivity.textScale * sc);
           c.drawText(" \u00b7 " + holdTag, clipL + tw, getHeight() * 0.77f, p);
         }
       }
@@ -138,21 +140,21 @@ public class Chip extends View {
       c.clipRect(clipL, 0, clipR, getHeight());
       p.setColor(MainActivity.DIM);
       p.setTypeface(App.FONT_REG);
-      p.setTextSize(11.5f * dp * MainActivity.textScale);
+      p.setTextSize(11.5f * dp * MainActivity.textScale * sc);
       c.drawText(holdTag, anchorX, getHeight() * 0.78f, p);
       c.restore();
     }
     p.setTextAlign(Paint.Align.LEFT);
 
     if (hasPlay) {
-      float cx = rtl ? (24 * dp) : (getWidth() - 24 * dp);
+      float cx = rtl ? (24f * dp * sc) : (getWidth() - 24f * dp * sc);
       float cy = getHeight() / 2f;
-      float rad = 14.5f * dp;
+      float rad = 14.5f * dp * sc;
       p.setStyle(Paint.Style.FILL);
       p.setColor(MainActivity.KEY);
       c.drawCircle(cx, cy, rad, p);
       p.setColor(MainActivity.WOOD);
-      float ts = 5.2f * dp;
+      float ts = 5.2f * dp * sc;
       tri.reset();
       tri.moveTo(cx - ts * 0.65f, cy - ts);
       tri.lineTo(cx + ts * 1.1f, cy);

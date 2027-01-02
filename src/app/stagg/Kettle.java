@@ -228,7 +228,7 @@ public class Kettle {
     if (legacy) { readHold(); return; }
     String page = new String(http("/", null), "UTF-8").replaceAll("<[^>]+>", " ");
     Matcher m = Pattern.compile("Current version:\\s*(\\d+)\\.(\\d+)\\.(\\d+)").matcher(page);
-    if (!m.find()) throw new IOException("This doesn't look like a Stagg EKG Pro");
+    if (!m.find()) throw new IOException("This doesn't look like an EKG Pro kettle");
     firmware = m.group(1) + "." + m.group(2) + "." + m.group(3);
     int v = Integer.parseInt(m.group(1)) * 1000000 + Integer.parseInt(m.group(2)) * 1000 + Integer.parseInt(m.group(3));
     if (v < 1002026) throw new IOException("Update the kettle firmware to 1.2.26 or newer");

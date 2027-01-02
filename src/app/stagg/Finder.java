@@ -77,7 +77,7 @@ public class Finder {
 
     // Newer Pro firmware (1.2.26+) fingerprint
     String root = fetch(ip, "/", httpTimeoutMs);
-    if (root != null && (root.contains("Current version:") || root.contains("Stagg"))) {
+    if (root != null && (root.contains("Current version:") || (root.contains("Stagg") || root.contains("Corvo")))) {
       return "Pro";
     }
 

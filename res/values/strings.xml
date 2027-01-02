@@ -97,7 +97,7 @@
   <string name="set_mono">Monochrome Temperature Bar</string>
   <string name="set_mono_sub">Use accent colour instead of gradient</string>
   <string name="set_kettle_colour">Kettle Colour</string>
-  <string name="set_kettle_colour_sub">Pick a Fellow Stagg EKG finish</string>
+  <string name="set_kettle_colour_sub">Pick a %1$s finish</string>
   <string name="set_gradient">Background Gradient</string>
   <string name="set_bubbles">Bubbles</string>
   <string name="set_wisps">Steam Wisps</string>
@@ -113,7 +113,7 @@
   <string name="bub_vortex">Vortex</string>
   <string name="bub_geyser">Geyser</string>
   <string name="bub_orbit">Orbit</string>
-  <string name="bub_ripple">Ripple</string>
+  <string name="bub_ripple">Bloom</string>
   <string name="wisp_classic">Classic</string>
   <string name="wisp_plume">Plume</string>
   <string name="wisp_billow">Billow</string>
@@ -152,14 +152,14 @@
   <string name="dbg_preview_boil">Preview Boil Animation</string>
   <string name="dbg_preview_boil_sub">Simulate heating on dial (bubbles &amp; wisps)</string>
   <string name="dbg_sim_boil">Simulate Full Boil</string>
-  <string name="dbg_sim_boil_sub">Real Stagg PID curve (6m 49s at 1\u00d7)</string>
+  <string name="dbg_sim_boil_sub">Real EKG PID curve (6m 49s at 1\u00d7)</string>
   <string name="dbg_sim_speed">Sim Speed</string>
   <string name="dbg_water_temp">Debug Water Temp</string>
   <string name="dbg_lang">Language (Debug)</string>
   <string name="dbg_lang_sys">System</string>
   <string name="dbg_lock">Lock Debug Controls</string>
   <string name="des_matches_theme">Matches Designer theme</string>
-  <string name="des_fellow_sub">Fellow-inspired matte bodies &amp; natural accents</string>
+  <string name="des_fellow_sub">Matte ceramic bodies &amp; natural wood accents</string>
   <string name="des_body">BODY</string>
   <string name="des_handle">HANDLE &amp; LID PULL</string>
   <string name="des_apply_finish">Apply Finish</string>
@@ -281,12 +281,12 @@
   <string name="notif_stop">Stop</string>
   <string name="notif_kettle_alert">Kettle alert</string>
   <string name="set_language">Language</string>
-  <string name="setup_welcome_sub">Precision control for your Fellow Stagg EKG kettle</string>
+  <string name="setup_welcome_sub">Precision control for your EKG kettle</string>
   <string name="setup_choose_lang">Choose your language</string>
   <string name="setup_prefs_title">Your preferences</string>
   <string name="setup_prefs_sub">You can change these anytime in Settings</string>
   <string name="setup_find_title">Find your kettle</string>
-  <string name="setup_find_sub">Make sure your Stagg EKG Pro is on the same Wi-Fi network as your phone.</string>
+  <string name="setup_find_sub">Make sure your EKG Pro kettle is on the same Wi-Fi network as your phone.</string>
   <string name="setup_continue">Continue</string>
   <string name="setup_back">Back</string>
   <string name="setup_skip">Skip for now</string>
@@ -474,4 +474,8 @@
   <string name="msg_unlock_c1">Caffeinated hex! Unlocked: %1$s</string>
   <string name="msg_unlock_c2">Classic CSS taste. Unlocked: %1$s</string>
   <string name="msg_unlock_c3">Pure industrial design. Unlocked: %1$s</string>
+  <string name="set_kettle_model">Kettle model</string>
+  <string name="set_kettle_model_sub">Switch silhouette between Stagg and Corvo</string>
+  <string name="model_stagg">Stagg EKG</string>
+  <string name="model_corvo">Corvo EKG</string>
 </resources>

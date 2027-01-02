@@ -233,7 +233,10 @@ public class Watch extends Service {
       NotificationManager.class.getMethod("createNotificationChannel", c).invoke(manager(), ch);
       Notification.Builder.class.getMethod("setChannelId", String.class).invoke(b, channel);
     } catch (Exception e) { throw new RuntimeException(e); }
-    b.setSmallIcon(getResources().getIdentifier("stat", "drawable", getPackageName()))
+    boolean corvoIcon = getSharedPreferences("settings", 0).getInt("kettleModel", 0) == 1;
+    int statId = getResources().getIdentifier(corvoIcon ? "stat_corvo" : "stat", "drawable", getPackageName());
+    if (statId == 0) statId = getResources().getIdentifier("stat", "drawable", getPackageName());
+    b.setSmallIcon(statId)
      .setContentTitle(title)
      .setOngoing(ongoing).setAutoCancel(!ongoing).setOnlyAlertOnce(ongoing)
      .setContentIntent(PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));

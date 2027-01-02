@@ -164,7 +164,7 @@ public class KettleBle {
     public void run() {
       if (scanning) {
         stopScan();
-        if (!connected) report("No Stagg kettle found over BLE");
+        if (!connected) report("No EKG kettle found over BLE");
       }
     }
   };

@@ -72,7 +72,133 @@ public class MainActivity extends Activity {
   static int designerBg = 0xFF4E5D47, designerAccent = 0xFFB89B62;
   static boolean isDesignerActive = false;
   static int designerGradient = 0; // 0 Solid, 1 Linear, 2 Radial (Designer only)
+  @Override public SharedPreferences getPreferences(int mode) {
+    return getSharedPreferences("MainActivity", mode);
+  }
   static boolean hapticsEnabled = false;
+  static float uiScale = 1f;
+  static int kettleModel = 0; // 0 = Stagg EKG, 1 = Corvo EKG
+  static boolean isCorvo() { return kettleModel == 1; }
+  int kettleRes(String part) {
+    String prefix = isCorvo() ? "corvo" : "kettle";
+    String name = (part == null || part.length() == 0) ? prefix : (prefix + "_" + part);
+    int id = getResources().getIdentifier(name, "drawable", getPackageName());
+    if (id == 0 && isCorvo()) {
+      String fb = (part == null || part.length() == 0) ? "kettle" : ("kettle_" + part);
+      id = getResources().getIdentifier(fb, "drawable", getPackageName());
+    }
+    return id;
+  }
+  int sdp(float v) { return dp(v * uiScale); }
+  android.hardware.SensorManager tiltMgr;
+  android.hardware.SensorEventListener tiltListener;
+  boolean tiltRegistered, pendingIconSync;
+  TextView kcSubRef, prepTitleRef;
+  String prepareHeaderTitle() {
+    return "\u2066" + (isCorvo() ? "Corvo EKG Remote" : "Stagg EKG Remote") + "\u2069";
+  }
+  String kettleColourSub() {
+    String raw = tr(R.string.set_kettle_colour_sub);
+    String model = isCorvo() ? tr(R.string.model_corvo) : tr(R.string.model_stagg);
+    if (raw.contains("%1$s") || raw.contains("%s")) return String.format(raw, model);
+    return raw.replace("Fellow Stagg EKG", model).replace("Stagg EKG", model);
+  }
+  void updateTaskDesc() {
+    try {
+      String icName = isCorvo() ? "ic_corvo" : "ic";
+      int icId = getResources().getIdentifier(icName, "mipmap", getPackageName());
+      if (icId == 0) icId = getResources().getIdentifier("ic", "mipmap", getPackageName());
+      android.graphics.drawable.Drawable idr = icId != 0 ? getResources().getDrawable(icId, null) : null;
+      if (idr != null) {
+        int sz = 192;
+        android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(sz, sz, android.graphics.Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas cv = new android.graphics.Canvas(bmp);
+        idr.setBounds(0, 0, sz, sz);
+        idr.draw(cv);
+        setTaskDescription(new android.app.ActivityManager.TaskDescription("EKG Kettle Remote", bmp, BG));
+      }
+    } catch (Exception ignored) {}
+  }
+  void syncLauncherIcon(boolean corvo) {
+    try {
+      android.content.pm.PackageManager pm = getPackageManager();
+      android.content.ComponentName staggCn = new android.content.ComponentName(this, "app.stagg.LauncherStagg");
+      android.content.ComponentName corvoCn = new android.content.ComponentName(this, "app.stagg.LauncherCorvo");
+      android.content.ComponentName enableCn = corvo ? corvoCn : staggCn;
+      android.content.ComponentName disableCn = corvo ? staggCn : corvoCn;
+      int curEn = pm.getComponentEnabledSetting(enableCn);
+      int curDis = pm.getComponentEnabledSetting(disableCn);
+      boolean alreadyGood = (curEn == android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+        || (!corvo && curEn == android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DEFAULT))
+        && curDis == android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
+      if (alreadyGood) return;
+      pm.setComponentEnabledSetting(enableCn, android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+        android.content.pm.PackageManager.DONT_KILL_APP);
+      pm.setComponentEnabledSetting(disableCn, android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+        android.content.pm.PackageManager.DONT_KILL_APP);
+    } catch (Throwable ignored) {}
+  }
+  void syncTiltSensor() {
+    boolean want = visible && Dial.wispStyle == 4;
+    if (want == tiltRegistered) return;
+    try {
+      if (tiltMgr == null) tiltMgr = (android.hardware.SensorManager) getSystemService(SENSOR_SERVICE);
+      if (tiltMgr == null) return;
+      if (want) {
+        android.hardware.Sensor grav = tiltMgr.getDefaultSensor(android.hardware.Sensor.TYPE_GRAVITY);
+        if (grav == null) grav = tiltMgr.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER);
+        android.hardware.Sensor gyro = tiltMgr.getDefaultSensor(android.hardware.Sensor.TYPE_GYROSCOPE);
+        if (grav == null && gyro == null) return;
+        if (tiltListener == null) {
+          tiltListener = new android.hardware.SensorEventListener() {
+            public void onSensorChanged(android.hardware.SensorEvent e) {
+              if (e == null || e.values == null || e.values.length < 2) return;
+              int tp = e.sensor.getType();
+              if (tp == android.hardware.Sensor.TYPE_GYROSCOPE) {
+                float wx = e.values[0], wy = e.values[1], wz = e.values.length > 2 ? e.values[2] : 0f;
+                float spd = (float) Math.sqrt(wx * wx + wy * wy + wz * wz);
+                if (spd > 0.14f) {
+                  if (Dial.tiltEnergy < 0.20f) {
+                    Dial.shimmerRand = 0.65f + (float) Math.random() * 0.35f;
+                  }
+                  Dial.tiltEnergy = Math.min(1f, Math.max(Dial.tiltEnergy, Math.min(1f, (spd - 0.14f) * 0.50f)));
+                  Dial.tiltX = Math.max(-1.6f, Math.min(1.6f, Dial.tiltX + wy * 0.045f));
+                  Dial.tiltY = Math.max(-1.6f, Math.min(1.6f, Dial.tiltY + wx * 0.045f));
+                }
+              } else {
+                float tx = Math.max(-1.2f, Math.min(1.2f, -e.values[0] / 7.5f));
+                float ty = Math.max(-1.2f, Math.min(1.2f, (e.values[1] - 4.5f) / 7.5f));
+                Dial.tiltX += (tx - Dial.tiltX) * 0.24f;
+                Dial.tiltY += (ty - Dial.tiltY) * 0.24f;
+              }
+            }
+            public void onAccuracyChanged(android.hardware.Sensor sensor, int accuracy) {}
+          };
+        }
+        if (grav != null) tiltMgr.registerListener(tiltListener, grav, android.hardware.SensorManager.SENSOR_DELAY_GAME);
+        if (gyro != null) tiltMgr.registerListener(tiltListener, gyro, android.hardware.SensorManager.SENSOR_DELAY_GAME);
+        tiltRegistered = true;
+      } else {
+        if (tiltListener != null) tiltMgr.unregisterListener(tiltListener);
+        tiltRegistered = false;
+        Dial.tiltX = 0f; Dial.tiltY = 0f; Dial.tiltEnergy = 0f;
+      }
+    } catch (Throwable ignored) {}
+  }
+  void bumpTriToggleGroup(final View g) {
+    if (g == null) return;
+    g.animate().cancel();
+    g.setScaleX(1f); g.setScaleY(1f); g.setTranslationY(0f);
+    g.animate().scaleX(1.035f).scaleY(1.035f).translationY(-dp(3)).setDuration(130)
+      .setInterpolator(new android.view.animation.DecelerateInterpolator())
+      .withEndAction(new Runnable() { public void run() {
+        g.animate().scaleX(1f).scaleY(1f).translationY(0f).setDuration(240)
+          .setInterpolator(new android.view.animation.OvershootInterpolator(2.2f)).start();
+      }}).start();
+    if (hapticsEnabled) {
+      Dial.haptic(MainActivity.this, g, 2); // crisp double-click pulse
+    }
+  }
   static boolean debugPreviewBoil = false;
   static boolean debugSimBoil = false;
   static boolean debugSimConn = false;
@@ -324,13 +450,13 @@ public class MainActivity extends Activity {
       if (step == 0) {
         // STEP 1: Welcome + Language
         ImageView kIc = new ImageView(MainActivity.this);
-        int kid = getResources().getIdentifier("kettle", "drawable", getPackageName());
+        int kid = kettleRes("");
         if (kid != 0) { kIc.setImageResource(kid); kIc.setColorFilter(FG); }
         LinearLayout.LayoutParams kLp = new LinearLayout.LayoutParams(dp(56), dp(56));
         kLp.gravity = Gravity.CENTER_HORIZONTAL; kLp.setMargins(0, dp(12), 0, dp(14));
         page.addView(kIc, kLp);
 
-        TextView t = text(page, "Stagg EKG Remote", 24, FG);
+        TextView t = text(page, "EKG Kettle Remote", 24, FG);
         t.setTypeface(App.FONT_BOLD); t.setTextDirection(View.TEXT_DIRECTION_LTR);
         TextView sub = text(page, tr(R.string.setup_welcome_sub), 14, DIM);
         sub.setPadding(0, dp(6), 0, dp(22));
@@ -1861,7 +1987,7 @@ public class MainActivity extends Activity {
       final int ph = parseHold(list.get(at)[3]);
       String hTag = ph < 0 ? "" : (ph == 0 ? tr(R.string.preset_hold_off) : tr(R.string.preset_hold_min, ph));
       Chip b = new Chip(this, displayPresetName(list.get(at)[1]), fmt(c), hTag, CARD);
-      int chipH = Math.round(usableHeightPx() / getResources().getDisplayMetrics().density) >= 820 ? 60 : 56;
+      int chipH = Math.round((Math.round(usableHeightPx() / getResources().getDisplayMetrics().density) >= 820 ? 58f : 56f) * uiScale);
       LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, dp(chipH), 1);
       l.setMargins(kIdx % 2 == 0 ? 0 : dp(4), dp(4), kIdx % 2 == 1 ? 0 : dp(4), dp(4));
       r.addView(b, l);
@@ -1874,7 +2000,7 @@ public class MainActivity extends Activity {
       b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { edit(at); return true; } });
     }
     if (favIdx.size() % 2 == 1 && r != null) {
-      int chipH = Math.round(usableHeightPx() / getResources().getDisplayMetrics().density) >= 820 ? 60 : 56;
+      int chipH = Math.round((Math.round(usableHeightPx() / getResources().getDisplayMetrics().density) >= 820 ? 58f : 56f) * uiScale);
       LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(0, dp(chipH), 1);
       sp.setMargins(dp(4), dp(4), 0, dp(4));
       r.addView(new View(this), sp);
@@ -2417,9 +2543,9 @@ public class MainActivity extends Activity {
     sv.addView(list, new FrameLayout.LayoutParams(-1, -2));
 
     final Dialog d = bottomSheet(box);
-    final int kbId = getResources().getIdentifier("kettle_body", "drawable", getPackageName());
-    final int kaId = getResources().getIdentifier("kettle_accent", "drawable", getPackageName());
-    final int koId = getResources().getIdentifier("kettle_outline", "drawable", getPackageName());
+    final int kbId = kettleRes("body");
+    final int kaId = kettleRes("accent");
+    final int koId = kettleRes("outline");
     final int bgLum = (int) (0.299 * ((BG >> 16) & 255) + 0.587 * ((BG >> 8) & 255) + 0.114 * (BG & 255));
 
     for (int i = 0; i < Dial.KETTLE_COLOR_NAMES.length; i++) {
@@ -2604,12 +2730,12 @@ public class MainActivity extends Activity {
       LinearLayout col = new LinearLayout(this); col.setOrientation(1);
       TextView nm = new TextView(this);
       String customLbl = Dial.customKettleLabel();
-      nm.setText(sel ? customLbl : "Fellow Designer"); nm.setTextSize(15);
+      nm.setText(sel ? customLbl : "Kettle Designer"); nm.setTextSize(15);
       nm.setTextColor(sel ? WOOD : FG);
       nm.setTypeface(sel ? App.FONT_BOLD : App.FONT_REG);
       col.addView(nm, -2, -2);
       TextView sb = new TextView(this);
-      sb.setText(sel ? "Fellow Designer" : tr(R.string.des_fellow_palette_sub)); sb.setTextSize(12); sb.setTextColor(DIM);
+      sb.setText(sel ? "Kettle Designer" : tr(R.string.des_fellow_palette_sub)); sb.setTextSize(12); sb.setTextColor(DIM);
       col.addView(sb, -2, -2);
       row.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
 
@@ -2639,7 +2765,7 @@ public class MainActivity extends Activity {
     LinearLayout box = new LinearLayout(this);
     box.setOrientation(1);
     TextView title = new TextView(this);
-    title.setText("Fellow Designer");
+    title.setText("Kettle Designer");
     title.setTextSize(20); title.setTextColor(FG); title.setTypeface(App.FONT_BOLD);
     box.addView(title, -1, -2);
 
@@ -2650,9 +2776,9 @@ public class MainActivity extends Activity {
     slp.setMargins(0, dp(2), 0, dp(10));
     box.addView(sub, slp);
 
-    final int kbId = getResources().getIdentifier("kettle_body", "drawable", getPackageName());
-    final int kaId = getResources().getIdentifier("kettle_accent", "drawable", getPackageName());
-    final int koId = getResources().getIdentifier("kettle_outline", "drawable", getPackageName());
+    final int kbId = kettleRes("body");
+    final int kaId = kettleRes("accent");
+    final int koId = kettleRes("outline");
 
     final FrameLayout preview = new FrameLayout(this);
     GradientDrawable pvBg = new GradientDrawable();
@@ -2947,9 +3073,9 @@ public class MainActivity extends Activity {
     slp.setMargins(0, dp(2), 0, dp(10));
     box.addView(sub, slp);
 
-    final int kbId = getResources().getIdentifier("kettle_body", "drawable", getPackageName());
-    final int kaId = getResources().getIdentifier("kettle_accent", "drawable", getPackageName());
-    final int koId = getResources().getIdentifier("kettle_outline", "drawable", getPackageName());
+    final int kbId = kettleRes("body");
+    final int kaId = kettleRes("accent");
+    final int koId = kettleRes("outline");
 
     final FrameLayout preview = new FrameLayout(this);
     GradientDrawable pvBg = new GradientDrawable();
@@ -3432,7 +3558,7 @@ public class MainActivity extends Activity {
     pvBar.setOrientation(0); pvBar.setGravity(Gravity.CENTER_VERTICAL);
     pvBar.setPadding(dp(14), dp(12), dp(14), dp(12));
     final TextView pvTitle = new TextView(this);
-    pvTitle.setText("Stagg EKG Remote"); pvTitle.setTextSize(14); pvTitle.setTypeface(App.FONT_BOLD);
+    pvTitle.setText("EKG Kettle Remote"); pvTitle.setTextSize(14); pvTitle.setTypeface(App.FONT_BOLD);
     pvBar.addView(pvTitle, new LinearLayout.LayoutParams(0, -2, 1));
     final TextView pvPill = new TextView(this);
     pvPill.setText("93\u00b0C"); pvPill.setTextSize(12.5f); pvPill.setTypeface(App.FONT_BOLD);
@@ -3668,7 +3794,7 @@ public class MainActivity extends Activity {
     copy.setClickable(true); copy.setBackground(rippleRounded(cpBg, 14));
     copy.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hapticTick(v);
       android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-      if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("Stagg EKG Remote crash log", rep));
+      if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("EKG Kettle Remote crash log", rep));
       setNote(tr(R.string.msg_crash_copied));
       d.dismiss();
     }});
@@ -3853,7 +3979,7 @@ public class MainActivity extends Activity {
         tc2 = 0;
         boolean was = optC();
         getSharedPreferences("settings", 0).edit().putBoolean("opt_c", true).apply();
-        String msg = was ? tr(R.string.msg_already_unlocked, "Fellow Designer") : tr(R.string.msg_unlocked, "Fellow Designer");
+        String msg = was ? tr(R.string.msg_already_unlocked, "Kettle Designer") : tr(R.string.msg_unlocked, "Kettle Designer");
         sheetNote.setText(msg);
         sheetNote.setVisibility(View.VISIBLE);
         sheetNote.animate().cancel();
@@ -4654,6 +4780,7 @@ public class MainActivity extends Activity {
     App.setFontStyle(0);
     // Tactile Haptics is an Experimental feature available across all themes
     hapticsEnabled = _sp.getBoolean("hapticsEnabled", false);
+    kettleModel = Math.max(0, Math.min(1, _sp.getInt("kettleModel", 0)));
     Dial.hapticMode = hapticsEnabled ? 0 : 3;
     Dial.dialStyle = 0;
     designerGradient = optJ() ? Math.max(0, Math.min(5, _sp.getInt("designerGradient", 0))) : 0;
@@ -4671,18 +4798,7 @@ public class MainActivity extends Activity {
     bleFallback = getSharedPreferences("settings", 0).getBoolean("bleFallback", false);
     bleOnly = getSharedPreferences("settings", 0).getBoolean("bleOnly", false);
     applyTheme();
-    try {
-      int icId = getResources().getIdentifier("ic", "mipmap", getPackageName());
-      if (icId != 0) {
-        android.graphics.drawable.Drawable idr = getResources().getDrawable(icId, null);
-        int sz = 192;
-        android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(sz, sz, android.graphics.Bitmap.Config.ARGB_8888);
-        android.graphics.Canvas cv = new android.graphics.Canvas(bmp);
-        idr.setBounds(0, 0, sz, sz);
-        idr.draw(cv);
-        setTaskDescription(new android.app.ActivityManager.TaskDescription("Stagg EKG Remote", bmp, BG));
-      }
-    } catch (Exception ignored) {}
+    updateTaskDesc();
     // Crash reports are saved silently and surfaced inside Settings only if present.
     safe = getIntent().getBooleanExtra("safe", false);
     getIntent().removeExtra("safe");
@@ -4782,6 +4898,7 @@ public class MainActivity extends Activity {
     int usableH = usableHeightPx();
     float usableDp = usableH / getResources().getDisplayMetrics().density;
     float tight = Math.max(0f, Math.min(1f, (890f - usableDp) / 80f));
+    uiScale = 1f + 0.12f * Math.max(0f, Math.min(1f, (usableDp - 825f) / 85f));
     final LinearLayout root = new LinearLayout(this); root.setOrientation(1);
     root.setClipChildren(false); root.setClipToPadding(false);
     root.setPadding(dp(20), dp(14 - 2f * tight), dp(20), dp(12));
@@ -4799,7 +4916,8 @@ public class MainActivity extends Activity {
     final LinearLayout top = row(p);
     LinearLayout titles = new LinearLayout(this); titles.setOrientation(1);
     top.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
-    TextView prepTitle = text(titles, "\u2066Stagg EKG Remote\u2069", 22, FG);
+    TextView prepTitle = text(titles, prepareHeaderTitle(), 22, FG);
+    prepTitleRef = prepTitle;
     prepTitle.setGravity(Gravity.START); prepTitle.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); prepTitle.setTypeface(App.FONT_BOLD);
     prepTitle.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
       long now = android.os.SystemClock.uptimeMillis();
@@ -4866,7 +4984,7 @@ public class MainActivity extends Activity {
           tc2 = 0;
           boolean was = optC();
           getSharedPreferences("settings", 0).edit().putBoolean("opt_c", true).apply();
-          setNote(was ? tr(R.string.msg_already_unlocked, "Fellow Designer") : tr(R.string.msg_unlocked, "Fellow Designer"));
+          setNote(was ? tr(R.string.msg_already_unlocked, "Kettle Designer") : tr(R.string.msg_unlocked, "Kettle Designer"));
           render();
         }
       }
@@ -4880,14 +4998,19 @@ public class MainActivity extends Activity {
     };
 
     final LinearLayout pmRow = row(p); LinearLayout r = pmRow; r.setGravity(Gravity.CENTER); r.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-    ((LinearLayout.LayoutParams) r.getLayoutParams()).topMargin = -dp(12f * tight);
-    Button mBtn = button(r, "\u2212", CARD, step(-1)); round(mBtn, 54);
-    GradientDrawable mbBg = new GradientDrawable(); mbBg.setColor(CARD); mbBg.setCornerRadius(dp(27)); mbBg.setStroke(dp(1), LINE);
-    mBtn.setBackground(rippleRounded(mbBg, 27));
+    float tallFrac = Math.max(0f, Math.min(1f, (uiScale - 1f) / 0.12f));
+    ((LinearLayout.LayoutParams) r.getLayoutParams()).topMargin = -dp(12f * tight + 12f * tallFrac);
+    int pmDp = Math.round(54f * uiScale);
+    float pmRad = pmDp / 2f;
+    Button mBtn = button(r, "\u2212", CARD, step(-1)); round(mBtn, pmDp);
+    mBtn.setTextSize(22f * uiScale);
+    GradientDrawable mbBg = new GradientDrawable(); mbBg.setColor(CARD); mbBg.setCornerRadius(dp(pmRad)); mbBg.setStroke(dp(1), LINE);
+    mBtn.setBackground(rippleRounded(mbBg, pmRad));
     addPressSpring(mBtn); minusBtn = mBtn;
-    Button pBtn = button(r, "+", CARD, step(1)); round(pBtn, 54);
-    GradientDrawable pbBg = new GradientDrawable(); pbBg.setColor(CARD); pbBg.setCornerRadius(dp(27)); pbBg.setStroke(dp(1), LINE);
-    pBtn.setBackground(rippleRounded(pbBg, 27));
+    Button pBtn = button(r, "+", CARD, step(1)); round(pBtn, pmDp);
+    pBtn.setTextSize(22f * uiScale);
+    GradientDrawable pbBg = new GradientDrawable(); pbBg.setColor(CARD); pbBg.setCornerRadius(dp(pmRad)); pbBg.setStroke(dp(1), LINE);
+    pBtn.setBackground(rippleRounded(pbBg, pmRad));
     addPressSpring(pBtn); plusBtn = pBtn;
 
     p.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 0.9f));
@@ -4896,10 +5019,10 @@ public class MainActivity extends Activity {
     final LinearLayout favHeader = row(p);
     favHeader.setPadding(dp(2), dp(12f - 6f * tight), dp(2), dp(4));
     TextView favLbl = new TextView(this);
-    favLbl.setText(tr(R.string.hdr_favourites)); favLbl.setTextSize(11); favLbl.setTextColor(DIM); favLbl.setTypeface(App.FONT_BOLD); favLbl.setLetterSpacing(0.10f);
+    favLbl.setText(tr(R.string.hdr_favourites)); favLbl.setTextSize(11f * uiScale); favLbl.setTextColor(DIM); favLbl.setTypeface(App.FONT_BOLD); favLbl.setLetterSpacing(0.10f);
     favHeader.addView(favLbl, new LinearLayout.LayoutParams(0, -2, 1));
     TextView manage = new TextView(this);
-    manage.setText(tr(R.string.btn_all_presets)); manage.setTextSize(13); manage.setTextColor(WOOD);
+    manage.setText(tr(R.string.btn_all_presets)); manage.setTextSize(13f * uiScale); manage.setTextColor(WOOD);
     manage.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hapticTick(v); switchTab(1); } });
     favHeader.addView(manage, -2, -2);
 
@@ -4913,10 +5036,10 @@ public class MainActivity extends Activity {
     schedCard = new LinearLayout(this);
     schedCard.setOrientation(0);
     schedCard.setGravity(Gravity.CENTER_VERTICAL);
-    schedCard.setPadding(dp(14), dp(12), dp(14), dp(12));
-    GradientDrawable scBg = new GradientDrawable(); scBg.setColor(CARD); scBg.setCornerRadius(dp(16)); scBg.setStroke(dp(1), LINE);
+    schedCard.setPadding(sdp(14), sdp(12), sdp(14), sdp(12));
+    GradientDrawable scBg = new GradientDrawable(); scBg.setColor(CARD); scBg.setCornerRadius(sdp(16)); scBg.setStroke(dp(1), LINE);
     schedCard.setClickable(true);
-    schedCard.setBackground(rippleRounded(scBg, 16));
+    schedCard.setBackground(rippleRounded(scBg, 16f * uiScale));
 
     LinearLayout.LayoutParams scLp = new LinearLayout.LayoutParams(-1, -2);
     scLp.setMargins(0, dp(10f - 4f * tight), 0, dp(8));
@@ -4924,31 +5047,30 @@ public class MainActivity extends Activity {
 
     schedIcon = new ClockIcon(this);
     schedIcon.setColor(DIM);
-    LinearLayout.LayoutParams icLp = new LinearLayout.LayoutParams(dp(24), dp(24));
-    icLp.setMarginEnd(dp(12));
+    LinearLayout.LayoutParams icLp = new LinearLayout.LayoutParams(sdp(24), sdp(24));
+    icLp.setMarginEnd(sdp(12));
     schedCard.addView(schedIcon, icLp);
 
     LinearLayout scText = new LinearLayout(this);
     scText.setOrientation(1);
     schedTitle = new TextView(this);
-    schedTitle.setTextSize(14); schedTitle.setTextColor(FG); schedTitle.setTypeface(App.FONT_BOLD);
+    schedTitle.setTextSize(14f * uiScale); schedTitle.setTextColor(FG); schedTitle.setTypeface(App.FONT_BOLD);
     schedTitle.setGravity(Gravity.START);
     schedSub = new TextView(this);
-    schedSub.setTextSize(12); schedSub.setTextColor(DIM); schedSub.setTypeface(App.FONT_REG);
+    schedSub.setTextSize(12f * uiScale); schedSub.setTextColor(DIM); schedSub.setTypeface(App.FONT_REG);
     schedSub.setGravity(Gravity.START);
     LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(-1, -2);
-    subLp.setMargins(0, dp(3), 0, 0);
+    subLp.setMargins(0, sdp(3), 0, 0);
     scText.addView(schedTitle, -1, -2);
     scText.addView(schedSub, subLp);
     schedCard.addView(scText, new LinearLayout.LayoutParams(0, -2, 1));
 
     schedCancel = new TextView(this);
-    schedCancel.setText(tr(R.string.btn_cancel)); schedCancel.setTextSize(12.5f); schedCancel.setTextColor(CANC_FG);
-    
+    schedCancel.setText(tr(R.string.btn_cancel)); schedCancel.setTextSize(12.5f * uiScale); schedCancel.setTextColor(CANC_FG);
     schedCancel.setTypeface(App.FONT_BOLD);
-    schedCancel.setPadding(dp(12), dp(7), dp(12), dp(7));
-    GradientDrawable cbBg = new GradientDrawable(); cbBg.setColor(CANC_BG); cbBg.setCornerRadius(dp(14));
-    schedCancel.setClickable(true); schedCancel.setBackground(rippleRounded(cbBg, 14));
+    schedCancel.setPadding(sdp(12), sdp(7), sdp(12), sdp(7));
+    GradientDrawable cbBg = new GradientDrawable(); cbBg.setColor(CANC_BG); cbBg.setCornerRadius(sdp(14));
+    schedCancel.setClickable(true); schedCancel.setBackground(rippleRounded(cbBg, 14f * uiScale));
     schedCancel.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hapticTick(v);
       if (Watch.connected && k.schedOn > 0) confirmCancelSchedule();
     }});
@@ -4967,17 +5089,17 @@ public class MainActivity extends Activity {
     heat = new LinearLayout(this); addPressSpring(heat);
     heat.setOrientation(0); heat.setGravity(Gravity.CENTER);
     GradientDrawable hBg = new GradientDrawable();
-    hBg.setColor(WOOD); hBg.setCornerRadius(dp(16));
-    heat.setClickable(true); heat.setBackground(rippleRounded(hBg, 16));
+    hBg.setColor(WOOD); hBg.setCornerRadius(sdp(16));
+    heat.setClickable(true); heat.setBackground(rippleRounded(hBg, 16f * uiScale));
     heatIcon = new ImageView(this);
     heatIcon.setImageResource(getResources().getIdentifier("flame", "drawable", getPackageName()));
     heatIcon.setColorFilter(BTN_FG);
-    LinearLayout.LayoutParams hiLp = new LinearLayout.LayoutParams(dp(19), dp(19));
-    hiLp.setMarginEnd(dp(8));
+    LinearLayout.LayoutParams hiLp = new LinearLayout.LayoutParams(sdp(19), sdp(19));
+    hiLp.setMarginEnd(sdp(8));
     hiLp.gravity = Gravity.CENTER_VERTICAL;
     heat.addView(heatIcon, hiLp);
     heatLabel = new TextView(this);
-    heatLabel.setText(tr(R.string.btn_heat)); heatLabel.setTextSize(16); heatLabel.setTextColor(BG);
+    heatLabel.setText(tr(R.string.btn_heat)); heatLabel.setTextSize(16f * uiScale); heatLabel.setTextColor(BG);
     heatLabel.setTypeface(App.FONT_BOLD);
     
     heatLabel.setGravity(Gravity.CENTER_VERTICAL);
@@ -5011,7 +5133,7 @@ public class MainActivity extends Activity {
       } else heatNow();
       render();
     }});
-    LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(-1, dp(56));
+    LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(-1, sdp(56));
     hLp.setMargins(0, dp(2), 0, dp(2));
     r.addView(heat, hLp);
     p.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 0.5f));
@@ -5023,7 +5145,7 @@ public class MainActivity extends Activity {
         if (bh <= 0 || top.getHeight() <= 0 || pmRow.getHeight() <= 0 || favRow.getHeight() <= 0 || heatRow.getHeight() <= 0) return;
         int availH = bh - root.getPaddingTop() - root.getPaddingBottom();
         int schedH = (schedCard != null && schedCard.getVisibility() == View.VISIBLE && schedCard.getHeight() > 0)
-            ? schedCard.getHeight() : dp(72);
+            ? schedCard.getHeight() : sdp(72);
         LinearLayout.LayoutParams dlp = (LinearLayout.LayoutParams) dial.getLayoutParams();
         LinearLayout.LayoutParams pmlp = (LinearLayout.LayoutParams) pmRow.getLayoutParams();
         LinearLayout.LayoutParams sclp = (LinearLayout.LayoutParams) schedCard.getLayoutParams();
@@ -5409,7 +5531,7 @@ public class MainActivity extends Activity {
 
     kcCol.addView(kcLbl, -2, -2);
     TextView kcSub = new TextView(this);
-    kcSub.setText(tr(R.string.set_kettle_colour_sub)); kcSub.setTextSize(12); kcSub.setTextColor(DIM);
+    kcSubRef = kcSub; kcSub.setText(kettleColourSub()); kcSub.setTextSize(12); kcSub.setTextColor(DIM);
     kcCol.addView(kcSub, -2, -2);
     kettleColorRow.addView(kcCol, new LinearLayout.LayoutParams(0, -2, 1));
     kettleColorVal = new TextView(this);
@@ -5493,6 +5615,7 @@ public class MainActivity extends Activity {
         wspActs[wi] = new Runnable() { public void run() {
           Dial.wispStyle = idx;
           getSharedPreferences("settings", 0).edit().putInt("wispStyle", idx).apply();
+          syncTiltSensor();
           styleSeg(wspBtns, idx);
           if (dial != null) dial.invalidate();
         }};
@@ -5734,6 +5857,62 @@ public class MainActivity extends Activity {
       }
     }});
     expCard.setPadding(dp(16), dp(14), dp(16), dp(14));
+    expCard.setClipChildren(false); expCard.setClipToPadding(false);
+
+    // Distinct Kettle Model selector block (visually separated from the three switch rows below)
+    LinearLayout modelBox = new LinearLayout(this);
+    modelBox.setOrientation(1);
+    modelBox.setPadding(dp(12), dp(10), dp(12), dp(12));
+    GradientDrawable mbCardBg = new GradientDrawable();
+    mbCardBg.setColor(KEY); mbCardBg.setCornerRadius(dp(14)); mbCardBg.setStroke(dp(1), LINE);
+    modelBox.setBackground(mbCardBg);
+    TextView kmLbl = new TextView(this);
+    kmLbl.setText(tr(R.string.set_kettle_model)); kmLbl.setTextSize(14); kmLbl.setTextColor(FG); kmLbl.setTypeface(App.FONT_BOLD);
+    modelBox.addView(kmLbl, -2, -2);
+    TextView kmSub = new TextView(this);
+    kmSub.setText(tr(R.string.set_kettle_model_sub)); kmSub.setTextSize(12); kmSub.setTextColor(DIM);
+    LinearLayout.LayoutParams kmsLp = new LinearLayout.LayoutParams(-1, -2);
+    kmsLp.setMargins(0, dp(2), 0, dp(8));
+    modelBox.addView(kmSub, kmsLp);
+    final TextView[] modelBtns = new TextView[2];
+    String[] modelNames = { tr(R.string.model_stagg), tr(R.string.model_corvo) };
+    LinearLayout modelSeg = segTrack(modelBtns, modelNames, new Runnable[]{
+      new Runnable() { public void run() {
+        if (kettleModel == 0) return;
+        kettleModel = 0;
+        getSharedPreferences("settings", 0).edit().putInt("kettleModel", 0).apply();
+        styleSeg(modelBtns, 0);
+        if (prepTitleRef != null) prepTitleRef.setText(prepareHeaderTitle());
+        if (kcSubRef != null) kcSubRef.setText(kettleColourSub());
+        if (dial != null) dial.invalidate();
+        updateTaskDesc();
+        pendingIconSync = true;
+        if (Watch.connected) watch();
+      }},
+      new Runnable() { public void run() {
+        if (kettleModel == 1) return;
+        kettleModel = 1;
+        getSharedPreferences("settings", 0).edit().putInt("kettleModel", 1).apply();
+        styleSeg(modelBtns, 1);
+        if (prepTitleRef != null) prepTitleRef.setText(prepareHeaderTitle());
+        if (kcSubRef != null) kcSubRef.setText(kettleColourSub());
+        if (dial != null) dial.invalidate();
+        updateTaskDesc();
+        pendingIconSync = true;
+        if (Watch.connected) watch();
+      }}
+    });
+    modelBox.addView(modelSeg, new LinearLayout.LayoutParams(-1, -2));
+    styleSeg(modelBtns, kettleModel);
+    LinearLayout.LayoutParams mbLp = new LinearLayout.LayoutParams(-1, -2);
+    mbLp.setMargins(0, 0, 0, dp(14));
+    expCard.addView(modelBox, mbLp);
+
+    // Three experimental switches grouped together for the subtle glow-clue bump
+    final LinearLayout triToggleGroup = new LinearLayout(this);
+    triToggleGroup.setOrientation(1);
+    expCard.addView(triToggleGroup, new LinearLayout.LayoutParams(-1, -2));
+
     LinearLayout bleRow = new LinearLayout(this);
     bleRow.setOrientation(0); bleRow.setGravity(Gravity.CENTER_VERTICAL);
     LinearLayout bCol = new LinearLayout(this); bCol.setOrientation(1);
@@ -5756,13 +5935,14 @@ public class MainActivity extends Activity {
       bleFallback = !bleFallback;
       getSharedPreferences("settings", 0).edit().putBoolean("bleFallback", bleFallback).apply();
       styleSwitch(bleTrack, bleThumb, bleFallback);
+      if (bleFallback && bleOnly && hapticsEnabled && !optI()) bumpTriToggleGroup(triToggleGroup);
     }});
-    expCard.addView(bleRow, new LinearLayout.LayoutParams(-1, -2));
+    triToggleGroup.addView(bleRow, new LinearLayout.LayoutParams(-1, -2));
 
     View boDiv = new View(this); boDiv.setBackgroundColor(LINE);
     LinearLayout.LayoutParams bodLp = new LinearLayout.LayoutParams(-1, dp(1));
     bodLp.setMargins(0, dp(12), 0, dp(12));
-    expCard.addView(boDiv, bodLp);
+    triToggleGroup.addView(boDiv, bodLp);
 
     LinearLayout bleOnlyRow = new LinearLayout(this);
     bleOnlyRow.setOrientation(0); bleOnlyRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -5786,13 +5966,14 @@ public class MainActivity extends Activity {
       bleOnly = !bleOnly;
       getSharedPreferences("settings", 0).edit().putBoolean("bleOnly", bleOnly).apply();
       styleSwitch(bleOnlyTrack, bleOnlyThumb, bleOnly);
+      if (bleFallback && bleOnly && hapticsEnabled && !optI()) bumpTriToggleGroup(triToggleGroup);
     }});
-    expCard.addView(bleOnlyRow, new LinearLayout.LayoutParams(-1, -2));
+    triToggleGroup.addView(bleOnlyRow, new LinearLayout.LayoutParams(-1, -2));
 
     View hapDiv = new View(this); hapDiv.setBackgroundColor(LINE);
     LinearLayout.LayoutParams hpdLp = new LinearLayout.LayoutParams(-1, dp(1));
     hpdLp.setMargins(0, dp(12), 0, dp(12));
-    expCard.addView(hapDiv, hpdLp);
+    triToggleGroup.addView(hapDiv, hpdLp);
 
     LinearLayout hapticRow = new LinearLayout(this);
     hapticRow.setOrientation(0); hapticRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -5816,9 +5997,10 @@ public class MainActivity extends Activity {
       Dial.hapticMode = hapticsEnabled ? 0 : 3;
       getSharedPreferences("settings", 0).edit().putBoolean("hapticsEnabled", hapticsEnabled).apply();
       styleSwitch(hapticTrack, hapticThumb, hapticsEnabled);
-      if (hapticsEnabled) Dial.haptic(MainActivity.this, v, Dial.hapticMode);
+      if (bleFallback && bleOnly && hapticsEnabled && !optI()) bumpTriToggleGroup(triToggleGroup);
+      else if (hapticsEnabled) Dial.haptic(MainActivity.this, v, Dial.hapticMode);
     }});
-    expCard.addView(hapticRow, new LinearLayout.LayoutParams(-1, -2));
+    triToggleGroup.addView(hapticRow, new LinearLayout.LayoutParams(-1, -2));
 
     if (optK()) {
       View dbgDiv = new View(this); dbgDiv.setBackgroundColor(LINE);
@@ -6124,6 +6306,7 @@ public class MainActivity extends Activity {
     Watch.onBleUpdate = new Runnable() { public void run() { ui.post(new Runnable() { public void run() { if (visible) render(); } }); } };
     visible = true;
     syncWifiBanner();
+    syncTiltSensor();
     try {
       android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
       if (uiWifiCb == null) {
@@ -6144,9 +6327,17 @@ public class MainActivity extends Activity {
     super.onPause();
     Watch.onBleUpdate = null;
     visible = false;
+    syncTiltSensor();
     ui.removeCallbacks(simBoilTick);
     if (uiWifiCb != null) {
       try { ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(uiWifiCb); } catch (Exception ignored) {}
+    }
+  }
+  @Override protected void onStop() {
+    super.onStop();
+    if (pendingIconSync) {
+      pendingIconSync = false;
+      syncLauncherIcon(isCorvo());
     }
   }
   @Override protected void onDestroy() {
