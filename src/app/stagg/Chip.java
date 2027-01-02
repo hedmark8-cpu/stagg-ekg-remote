@@ -15,7 +15,7 @@ public class Chip extends View {
   final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
   final Path tri = new Path();
   final float dp;
-  final long startNs = System.nanoTime();
+  static final long SYNC_START_NS = System.nanoTime();
   PlayListener playListener;
   boolean downInPlay;
 
@@ -101,7 +101,7 @@ public class Chip extends View {
     if (wide > room) {
       loop = wide + 32 * dp;
       double scroll = (loop / (35.0 * dp) * 1000.0) + 1.0;
-      double t = ((System.nanoTime() - startNs) / 1_000_000.0) % (scroll + 2000.0);
+      double t = ((System.nanoTime() - SYNC_START_NS) / 1_000_000.0) % (scroll + 2000.0);
       float off = (float) (loop * Math.max(0.0, t - 2000.0) / scroll);
       x = rtl ? (anchorX + off) : (anchorX - off);
       if (isShown()) postInvalidateOnAnimation();

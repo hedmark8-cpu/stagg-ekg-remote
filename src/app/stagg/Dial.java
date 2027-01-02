@@ -370,7 +370,6 @@ public class Dial extends View {
         g.drawArc(box, 135, f * 270, false, p);
       }
       p.setStyle(Paint.Style.FILL);
-      p.setColor(0x44000000); g.drawCircle(x, y + stroke * 0.16f, stroke * 1.02f, p);
       p.setColor(MainActivity.FG); g.drawCircle(x, y, stroke * 0.98f, p);
       p.setColor(waiting ? MainActivity.DIM : colour(f)); g.drawCircle(x, y, stroke * 0.62f, p);
     }
@@ -506,15 +505,6 @@ public class Dial extends View {
     float textY = s * 0.68f;
     g.drawText(big, m, textY, p);
 
-    // Small pencil icon beside the target temperature to signal it's editable
-    if (edit != null) {
-      float bw = p.measureText(big);
-      int iconSize = (int) (s * 0.068f);
-      int ix = (int) (m + bw / 2f + s * 0.025f);
-      int iy = (int) (textY - s * 0.095f);
-      edit.setBounds(ix, iy, ix + iconSize, iy + iconSize);
-      edit.setColorFilter(MainActivity.DIM, PorterDuff.Mode.SRC_IN); edit.draw(g);
-    }
 
     p.setTypeface(App.FONT_REG);
     p.setColor(MainActivity.DIM);
@@ -990,9 +980,24 @@ public class Dial extends View {
     p.setShader(null);
     p.setAlpha(255);
   }
+  float downX, downY;
   @Override public boolean onTouchEvent(MotionEvent e) {
     float s = getWidth(), m = s / 2f, dx = e.getX() - m, dy = e.getY() - m;
     int act = e.getActionMasked();
+    if (smallAccent) {
+      // Disconnected: freeze arc dragging & temp sheet; allow pull-down-to-connect and whole-dial tap-to-connect
+      if (act == MotionEvent.ACTION_DOWN) {
+        dragging = false;
+        downX = e.getX(); downY = e.getY();
+      } else if (act == MotionEvent.ACTION_UP) {
+        float moved = (float) Math.hypot(e.getX() - downX, e.getY() - downY);
+        float tapSlop = 14f * getResources().getDisplayMetrics().density;
+        if (moved <= tapSlop && Math.hypot(dx, dy) <= m * 1.05 && listener != null) {
+          listener.tapSmall();
+        }
+      }
+      return true;
+    }
     if (act == MotionEvent.ACTION_DOWN) {
       dragging = Math.hypot(dx, dy) > m * 0.72;
       if (dragging) getParent().requestDisallowInterceptTouchEvent(true);
@@ -1013,8 +1018,7 @@ public class Dial extends View {
         listener.release(last);
       }
     } else if (act == MotionEvent.ACTION_UP && Math.hypot(dx, dy) <= m * 0.72) {
-      if (smallAccent && e.getY() >= getHeight() * 0.70f && e.getY() <= getHeight() * 0.88f) listener.tapSmall();
-      else listener.tap();
+      listener.tap();
     }
     return true;
   }

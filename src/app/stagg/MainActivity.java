@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
   final Handler net = Watch.net;
   Handler ui = new Handler();
   TextView status, statusNote, note, conn;
-  Button link, findBtn;
+  Button link, findBtn, minusBtn, plusBtn;
   boolean scanning;
   LinearLayout heat;
   ImageView heatIcon;
@@ -607,6 +607,8 @@ public class MainActivity extends Activity {
           connect();
           curStep[0] = 3; renderStep[0].run();
         }});
+        ipGo.setTextSize(15);
+        ipGo.setPadding(dp(18), dp(12), dp(18), dp(12));
         ipGo.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
 
         findNow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
@@ -1166,6 +1168,67 @@ public class MainActivity extends Activity {
 
   void hapticTick(View v) { Dial.haptic(this, v, Dial.hapticMode); }
 
+  static final class MarqueeSync {
+    long epochNs = System.nanoTime();
+    float maxLoopPx = 0f;
+    void registerLoop(float loopPx) { if (loopPx > maxLoopPx) maxLoopPx = loopPx; }
+    double cycleMs(float speedPxPerSec) {
+      double maxScrollMs = Math.max(1200.0, (maxLoopPx / Math.max(1f, speedPxPerSec)) * 1000.0);
+      return 2200.0 + maxScrollMs;
+    }
+  }
+
+  static class SyncMarqueeTextView extends TextView {
+    final MarqueeSync sync;
+    final float dp;
+    SyncMarqueeTextView(android.content.Context c, MarqueeSync sync) {
+      super(c);
+      this.sync = sync;
+      this.dp = c.getResources().getDisplayMetrics().density;
+    }
+    @Override protected void onDraw(android.graphics.Canvas c) {
+      CharSequence cs = getText();
+      String txt = cs == null ? "" : cs.toString();
+      int w = getWidth(), h = getHeight();
+      int pl = getPaddingLeft(), pr = getPaddingRight(), pt = getPaddingTop(), pb = getPaddingBottom();
+      float room = w - pl - pr;
+      if (txt.length() == 0 || room <= 0f) { super.onDraw(c); return; }
+      android.text.TextPaint tp = getPaint();
+      float wide = tp.measureText(txt);
+      if (wide <= room + 0.5f) { super.onDraw(c); return; }
+      float gap = 24f * dp;
+      float loop = wide + gap;
+      sync.registerLoop(loop);
+      float speed = 26f * dp;
+      double pauseMs = 2200.0;
+      double ownScrollMs = (loop / speed) * 1000.0;
+      double totalMs = sync.cycleMs(speed);
+      double elapsedMs = ((System.nanoTime() - sync.epochNs) / 1_000_000.0) % totalMs;
+      float off = 0f;
+      if (elapsedMs > pauseMs) {
+        double s = elapsedMs - pauseMs;
+        if (s < ownScrollMs) off = (float) (loop * (s / ownScrollMs));
+      }
+      boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
+      android.graphics.Paint.FontMetrics fm = tp.getFontMetrics();
+      float baseY = pt + (h - pt - pb - (fm.descent - fm.ascent)) / 2f - fm.ascent;
+      tp.setColor(getCurrentTextColor());
+      tp.setTextAlign(rtl ? android.graphics.Paint.Align.RIGHT : android.graphics.Paint.Align.LEFT);
+      float anchor = rtl ? (w - pr) : pl;
+      float x = rtl ? (anchor + off) : (anchor - off);
+      c.save();
+      c.translate(getScrollX(), getScrollY());
+      c.clipRect(pl, 0, w - pr, h);
+      c.drawText(txt, x, baseY, tp);
+      if (off > 0.5f) c.drawText(txt, rtl ? (x - loop) : (x + loop), baseY, tp);
+      c.restore();
+      tp.setTextAlign(android.graphics.Paint.Align.LEFT);
+      if (isShown()) postInvalidateOnAnimation();
+    }
+  }
+
+  final MarqueeSync segSync = new MarqueeSync();
+
   LinearLayout segTrack(TextView[] target, String[] labels, final Runnable[] actions) {
     LinearLayout track = new LinearLayout(this);
     track.setOrientation(0);
@@ -1175,9 +1238,9 @@ public class MainActivity extends Activity {
     track.setBackground(tb);
     for (int i = 0; i < labels.length; i++) {
       final int idx = i;
-      TextView b = new TextView(this);
+      TextView b = new SyncMarqueeTextView(this, segSync);
       b.setText(labels[i]); b.setTextSize(labels.length >= 4 ? 12.5f : 13); b.setGravity(Gravity.CENTER);
-      b.setSingleLine(true); b.setEllipsize(android.text.TextUtils.TruncateAt.END);
+      b.setSingleLine(true);
       int hp = dp(labels.length >= 4 ? 4 : 10); b.setPadding(hp, dp(8), hp, dp(8));
       b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hapticTick(v); actions[idx].run(); } });
       target[i] = b;
@@ -1200,7 +1263,7 @@ public class MainActivity extends Activity {
       for (int c = 0; c < cols; c++) {
         final int idx = r * cols + c;
         if (idx >= labels.length) break;
-        TextView b = new TextView(this);
+        TextView b = new SyncMarqueeTextView(this, segSync);
         b.setText(labels[idx]); b.setTextSize(12.5f); b.setGravity(Gravity.CENTER);
         b.setSingleLine(true);
         b.setPadding(dp(6), dp(8), dp(6), dp(8));
@@ -1240,8 +1303,8 @@ public class MainActivity extends Activity {
     link.setAlpha(simConn ? 0.5f : 1f);
     link.setText(simConn ? tr(R.string.conn_simulated) : (on ? tr(R.string.conn_disconnect) : tr(R.string.conn_connect)));
     GradientDrawable lkBg = new GradientDrawable();
-    lkBg.setColor((on || simConn) ? KEY : WOOD); lkBg.setCornerRadius(dp(14));
-    link.setBackground(rippleRounded(lkBg, 14)); link.setTextColor((on || simConn) ? FG : BG);
+    lkBg.setColor((on || simConn) ? KEY : WOOD); lkBg.setCornerRadius(dp(14)); if (on || simConn) lkBg.setStroke(dp(1), LINE);
+    link.setBackground(rippleRounded(lkBg, 14)); link.setTextColor((on || simConn) ? FG : BG); link.setTypeface((on || simConn) ? App.FONT_MED : App.FONT_BOLD);
     if (connDot != null) {
       GradientDrawable dd = new GradientDrawable();
       dd.setShape(GradientDrawable.OVAL);
@@ -1376,6 +1439,9 @@ public class MainActivity extends Activity {
       if (!holdOn) hvBg.setStroke(dp(1), LINE);
       holdVal.setBackground(rippleRounded(hvBg, 12));
     }
+    boolean canTemp = on || simConn;
+    if (minusBtn != null) { minusBtn.setEnabled(canTemp); minusBtn.setAlpha(canTemp ? 1f : 0.35f); }
+    if (plusBtn != null) { plusBtn.setEnabled(canTemp); plusBtn.setAlpha(canTemp ? 1f : 0.35f); }
     if (!dial.dragging) showGoal();
     if (simConn) {
       if (Double.isNaN(dial.goal)) dial.goal = 93.0;
@@ -1590,8 +1656,9 @@ public class MainActivity extends Activity {
 
   Button button(LinearLayout row, String s, int bg, final Runnable r) {
     Button b = new Button(this);
-    b.setText(s); b.setAllCaps(false); b.setTextSize(17); b.setTextColor(bg == WOOD ? BTN_FG : FG);
+    b.setText(s); b.setAllCaps(false); b.setTextSize(17); b.setTextColor(bg == WOOD ? BTN_FG : FG); b.setTypeface(bg == WOOD ? App.FONT_BOLD : App.FONT_MED); b.setLetterSpacing(0f);
     GradientDrawable d = new GradientDrawable(); d.setColor(bg); d.setCornerRadius(dp(18));
+    if (bg == KEY) d.setStroke(dp(1), LINE);
     b.setBackground(rippleRounded(d, 18)); b.setStateListAnimator(null);
     LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, dp(58), 1);
     l.setMargins(dp(4), dp(4), dp(4), dp(4));
@@ -2704,6 +2771,7 @@ public class MainActivity extends Activity {
     bhLp.setMargins(dp(2), dp(2), 0, dp(5));
     inner.addView(bHdr, bhLp);
 
+    final MarqueeSync desSync = new MarqueeSync();
     int bodyRows = (Dial.CUSTOM_BODY_COLORS.length + 4) / 5;
     for (int r = 0; r < bodyRows; r++) {
       LinearLayout row = new LinearLayout(this); row.setOrientation(0);
@@ -2727,9 +2795,9 @@ public class MainActivity extends Activity {
         chip.addView(chk, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
         tile.addView(chip, new LinearLayout.LayoutParams(-1, dp(28)));
 
-        TextView nm = new TextView(this);
+        TextView nm = new SyncMarqueeTextView(this, desSync);
         nm.setText(Dial.customBodyName(idx)); nm.setTextSize(9.5f); nm.setTextColor(DIM);
-        nm.setGravity(Gravity.CENTER); nm.setSingleLine(true); nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        nm.setGravity(Gravity.CENTER); nm.setSingleLine(true);
         LinearLayout.LayoutParams nLp = new LinearLayout.LayoutParams(-1, -2);
         nLp.setMargins(0, dp(2), 0, 0);
         tile.addView(nm, nLp);
@@ -2774,9 +2842,9 @@ public class MainActivity extends Activity {
         chip.addView(chk, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
         tile.addView(chip, new LinearLayout.LayoutParams(-1, dp(28)));
 
-        TextView nm = new TextView(this);
+        TextView nm = new SyncMarqueeTextView(this, desSync);
         nm.setText(Dial.customAccentName(idx)); nm.setTextSize(9.5f); nm.setTextColor(DIM);
-        nm.setGravity(Gravity.CENTER); nm.setSingleLine(true); nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        nm.setGravity(Gravity.CENTER); nm.setSingleLine(true);
         LinearLayout.LayoutParams nLp = new LinearLayout.LayoutParams(-1, -2);
         nLp.setMargins(0, dp(2), 0, 0);
         tile.addView(nm, nLp);
@@ -3070,11 +3138,18 @@ public class MainActivity extends Activity {
     showSheet(d);
   }
 
-  void tapPulse(View v, int taps) {
+  void tapPulse(final View v, int taps) {
     if (v == null) return;
-    if (taps == 5 || taps == 10 || taps == 15 || taps == 18 || taps == 19) {
+    if (taps >= 3 && taps <= 7) {
+      float peak = taps == 7 ? 1.06f : 1.03f;
+      v.animate().cancel();
+      v.animate().scaleX(peak).scaleY(peak).setDuration(65).withEndAction(new Runnable() { public void run() {
+        v.animate().scaleX(1f).scaleY(1f).setDuration(90).start();
+      }}).start();
+    }
+    if (taps == 4 || taps == 5 || taps == 6) {
       v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
-    } else if (taps == 20) {
+    } else if (taps == 7) {
       v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
     }
   }
@@ -3890,7 +3965,6 @@ public class MainActivity extends Activity {
       d.dismiss();
       cb.picked(target);
     }});
-    GradientDrawable _obg = unwrapBg(ok); if (_obg != null) { _obg.setCornerRadius(dp(29)); ok.setBackground(rippleRounded(_obg, 29)); }
     if (allowPresetSave) {
       button(actions, tr(R.string.temp_save_preset), KEY, new Runnable() { public void run() {
         double target = val[0];
@@ -3939,9 +4013,9 @@ public class MainActivity extends Activity {
     GradientDrawable kr = new GradientDrawable(); kr.setColor(BG); kr.setCornerRadius(dp(14));
     kindRow.setBackground(kr); kindRow.setPadding(dp(3), dp(3), dp(3), dp(3));
     final Button inBtn = new Button(this), atBtn = new Button(this);
-    inBtn.setText(tr(R.string.sched_start_in)); inBtn.setAllCaps(false); inBtn.setTextSize(14); inBtn.setStateListAnimator(null);
+    inBtn.setText(tr(R.string.sched_start_in)); inBtn.setAllCaps(false); inBtn.setTextSize(14); inBtn.setTypeface(App.FONT_MED); inBtn.setLetterSpacing(0f); inBtn.setStateListAnimator(null);
     inBtn.setPadding(0, 0, 0, 0); inBtn.setMinHeight(0); inBtn.setMinimumHeight(0); inBtn.setGravity(Gravity.CENTER); 
-    atBtn.setText(tr(R.string.sched_start_at)); atBtn.setAllCaps(false); atBtn.setTextSize(14); atBtn.setStateListAnimator(null);
+    atBtn.setText(tr(R.string.sched_start_at)); atBtn.setAllCaps(false); atBtn.setTextSize(14); atBtn.setTypeface(App.FONT_MED); atBtn.setLetterSpacing(0f); atBtn.setStateListAnimator(null);
     atBtn.setPadding(0, 0, 0, 0); atBtn.setMinHeight(0); atBtn.setMinimumHeight(0); atBtn.setGravity(Gravity.CENTER); 
     final GradientDrawable ib = new GradientDrawable(), ab = new GradientDrawable();
     ib.setCornerRadius(dp(10)); ab.setCornerRadius(dp(10));
@@ -4112,9 +4186,9 @@ public class MainActivity extends Activity {
     GradientDrawable mr = new GradientDrawable(); mr.setColor(BG); mr.setCornerRadius(dp(14));
     modeRow.setBackground(mr); modeRow.setPadding(dp(3), dp(3), dp(3), dp(3));
     final Button onceBtn = new Button(this), dailyBtn = new Button(this);
-    onceBtn.setText(tr(R.string.sched_once)); onceBtn.setAllCaps(false); onceBtn.setTextSize(14); onceBtn.setStateListAnimator(null);
+    onceBtn.setText(tr(R.string.sched_once)); onceBtn.setAllCaps(false); onceBtn.setTextSize(14); onceBtn.setTypeface(App.FONT_MED); onceBtn.setLetterSpacing(0f); onceBtn.setStateListAnimator(null);
     onceBtn.setPadding(0, 0, 0, 0); onceBtn.setMinHeight(0); onceBtn.setMinimumHeight(0); onceBtn.setGravity(Gravity.CENTER); 
-    dailyBtn.setText(tr(R.string.sched_daily)); dailyBtn.setAllCaps(false); dailyBtn.setTextSize(14); dailyBtn.setStateListAnimator(null);
+    dailyBtn.setText(tr(R.string.sched_daily)); dailyBtn.setAllCaps(false); dailyBtn.setTextSize(14); dailyBtn.setTypeface(App.FONT_MED); dailyBtn.setLetterSpacing(0f); dailyBtn.setStateListAnimator(null);
     dailyBtn.setPadding(0, 0, 0, 0); dailyBtn.setMinHeight(0); dailyBtn.setMinimumHeight(0); dailyBtn.setGravity(Gravity.CENTER); 
     final GradientDrawable ob = new GradientDrawable(), db = new GradientDrawable();
     ob.setCornerRadius(dp(10)); db.setCornerRadius(dp(10));
@@ -4131,7 +4205,6 @@ public class MainActivity extends Activity {
 
     // Single full-width primary pill button ("Schedule once" / "Schedule daily")
     final Button goBtn = button(row(box), tr(R.string.sched_save), WOOD, null);
-    GradientDrawable _gbg = unwrapBg(goBtn); if (_gbg != null) { _gbg.setCornerRadius(dp(28)); goBtn.setBackground(rippleRounded(_gbg, 28)); }
     goBtn.setTypeface(App.FONT_BOLD);
 
     final int[] computeTargetHM = new int[2];
@@ -4625,20 +4698,105 @@ public class MainActivity extends Activity {
     shell.setBackground(designerGradient > 0 ? makeDesignerBgDrawable(BG, WOOD, designerGradient) : new android.graphics.drawable.ColorDrawable(BG));
     shell.setFitsSystemWindows(true);
 
-    ScrollView sv = new ScrollView(this);
+    ScrollView sv = new ScrollView(this) {
+      float pullStartY, pullStartX;
+      boolean pulling, pullArmed;
+      final int touchSlop = android.view.ViewConfiguration.get(MainActivity.this).getScaledTouchSlop();
+      boolean canPullConnect() {
+        return activeTab == 0
+            && (settings == null || settings.getVisibility() != View.VISIBLE)
+            && !Watch.connected && !simConnOn() && !scanning
+            && getScrollY() == 0;
+      }
+      @Override public boolean onInterceptTouchEvent(android.view.MotionEvent ev) {
+        if (!canPullConnect()) {
+          pulling = false; pullArmed = false;
+          return super.onInterceptTouchEvent(ev);
+        }
+        int act = ev.getActionMasked();
+        if (act == android.view.MotionEvent.ACTION_DOWN) {
+          pullStartY = ev.getRawY(); pullStartX = ev.getRawX();
+          pulling = false; pullArmed = false;
+        } else if (act == android.view.MotionEvent.ACTION_MOVE) {
+          float dy = ev.getRawY() - pullStartY;
+          float dx = Math.abs(ev.getRawX() - pullStartX);
+          if (dy > touchSlop && dy > dx * 1.25f) {
+            pulling = true;
+            return true;
+          }
+        }
+        return super.onInterceptTouchEvent(ev);
+      }
+      @Override public boolean onTouchEvent(android.view.MotionEvent ev) {
+        if (pulling) {
+          int act = ev.getActionMasked();
+          if (act == android.view.MotionEvent.ACTION_MOVE) {
+            float dy = Math.max(0f, ev.getRawY() - pullStartY);
+            if (tabPrepare != null) {
+              tabPrepare.animate().cancel();
+              tabPrepare.setTranslationY(Math.min(dp(44), dy * 0.36f));
+            }
+            boolean armed = dy >= dp(56);
+            if (armed != pullArmed) {
+              pullArmed = armed;
+              if (armed) {
+                hapticTick(this);
+                if (statusNote != null) {
+                  boolean hasSavedIp = ip != null && ip.getText().toString().trim().length() > 0;
+                  statusNote.animate().cancel();
+                  statusNote.setText("\u2193 " + (hasSavedIp ? tr(R.string.conn_connect) : tr(R.string.btn_find_kettle)));
+                  statusNote.setVisibility(View.VISIBLE);
+                  statusNote.setAlpha(1f);
+                }
+              } else if (statusNote != null) {
+                statusNote.setText("");
+                statusNote.setAlpha(0f);
+                statusNote.setVisibility(View.INVISIBLE);
+              }
+            }
+            return true;
+          } else if (act == android.view.MotionEvent.ACTION_UP || act == android.view.MotionEvent.ACTION_CANCEL) {
+            boolean fire = (act == android.view.MotionEvent.ACTION_UP) && pullArmed;
+            pulling = false; pullArmed = false;
+            if (tabPrepare != null) {
+              tabPrepare.animate().translationY(0f).setDuration(180)
+                  .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+            }
+            if (statusNote != null) {
+              statusNote.setText("");
+              statusNote.setAlpha(0f);
+              statusNote.setVisibility(View.INVISIBLE);
+            }
+            if (fire && canPullConnect()) {
+              String saved = ip != null ? ip.getText().toString().trim() : "";
+              if (saved.length() > 0) connect();
+              else findKettle();
+            }
+            return true;
+          }
+        }
+        return super.onTouchEvent(ev);
+      }
+    };
     sv.setFillViewport(true);
-    LinearLayout root = new LinearLayout(this); root.setOrientation(1); root.setPadding(dp(20), dp(14), dp(20), dp(10));
+    int usableH = usableHeightPx();
+    float usableDp = usableH / getResources().getDisplayMetrics().density;
+    float tight = Math.max(0f, Math.min(1f, (890f - usableDp) / 80f));
+    final LinearLayout root = new LinearLayout(this); root.setOrientation(1);
+    root.setClipChildren(false); root.setClipToPadding(false);
+    root.setPadding(dp(20), dp(14 - 2f * tight), dp(20), dp(12));
     sv.addView(root);
-    FrameLayout body = new FrameLayout(this);
+    final FrameLayout body = new FrameLayout(this);
     body.addView(sv, new FrameLayout.LayoutParams(-1, -1));
     shell.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
 
     // Tab 0: Prepare (main screen)
     LinearLayout p = new LinearLayout(this); p.setOrientation(1);
+    p.setClipChildren(false); p.setClipToPadding(false);
     root.addView(p, new LinearLayout.LayoutParams(-1, 0, 1));
     tabPrepare = p;
 
-    LinearLayout top = row(p);
+    final LinearLayout top = row(p);
     LinearLayout titles = new LinearLayout(this); titles.setOrientation(1);
     top.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
     TextView prepTitle = text(titles, "\u2066Stagg EKG Remote\u2069", 22, FG);
@@ -4647,7 +4805,7 @@ public class MainActivity extends Activity {
       long now = android.os.SystemClock.uptimeMillis();
       if (now - lt0 > 3000) tc0 = 0;
       lt0 = now;
-      tc0++;
+      tc0++; tapPulse(v, tc0);
       if (tc0 == 7) {
         tc0 = 0;
         boolean wasUnlocked = optA();
@@ -4673,12 +4831,11 @@ public class MainActivity extends Activity {
     top.addView(gear);
 
     dial = new Dial(this);
-    int usableH = usableHeightPx();
-    // Actual non-dial content (header, -/+, favs, sched, Heat, nav bar, paddings) is ~555-565dp
-    dial.maxSizePx = Math.max(dp(200), usableH - dp(565));
+    // Dial height is 0.89 * width; divide available height by 0.89 so smaller phones keep a larger temperature arc
+    dial.maxSizePx = Math.max(dp(256), Math.round((usableH - dp(545)) / 0.89f));
     LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(-2, -2);
     dl.gravity = Gravity.CENTER_HORIZONTAL;
-    dl.setMargins(dp(20), dp(4), dp(20), 0);
+    dl.setMargins(dp(12), dp(4f - 12f * tight), dp(12), 0);
     p.addView(dial, dl);
     dial.listener = new Dial.Listener() {
       public void drag(double c) {
@@ -4698,7 +4855,21 @@ public class MainActivity extends Activity {
         ui.removeCallbacks(commit); pending = k.snap(c); edits++; showGoal();
       }
       public void release(double c) { choose(c); }
-      public void tap() { panel(); }
+      public void tap() {
+        if (!Watch.connected && !simConnOn()) { tapSmall(); return; }
+        if (!optB() || monoTemp) { tc2 = 0; return; }
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - lt2 > 3000) tc2 = 0;
+        lt2 = now;
+        tc2++; tapPulse(dial, tc2);
+        if (tc2 == 7) {
+          tc2 = 0;
+          boolean was = optC();
+          getSharedPreferences("settings", 0).edit().putBoolean("opt_c", true).apply();
+          setNote(was ? tr(R.string.msg_already_unlocked, "Fellow Designer") : tr(R.string.msg_unlocked, "Fellow Designer"));
+          render();
+        }
+      }
       public void tapSmall() {
         if (!Watch.connected && !scanning) {
           String saved = ip != null ? ip.getText().toString().trim() : "";
@@ -4708,21 +4879,22 @@ public class MainActivity extends Activity {
       }
     };
 
-    LinearLayout r = row(p); r.setGravity(Gravity.CENTER); r.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+    final LinearLayout pmRow = row(p); LinearLayout r = pmRow; r.setGravity(Gravity.CENTER); r.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+    ((LinearLayout.LayoutParams) r.getLayoutParams()).topMargin = -dp(12f * tight);
     Button mBtn = button(r, "\u2212", CARD, step(-1)); round(mBtn, 54);
     GradientDrawable mbBg = new GradientDrawable(); mbBg.setColor(CARD); mbBg.setCornerRadius(dp(27)); mbBg.setStroke(dp(1), LINE);
     mBtn.setBackground(rippleRounded(mbBg, 27));
-addPressSpring(mBtn);
+    addPressSpring(mBtn); minusBtn = mBtn;
     Button pBtn = button(r, "+", CARD, step(1)); round(pBtn, 54);
     GradientDrawable pbBg = new GradientDrawable(); pbBg.setColor(CARD); pbBg.setCornerRadius(dp(27)); pbBg.setStroke(dp(1), LINE);
     pBtn.setBackground(rippleRounded(pbBg, 27));
-addPressSpring(pBtn);
+    addPressSpring(pBtn); plusBtn = pBtn;
 
     p.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 0.9f));
 
     // Favourites header + strictly 4 favourite presets row
-    LinearLayout favHeader = row(p);
-    favHeader.setPadding(dp(2), dp(12), dp(2), dp(4));
+    final LinearLayout favHeader = row(p);
+    favHeader.setPadding(dp(2), dp(12f - 6f * tight), dp(2), dp(4));
     TextView favLbl = new TextView(this);
     favLbl.setText(tr(R.string.hdr_favourites)); favLbl.setTextSize(11); favLbl.setTextColor(DIM); favLbl.setTypeface(App.FONT_BOLD); favLbl.setLetterSpacing(0.10f);
     favHeader.addView(favLbl, new LinearLayout.LayoutParams(0, -2, 1));
@@ -4747,7 +4919,7 @@ addPressSpring(pBtn);
     schedCard.setBackground(rippleRounded(scBg, 16));
 
     LinearLayout.LayoutParams scLp = new LinearLayout.LayoutParams(-1, -2);
-    scLp.setMargins(0, dp(10), 0, dp(4));
+    scLp.setMargins(0, dp(10f - 4f * tight), 0, dp(8));
     schedCard.setVisibility(View.GONE);
 
     schedIcon = new ClockIcon(this);
@@ -4790,8 +4962,8 @@ addPressSpring(pBtn);
     p.addView(schedCard, scLp);
 
     p.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 0.6f));
-    r = row(p);
-    r.setPadding(0, dp(2), 0, dp(2));
+    final LinearLayout heatRow = row(p); r = heatRow;
+    r.setPadding(0, dp(4), 0, 0);
     heat = new LinearLayout(this); addPressSpring(heat);
     heat.setOrientation(0); heat.setGravity(Gravity.CENTER);
     GradientDrawable hBg = new GradientDrawable();
@@ -4844,6 +5016,32 @@ addPressSpring(pBtn);
     r.addView(heat, hLp);
     p.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 0.5f));
 
+    body.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+      @Override public void onLayoutChange(View v, int l, int t, int ri, int b, int ol, int ot, int or_, int ob) {
+        if (activeTab != 0 || dial == null) return;
+        int bh = b - t;
+        if (bh <= 0 || top.getHeight() <= 0 || pmRow.getHeight() <= 0 || favRow.getHeight() <= 0 || heatRow.getHeight() <= 0) return;
+        int availH = bh - root.getPaddingTop() - root.getPaddingBottom();
+        int schedH = (schedCard != null && schedCard.getVisibility() == View.VISIBLE && schedCard.getHeight() > 0)
+            ? schedCard.getHeight() : dp(72);
+        LinearLayout.LayoutParams dlp = (LinearLayout.LayoutParams) dial.getLayoutParams();
+        LinearLayout.LayoutParams pmlp = (LinearLayout.LayoutParams) pmRow.getLayoutParams();
+        LinearLayout.LayoutParams sclp = (LinearLayout.LayoutParams) schedCard.getLayoutParams();
+        int usedNonDial = top.getHeight()
+            + dlp.topMargin + dlp.bottomMargin
+            + pmRow.getHeight() + pmlp.topMargin + pmlp.bottomMargin
+            + favHeader.getHeight() + favRow.getHeight()
+            + schedH + sclp.topMargin + sclp.bottomMargin
+            + heatRow.getHeight();
+        int maxDialH = availH - usedNonDial;
+        final int targetMax = Math.max(dp(210), Math.round(maxDialH / 0.89f));
+        if (Math.abs(dial.maxSizePx - targetMax) > dp(2)) {
+          dial.maxSizePx = targetMax;
+          dial.post(new Runnable() { public void run() { dial.requestLayout(); } });
+        }
+      }
+    });
+
     // Tab 1: Presets
     LinearLayout pr = page(root);
     tabPresets = pr;
@@ -4895,12 +5093,15 @@ addPressSpring(pBtn);
     backBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hapticTick(v); showSettings(false); } });
     LinearLayout.LayoutParams bkLp = new LinearLayout.LayoutParams(dp(38), dp(38)); bkLp.setMarginEnd(dp(12));
     stTop.addView(backBtn, bkLp);
+    LinearLayout stTitles = new LinearLayout(this); stTitles.setOrientation(1);
     TextView stTitle = new TextView(this);
     stTitle.setText(tr(R.string.title_settings)); stTitle.setTextSize(22); stTitle.setTextColor(FG); stTitle.setTypeface(App.FONT_BOLD);
-    stTop.addView(stTitle, new LinearLayout.LayoutParams(0, -2, 1));
+    stTitle.setGravity(Gravity.START); stTitle.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+    stTitles.addView(stTitle, new LinearLayout.LayoutParams(-1, -2));
     verLbl = new TextView(this);
     verLbl.setText("v" + App.VERSION); verLbl.setTextSize(12); verLbl.setTextColor(DIM);
-    verLbl.setPadding(dp(8), dp(6), dp(2), dp(6));
+    verLbl.setGravity(Gravity.START); verLbl.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+    verLbl.setPadding(0, dp(2), dp(12), dp(4));
     verLbl.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
       long now = android.os.SystemClock.uptimeMillis();
       if (now - lt1 > 3000) tc1 = 0;
@@ -4922,7 +5123,8 @@ addPressSpring(pBtn);
         if (wasUnlocked) showKettleColorPicker();
       }
     }});
-    stTop.addView(verLbl, -2, -2);
+    stTitles.addView(verLbl, -2, -2);
+    stTop.addView(stTitles, new LinearLayout.LayoutParams(0, -2, 1));
     q.addView(stTop, new LinearLayout.LayoutParams(-1, -2));
 
     // Connection card
@@ -4951,7 +5153,7 @@ addPressSpring(pBtn);
     cCard.addView(ip, ipLp);
 
     link = new Button(this);
-    link.setText(tr(R.string.conn_connect)); link.setTextSize(15); link.setAllCaps(false); link.setTextColor(BG); link.setStateListAnimator(null);
+    link.setText(tr(R.string.conn_connect)); link.setTextSize(15); link.setAllCaps(false); link.setTextColor(BG); link.setTypeface(App.FONT_BOLD); link.setLetterSpacing(0f); link.setStateListAnimator(null);
     GradientDrawable lkInit = new GradientDrawable(); lkInit.setColor(WOOD); lkInit.setCornerRadius(dp(14));
     link.setBackground(rippleRounded(lkInit, 14));
     link.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hapticTick(v);
@@ -4964,7 +5166,7 @@ addPressSpring(pBtn);
     lkLp.setMarginEnd(dp(6));
     cBtns.addView(link, lkLp);
     findBtn = new Button(this);
-    findBtn.setText(tr(R.string.btn_find_kettle)); findBtn.setTextSize(15); findBtn.setAllCaps(false); findBtn.setTextColor(FG);
+    findBtn.setText(tr(R.string.btn_find_kettle)); findBtn.setTextSize(15); findBtn.setAllCaps(false); findBtn.setTextColor(FG); findBtn.setTypeface(App.FONT_MED); findBtn.setLetterSpacing(0f);
     findBtn.setStateListAnimator(null);
     GradientDrawable fbInit = new GradientDrawable();
     fbInit.setColor(KEY); fbInit.setCornerRadius(dp(14)); fbInit.setStroke(dp(1), LINE);
@@ -5103,6 +5305,12 @@ addPressSpring(pBtn);
           if ((prog == 0 || prog == 8) && prog != tsEdge[0]) {
             if (tsEdge[0] != -1) tsDelta[0]++;
             tsEdge[0] = prog;
+            if (!optH()) {
+              tsVal.animate().cancel();
+              tsVal.animate().scaleX(1.18f).scaleY(1.18f).setDuration(75).withEndAction(new Runnable() { public void run() {
+                tsVal.animate().scaleX(1f).scaleY(1f).setDuration(110).start();
+              }}).start();
+            }
             if (tsDelta[0] >= 6 && !tsFlag[0]) {
               tsFlag[0] = true;
               boolean wasWisp = optH();
